@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: "Stimulus Studio"
+message: "If you use this software in research, please cite it using the metadata below."
+type: software
+version: "0.1.0-dev"
+license: Apache-2.0
+repository-code: "https://github.com/brodie-neuro/stimulus-studio"
+authors:
+  - alias: "brodie-neuro"
+keywords:
+  - stimulus generation
+  - experimental design
+  - glTF 2.0
+  - reproducibility
+  - cognitive neuroscience

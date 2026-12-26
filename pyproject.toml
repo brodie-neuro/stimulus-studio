@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stimulus-studio"
+version = "0.1.0.dev0"
+description = "Open-source research software for portable glTF 2.0 actor exports and non-visual factorial stimulus experiment planning."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+  { name = "brodie-neuro" }
+]
+keywords = ["research-software", "stimuli", "gltf", "experimental-design", "reproducibility"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+stimulus-studio = "stimulus_studio.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/brodie-neuro/stimulus-studio"
+Repository = "https://github.com/brodie-neuro/stimulus-studio"
+Issues = "https://github.com/brodie-neuro/stimulus-studio/issues"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
