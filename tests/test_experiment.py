@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 from stimulus_studio import experiment
-from tests.conftest import build_synthetic_glb
+from fixtures import build_synthetic_glb
 
 
 def test_default_2x2x2_conditions_and_controlled_differences():

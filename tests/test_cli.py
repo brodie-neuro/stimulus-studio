@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from stimulus_studio import cli
-from tests.conftest import build_synthetic_glb
+from fixtures import build_synthetic_glb
 
 
 def test_cli_inspect_and_export(tmp_path: Path, capsys):

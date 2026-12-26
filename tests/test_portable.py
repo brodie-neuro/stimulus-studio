@@ -9,7 +9,7 @@ import struct
 import pytest
 
 from stimulus_studio import portable
-from tests.conftest import build_synthetic_glb, make_png_bytes, read_vec3_accessor
+from fixtures import build_synthetic_glb, make_png_bytes, read_vec3_accessor
 
 
 def test_malformed_and_truncated_glbs_rejected(tmp_path: Path):
