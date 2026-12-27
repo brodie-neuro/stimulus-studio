@@ -160,6 +160,28 @@ def _cmd_env_install(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_env_props(args: argparse.Namespace) -> int:
+    payload: dict[str, object] = {'common_props': environments.list_common_props()}
+    if args.env_id:
+        payload['environment'] = args.env_id
+        payload['environment_props'] = environments.get_environment_props(args.env_id)
+    print(json.dumps(payload, indent=2))
+    return 0
+
+
+def _cmd_env_resolve_condition(args: argparse.Namespace) -> int:
+    resolved = environments.load_and_resolve_condition(
+        args.condition,
+        strict_fps=args.strict_fps,
+        strict_camera_conflicts=not args.allow_camera_conflicts,
+    )
+    if args.output is not None:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(resolved, indent=2, allow_nan=False) + '\n', encoding='utf-8')
+    print(json.dumps(resolved, indent=2))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog='stimulus-studio',
@@ -252,6 +274,17 @@ def build_parser() -> argparse.ArgumentParser:
     pe_inst.add_argument('--overwrite', action='store_true', help='Replace existing installed environment.')
     pe_inst.add_argument('--config', type=Path, default=None, help='Optional environment JSON configuration file.')
     pe_inst.set_defaults(func=_cmd_env_install)
+
+    pe_props = env_sub.add_parser('props', help='List reusable CC0 common props and optional environment-native props.')
+    pe_props.add_argument('--env-id', type=str, default=None, help='Optional environment ID to include environment-native props.')
+    pe_props.set_defaults(func=_cmd_env_props)
+
+    pe_cond = env_sub.add_parser('resolve-condition', help='Validate and resolve an experimental environment condition JSON.')
+    pe_cond.add_argument('condition', type=Path, help='Path to input condition JSON file.')
+    pe_cond.add_argument('--output', type=Path, default=None, help='Optional path to write the resolved condition JSON.')
+    pe_cond.add_argument('--strict-fps', action='store_true', help='Fail instead of recording a departure when FPS differs from native environment FPS.')
+    pe_cond.add_argument('--allow-camera-conflicts', action='store_true', help='Record mathematical camera constraint conflicts as departures instead of failing.')
+    pe_cond.set_defaults(func=_cmd_env_resolve_condition)
 
     from . import rig_map, motion
     rig = sub.add_parser('map-rig', help='Report canonical joints, hierarchy and clip coverage.')

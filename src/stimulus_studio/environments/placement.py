@@ -134,10 +134,10 @@ ENVIRONMENT_STAGING_SPECS: dict[str, dict[str, Any]] = {
         'proxy': 'child',
         'floor_z_m': 0.013,
         'camera_azimuth_deg': 0.0,
-        # Validated clear of play stool (0.292m @ origin), resting cleanly on 13mm wool rug
-        'ACTOR_SPAWN_01': [0.0, -0.5, 0.013],
+        # Validated clear of play stool (0.292m @ origin) and south rug-edge seam; 0.000m floor spread on 13mm rug
+        'ACTOR_SPAWN_01': [0.0, -0.45, 0.013],
         'ACTOR_SPAWN_02': [0.0, 1.0, 0.013],
-        'ACTOR_SPAWN_03': [-0.6, -0.5, 0.013],
+        'ACTOR_SPAWN_03': [-0.3, 0.8, 0.013],
         'ACTOR_EXIT_01': [0.0, -2.5, 0.0],
         'PROP_ANCHOR_01': [2.87, 0.65, 0.54],
         'PROP_ANCHOR_02': [0.62, 0.56, 0.013],
@@ -146,7 +146,7 @@ ENVIRONMENT_STAGING_SPECS: dict[str, dict[str, Any]] = {
         'INTERACTION_DOOR_01': [2.68, 0.92, 0.24],
         'WALKABLE_AREA': {'center': [0.0, 0.2, 0.013], 'size': [3.0, 3.2, 0.02]},
         'COLLISION_VOLUME': {'center': [0.0, 0.0, 1.4], 'size': [6.2, 6.4, 2.8]},
-        'surface_notes': 'Play stool sits at Z~0.292 m at (0,0); ACTOR_SPAWN_01 is placed cleanly on the 13 mm woven play rug at (0.0, -0.5, 0.013).',
+        'surface_notes': 'Play stool sits at Z~0.292 m at (0,0); independent foot-area testing refined candidate (0,-0.5) (rug edge seam) to flat 13 mm woven rug point (0.0, -0.45, 0.013) with 0.000 m height spread.',
     },
     'K02': {
         'proxy': 'child',
