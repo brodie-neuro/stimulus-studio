@@ -87,13 +87,28 @@ def build_parser() -> argparse.ArgumentParser:
     p_dry.add_argument('--overwrite', action='store_true', help='Allow overwriting existing files in --output.')
     p_dry.set_defaults(func=_cmd_dry_run)
 
+    from . import rig_map, motion
+    rig = sub.add_parser("map-rig", help="Report canonical joints, hierarchy and clip coverage.")
+    rig.add_argument("asset")
+    rig.add_argument("--mapping", help="Canonical to source names or node indices, JSON")
+    rig.add_argument("--skin", type=int, default=0)
+    rig.add_argument("--strict", action="store_true")
+    rig.set_defaults(func=rig_map.command)
+    qc = sub.add_parser("motion-qc", help="Measure linear walk tracks over three cycles.")
+    qc.add_argument("asset")
+    qc.add_argument("--clip", default="Walk_Cycle")
+    qc.add_argument("--speed", type=float, required=True, help="Forward speed in m/s along +Z")
+    qc.set_defaults(func=motion.command)
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    return int(args.func(args))
+    try:
+        return int(args.func(args))
+    except (ValueError, OSError, IndexError, KeyError, TypeError) as exc:
+        parser.error(str(exc))
 
 
 if __name__ == '__main__':
