@@ -100,9 +100,9 @@ BUILTIN_ENVIRONMENTS: tuple[dict[str, Any], ...] = (
         'native_fps': 24,
         'source_blend': 'Environments_HyperReal/Expanded_Suite/K01_Montessori_Playroom.blend',
         'preview_image': 'Environments_HyperReal/Expanded_Suite/K01_Montessori_Playroom_HD.png',
-        'primary_spawn_m': [0.0, -0.5, 0.013],
+        'primary_spawn_m': [0.0, -0.45, 0.013],
         'floor_elevation_m': 0.013,
-        'surface_notes': 'Nominal origin (0,0) is occupied by a play stool (~0.292 m); clear standing spawn is on the 13 mm woven wool rug at (0.0, -0.5, 0.013).',
+        'surface_notes': 'Nominal origin (0,0) is occupied by a play stool (~0.292 m); independent foot-area validation refined candidate (0,-0.5) (rug edge seam) to flat rug center (0.0, -0.45, 0.013).',
         'description': 'Sunlit Montessori wooden playroom with reading nook, open toy shelves, and craft table.',
     },
     {

@@ -26,7 +26,7 @@ def test_all_17_environments_have_complete_standard_markers_and_fixed_spawns() -
     assert h02['INTERACTION_TABLE_01'][2] == pytest.approx(0.76, abs=0.01)
 
     k01 = placement.get_staging_spec('K01')
-    assert k01['ACTOR_SPAWN_01'] == [0.0, -0.5, 0.013]
+    assert k01['ACTOR_SPAWN_01'] == [0.0, -0.45, 0.013]
 
 
 def test_floor_contact_and_standing_volume_clearance_checks() -> None:
