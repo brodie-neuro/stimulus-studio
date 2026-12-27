@@ -1,6 +1,15 @@
 # Copyright 2026 Stimulus Studio contributors.
 # Licensed under the Apache License, Version 2.0.
 """Environment registry, provenance manifests, portable loader, validator, and packager."""
+from .cameras import (
+    CLOSE_DETAIL_DISTANCE_M,
+    PREVIEW_RESOLUTION,
+    PRODUCTION_RESOLUTION,
+    CameraConstraintConflict,
+    build_standard_camera_rig,
+    compute_projected_height_fraction,
+    solve_research_camera,
+)
 from .loader import (
     detect_blender,
     load_environment_config,
@@ -24,6 +33,17 @@ from .manifest import (
     verify_checksums,
 )
 from .packaging import install_environment, package_environment
+from .placement import (
+    DEFAULT_ADULT_PROXY,
+    DEFAULT_CHILD_PROXY,
+    ENVIRONMENT_STAGING_SPECS,
+    STANDARD_MARKER_IDS,
+    build_standard_marker_records,
+    check_floor_contact,
+    evaluate_spawn_clearance,
+    get_proxy_spec,
+    get_staging_spec,
+)
 from .registry import (
     BUILTIN_ENVIRONMENTS,
     COORDINATE_CONVENTION,
@@ -41,16 +61,31 @@ from .validation import (
 
 __all__ = [
     'BUILTIN_ENVIRONMENTS',
+    'CLOSE_DETAIL_DISTANCE_M',
     'COORDINATE_CONVENTION',
+    'CameraConstraintConflict',
+    'DEFAULT_ADULT_PROXY',
+    'DEFAULT_CHILD_PROXY',
+    'ENVIRONMENT_STAGING_SPECS',
     'ENV_METADATA_SCHEMA_VERSION',
     'EnvironmentRegistry',
     'MANIFEST_SCHEMA_VERSION',
+    'PREVIEW_RESOLUTION',
+    'PRODUCTION_RESOLUTION',
+    'STANDARD_MARKER_IDS',
     'VALID_FPS_POLICIES',
+    'build_standard_camera_rig',
+    'build_standard_marker_records',
+    'check_floor_contact',
     'check_fps_consistency',
     'compute_directory_checksums',
+    'compute_projected_height_fraction',
     'default_registry',
     'detect_blender',
+    'evaluate_spawn_clearance',
     'format_checksums_text',
+    'get_proxy_spec',
+    'get_staging_spec',
     'install_environment',
     'load_asset_manifest',
     'load_environment_config',
@@ -64,6 +99,7 @@ __all__ = [
     'resolve_environment_root',
     'safe_resolve_under',
     'sha256_file',
+    'solve_research_camera',
     'validate_all_packages',
     'validate_asset_manifest',
     'validate_env_id',
