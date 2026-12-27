@@ -1,108 +1,113 @@
 # Stimulus Studio
 
-**Stimulus Studio** is open-source Python research software (Apache-2.0) for building portable glTF 2.0 (`.glb`) character exports, managing and standardizing standalone Blender 4.5+ environments, running rig/gait QC, and planning reproducible factorial stimulus experiments without proprietary render pipelines or bundled binary assets inside Git history.
+**Stimulus Studio** is an open-source, modular Python research software platform (**Apache-2.0**) for constructing controlled, reproducible 3D experimental stimuli: inspecting, anonymising, and exporting portable glTF 2.0 (`.glb`) characters; managing and standardizing standalone Blender 4.5+ environments; running humanoid rig mapping and gait/contact QC; manipulating environmental variables in isolation; and generating deterministic factorial experimental designs.
 
-> **Development status (`0.4.0`):** Standalone software modules, tests, provenance manifests, and documentation are maintained publicly here; large `.blend` environments and CC0 texture archives are published separately as SHA-256-verified [GitHub Release assets](https://github.com/brodie-neuro/stimulus-studio/releases). Automated tests verify software, geometric, and checksum contracts only and do **not** establish perceived realism, behavioural equivalence, or experimental validity.
+> **Version `0.5.0` — Consolidated Authoritative Public Repository**
+> This repository consolidates the Stimulus Studio software, schemas, manifests, tests, portable localhost Studio UI, and documentation into one public home, while distributing large `.blend` environments (`v0.4.0`) and cleared neutral character archives (`v0.5.0`) separately via SHA-256-verified [GitHub Releases](https://github.com/brodie-neuro/stimulus-studio/releases).
+> Automated verification checks software, geometric, kinematic, and checksum contracts only and does **not** establish perceived realism or empirical behavioural validity (see [`VALIDATION.md`](VALIDATION.md)).
 
-## What this software does
+## Capability Status Overview
 
-1. **Standalone Environment Registry, Packaging & Condition Control (`stimulus_studio.environments`)**
-   - Canonical registry of **17 actor-free editable Blender 4.5+ environments** (Expanded 8: `R01`–`R03`, `H01`–`H02`, `K01`–`K03`; Original 5: `S01`–`S05`; Four Lifts: `L01`–`L04`) plus Bring-Your-Own-Environment (`--registry`) support.
-   - Portable standalone (`environment_id/` + `assets/` + `checksums.sha256` + `LICENSES/`) and deduplicated shared-asset-library packaging & installation, with cross-platform `pathlib` paths (supporting spaces), Blender auto-detection, zip-slip protection, and offline verification.
-   - Standardised right-handed metre staging (`ACTOR_SPAWN_01..03`, `ACTOR_EXIT_01`, `PROP_ANCHOR_01..03`, `INTERACTION_*`, `WALKABLE_AREA`, `COLLISION_VOLUME`) with generic geometric cylinder proxy clearance checks (zero production characters).
-   - Standardised research camera solver (`CAMERA_STANDARD`, `CAMERA_WIDE`, `CAMERA_MEDIUM`, `CAMERA_CLOSE` at `2.0 m`, production `3840×2160`, preview `1440×810`) holding projected actor height constant across environments and explicitly reporting mathematical constraint conflicts.
-   - Reusable CC0 procedural common prop library (`apple`, `orange`, `mug`, `glass`, `book`, `ball`, `key`, `screwdriver`, `box`, `bottle`), 35 Blender-tested environment prop controls, isolated Kelvin/intensity lighting, and declarative JSON experimental conditions with explicit `departures` logging and `audit_variable_isolation()`.
+| Capability | Status | Entry Point / Documentation |
+| --- | --- | --- |
+| **Bring Your Own Environment (BYOE)** & 17 standardized CC0 Blender environments (`E01`–`E17` / `R01`–`L04`) | **Implemented** | `stimulus-studio environments ...`, [`BYOE.md`](BYOE.md), [Release `v0.4.0`](https://github.com/brodie-neuro/stimulus-studio/releases/tag/v0.4.0) |
+| **Bring Your Own Character (BYOC)** GLB inspection, portable export & binary-preserving anonymisation | **Implemented** | `inspect`, `export`, `anonymize-glb`, [`BYOC.md`](BYOC.md) |
+| **Cleared Modular Neutral Characters** (`C1`, `ML1`, `ML2`; 88 mapped joints + 4 scarf accessory controls on `C1`; 22-clip current inventory) | **Implemented** | `stimulus-studio characters ...`, [`ASSET_DISTRIBUTION.md`](ASSET_DISTRIBUTION.md), Release `v0.5.0` |
+| **Humanoid Rig Mapping & Gait/Contact QC** (`rig_map`, `motion`, `contact`) | **Implemented** | `map-rig`, `motion-qc`, [`docs/motion.md`](docs/motion.md) |
+| **Interchangeable Props, Camera Calibration & Isolated Condition Control** | **Implemented** | `environments props`, `environments resolve-condition`, `scripts/apply_condition.py` |
+| **Reproducible Factorial Experiment Planning & Explicit FPS Validation** | **Implemented** | `dry-run` (`recipe.json`, `trials.csv`, `planned_events.tsv`), [`experiments/`](experiments/README.md) |
+| **Portable Localhost Researcher Studio UI** | **Partially Implemented** | `stimulus-studio studio` ([`studio/`](studio/README.md)) — catalog, condition resolver & dry-run UI implemented; WebGL 3D viewport planned |
+| **Facial Expression / Gaze Authoring & Object-Grasp Composition** | **Partially Implemented** | Morph preservation & `contact.py` transfer frames implemented; high-level researcher scripting API & full grasp solver planned |
+| **Multi-Trial Batch Render Orchestration & Measured-Timing Extraction** | **Planned** | Single-scene Blender CLI helpers implemented (`scripts/`); automated batch queue planned ([`PUBLICATION_READINESS.md`](PUBLICATION_READINESS.md)) |
 
-2. **Portable glTF 2.0 inspection and export (`stimulus_studio.portable`)**
-   - Strictly validates self-contained binary glTF 2.0 (`.glb`) files, inspects rig bones/landmarks/morphs/clips, bakes rest-pose and animation-channel joint scale/length adjustments without mutating shared samplers, updates PBR materials and embedded PNG maps, and writes atomically with SHA-256 checksums.
+## Quickstart (Zero Large Asset Downloads Required)
 
-3. **Non-visual factorial experiment recipes and dry runs (`stimulus_studio.experiment`)**
-   - Crosses generic actors (`C1`, `C2`), environments (`E1`, `E2` or registered IDs), and props (`apple`, `orange`) into deterministic factorial designs with explicit recipe-vs-environment FPS consistency checking (`strict` and `explicit_override`), repeatable seeded schedules, controlled-difference audits, and zero-based `planned` CSV/JSON/TSV outputs (never labelled `measured`).
-
-4. **Motion & rig QC tools (`stimulus_studio.rig_map`, `motion`, `contact`)**
-   - [Map a skeleton, check motion and generate prop targets](docs/motion.md) with a synthetic example (`map-rig`, `motion-qc`).
-
-5. **Optional Blender 4.5+ helper scripts (`scripts/`)**
-   - `scripts/standardize_environment.py` — adds non-rendering staging markers & research cameras, sanitizes packed paths, and benchmarks any `.blend`.
-   - `scripts/apply_condition.py` — applies a condition JSON (props, lighting, doors, camera, optional generic proxy) to a packaged environment read-only and saves a fresh `.blend`.
-   - `scripts/place_in_blender.py` — imports a researcher-supplied portable `.glb` actor into a `.blend` with NLA clip isolation.
-
-## Installation
-
-Requires **Python 3.11 or newer** (no runtime third-party dependencies). See the full [Non-Specialist Installation Guide](docs/installation_guide.md).
+Requires **Python 3.11+** (zero third-party runtime dependencies). See [`INSTALLATION.md`](INSTALLATION.md) and [`RESEARCHER_QUICKSTART.md`](RESEARCHER_QUICKSTART.md).
 
 ```bash
 git clone https://github.com/brodie-neuro/stimulus-studio.git
 cd stimulus-studio
 python -m pip install -e ".[dev]"
-```
 
-For completely offline environments (when `setuptools` is already installed locally):
+# Run the complete offline reviewer/researcher example (< 15 s, no downloads, no Blender)
+python examples/run_self_contained_example.py
 
-```bash
-python -m pip install --no-build-isolation --no-deps -e .
-```
-
-## Quickstart
-
-### 1. List, install, and validate standalone environments
-
-```bash
-stimulus-studio environments list
-stimulus-studio environments install stimulus-studio-env-H01-v0.4.0.zip --dest "./envs"
-stimulus-studio environments validate H01 --env-root "./envs" --recipe-fps 24
-stimulus-studio environments resolve-condition examples/condition_h01_orange.json
-```
-
-### 2. Run a non-visual 2×2×2 experiment dry run (no assets required)
-
-```bash
-stimulus-studio dry-run --output ./dry_run_example --seed 42
-```
-
-To align a recipe explicitly with native 24 FPS Blender environments:
-
-```bash
-stimulus-studio dry-run --environments H01,H02 --fps 24 --output ./dry_run_24fps --seed 42
-```
-
-### 3. Inspect or export a self-contained `.glb` file
-
-```bash
-stimulus-studio inspect path/to/actor.glb
-stimulus-studio export source.glb modified.glb --settings settings.json
-```
-
-### 4. Running the automated test suite
-
-All core tests use synthetic in-memory fixtures and require no external assets or Blender installation (optional Blender integration tests auto-run when Blender 4.5+ is detected and skip cleanly otherwise):
-
-```bash
+# Run the automated test suite
 pytest -v
 ```
 
-## Documentation
+### Common CLI Workflows
 
-- [Standalone Environment Catalogue & Benchmarks](docs/environments_catalogue.md)
-- [Non-Specialist Installation Guide](docs/installation_guide.md)
-- [Environments Technical API & CLI Reference](docs/environments_api.md)
-- [Bring-Your-Own-Environment (BYOE) & Prop Manipulation Tutorials](docs/byoe_and_tutorials.md)
-- [Reproducibility Procedures & Scientific Rationale](docs/reproducibility_and_rationale.md)
-- [Environment Licensing & Provenance Audit](docs/environment_licenses.md) · [`ASSET_MANIFEST.json`](ASSET_MANIFEST.json) · [`ASSET_MANIFEST.csv`](ASSET_MANIFEST.csv) · [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)
-- [Architecture Overview](docs/architecture.md)
-- [Technical and Scientific Limitations](docs/limitations.md)
-- [Motion & Rig Mapping Guide](docs/motion.md)
-- [Development Roadmap](ROADMAP.md)
-- [Provenance, Licensing, and AI Assistance Disclosure](PROVENANCE.md)
-- [Contributing Guide](CONTRIBUTING.md)
-- [Changelog](CHANGELOG.md)
-- [Citation Metadata](CITATION.cff)
+```bash
+# List all 17 standalone environments (canonical E01-E17 and suite IDs R01-L04)
+stimulus-studio environments list
 
-## Citation
+# List public-release-eligible neutral characters (C1, ML1, ML2) and the 22-clip inventory
+stimulus-studio characters list --public-only
 
-If you use Stimulus Studio or its standalone environment packages in academic work, please cite the software using [`CITATION.cff`](CITATION.cff) and record both the software release tag and the SHA-256 checksums of any environment archives used.
+# Install and checksum-verify one environment package offline
+stimulus-studio environments install stimulus-studio-env-R01-v0.4.0.zip --dest "./envs"
+stimulus-studio environments validate E01 --env-root "./envs" --recipe-fps 24
 
-## License
+# Resolve a declarative environmental condition JSON (props, Kelvin lighting, 4K/2.0m camera)
+stimulus-studio environments resolve-condition examples/condition_h01_orange.json --strict-fps
 
-- Original software, scripts, metadata schemas, documentation, and procedural graphics: [Apache License, Version 2.0](LICENSE).
-- Third-party PBR textures, HDRIs, and photogrammetry models in distributed environment archives: **CC0 1.0 Universal** (see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) — never relicensed as Apache-2.0).
+# Generate a deterministic 2x2x2 factorial dry run (explicitly marked timing_basis="planned")
+stimulus-studio dry-run --actors C1,ML1 --environments E01,E04 --props apple,orange --fps 24 --seed 42 --output ./study_plan
+
+# Inspect, anonymise, map rig, and run gait QC on any self-contained .glb character
+stimulus-studio inspect path/to/actor.glb
+stimulus-studio map-rig path/to/actor.glb --strict
+stimulus-studio motion-qc path/to/actor.glb --clip Walk_Cycle --speed 1.07
+stimulus-studio anonymize-glb raw.glb C9.glb --neutral-id C9 --redact "PersonalName"
+
+# Launch the portable pure-Python localhost Studio interface (never auto-opens external executables)
+stimulus-studio studio --host 127.0.0.1 --port 8765
+```
+
+## Repository Organisation
+
+```text
+stimulus-studio/
+├── src/stimulus_studio/   # Core Python 3.11+ package (portable, anonymize, characters, environments, experiment, rig_map, motion, contact, cli)
+├── studio/                # Portable localhost-only researcher web interface (Python stdlib + HTML/JS)
+├── characters/            # Neutral character catalog manifest (C1..C6, ML1, ML2)
+├── environments/          # Canonical 17-environment catalog manifest (E01-E17 / R01-L04)
+├── motions/               # Current 22-clip embedded animation inventory (honest scope metadata)
+├── props/                 # Reusable CC0 procedural common prop library (10 primitives)
+├── materials/             # PBR CC0 material & shader provenance guide
+├── schemas/               # JSON Schema Draft 2020-12 definitions for manifests, conditions & recipes
+├── examples/              # Zero-download self-contained example + example condition JSONs
+├── experiments/           # Anonymised factorial condition CSV template & workflow guide
+├── scripts/               # Optional headless Blender 4.5+ helpers (standardize, apply_condition, place_in_blender)
+├── benchmarks/            # Measured Blender 4.5.17 geometry, dependency & package benchmarks
+├── tests/                 # Synthetic pure-Python pytest suite + optional Blender integration tests
+├── docs/                  # Detailed tutorials, API reference, catalogue & scientific rationale
+└── paper/                 # SoftwareX / JOSS manuscript workspace
+```
+
+## Authoritative Documentation
+
+### Core Consolidated Guides
+- [`INSTALLATION.md`](INSTALLATION.md) — Cross-platform Windows, Linux, and macOS installation (online & offline)
+- [`RESEARCHER_QUICKSTART.md`](RESEARCHER_QUICKSTART.md) — End-to-end researcher walkthrough (zero-download + selective asset install)
+- [`ARCHITECTURE.md`](ARCHITECTURE.md) — Modular software, asset, schema, and Studio architecture
+- [`ASSET_DISTRIBUTION.md`](ASSET_DISTRIBUTION.md) — Modular GitHub Release download sizes, SHA-256 table, and standalone vs. shared-library storage
+- [`ASSET_LICENSES.md`](ASSET_LICENSES.md) — Component-by-component licence & redistribution eligibility matrix
+- [`BYOC.md`](BYOC.md) — Bring Your Own Character contract, `map-rig`, `motion-qc`, and `anonymize-glb`
+- [`BYOE.md`](BYOE.md) — Bring Your Own Environment contract, coordinate staging, and packaging
+- [`VALIDATION.md`](VALIDATION.md) — Automated verification matrix, real defects caught, and scientific scope limits
+- [`REPOSITORY_CONSOLIDATION.md`](REPOSITORY_CONSOLIDATION.md) — Public consolidation record and explicitly excluded local components
+- [`PUBLICATION_READINESS.md`](PUBLICATION_READINESS.md) — Honest SoftwareX (primary) and JOSS (alternative) readiness checklist
+
+### Detailed Technical References & Governance
+- [`docs/environments_catalogue.md`](docs/environments_catalogue.md) · [`docs/environments_api.md`](docs/environments_api.md) · [`docs/byoe_and_tutorials.md`](docs/byoe_and_tutorials.md) · [`docs/reproducibility_and_rationale.md`](docs/reproducibility_and_rationale.md)
+- [`docs/motion.md`](docs/motion.md) · [`docs/limitations.md`](docs/limitations.md) · [`docs/environment_licenses.md`](docs/environment_licenses.md)
+- [`LICENSE`](LICENSE) · [`NOTICE`](NOTICE) · [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) · [`PROVENANCE.md`](PROVENANCE.md) · [`ASSET_MANIFEST.json`](ASSET_MANIFEST.json) · [`ASSET_MANIFEST.csv`](ASSET_MANIFEST.csv)
+- [`ROADMAP.md`](ROADMAP.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`CHANGELOG.md`](CHANGELOG.md) · [`CITATION.cff`](CITATION.cff)
+
+## Citation & Licensing
+
+- **Original software, scripts, schemas, portable UI, procedural graphics, and documentation:** [Apache License, Version 2.0](LICENSE) (see [`NOTICE`](NOTICE)).
+- **Third-party assets:** Never relicensed as Apache-2.0; every external texture, HDRI, photogrammetry mesh, rig, weight, and motion clip notice retains its original upstream licence documented in [`ASSET_LICENSES.md`](ASSET_LICENSES.md) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+- **Citation:** Use [`CITATION.cff`](CITATION.cff) and record the exact software release tag plus the SHA-256 digests of every environment and character archive used.

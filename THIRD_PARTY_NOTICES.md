@@ -1,14 +1,42 @@
-# Third-Party Asset Notices
+# Third-Party Asset & Upstream Component Notices
 
-Stimulus Studio's original Python software, environment-building code, metadata schemas,
-and procedural graphics are licensed under the **Apache License, Version 2.0** (`LICENSE`).
+Stimulus Studio's original Python software, portable localhost Studio UI, environment-standardization scripts, metadata schemas, and procedural graphics are licensed under the **Apache License, Version 2.0** (`LICENSE`).
 
-Third-party PBR textures, HDRI light probes, and 3D photogrammetry models used by the
-distributable Stimulus Studio environments are **not** relicensed under Apache-2.0. Each
-third-party asset retains its original upstream licence documented below and in
-`ASSET_MANIFEST.json` / `ASSET_MANIFEST.csv`.
+Third-party textures, HDRI light probes, photogrammetry models, character rigs, model weights, and motion datasets referenced by Stimulus Studio are **not** relicensed under Apache-2.0. Each retains its original upstream licence documented below, in [`NOTICE`](NOTICE), in [`ASSET_LICENSES.md`](ASSET_LICENSES.md), and in [`ASSET_MANIFEST.json`](ASSET_MANIFEST.json) / [`ASSET_MANIFEST.csv`](ASSET_MANIFEST.csv).
 
-## Poly Haven Assets — CC0 1.0 Universal (Public Domain Dedication)
+---
+
+## 1. Character Rigs, Weights, and Motion Notices (Applicable to Cleared Release `v0.5.0` Packs `C1`, `ML1`, `ML2`)
+
+### Google Generic Neural Morphable Model (GNM v4)
+- **Upstream:** https://github.com/google/GNM · https://huggingface.co/google/gnm-v4
+- **Licence:** Apache License, Version 2.0 (code and official model weights `gnm_head.npz` / `gnm_openxr_head.npz`).
+- **Embedded MIT subcomponent (tongue meshes):** Copyright (c) Salvador Medina, licensed under the MIT License (included per Google GNM v4 upstream model card).
+- **Applies to:** Anonymised human character `C1`.
+
+### Meta Momentum Human Rig (MHR v1.2.2)
+- **Upstream:** https://github.com/facebookresearch/MHR
+- **Licence:** Apache License, Version 2.0.
+- **Applies to:** Reference anatomical proportion compatibility notices preserved in `NOTICE`.
+
+### Microsoft Rocketbox / MoveBox
+- **Upstream:** https://github.com/microsoft/Microsoft-Rocketbox
+- **Licence:** MIT License — Copyright (c) 2020 Microsoft Corporation.
+- **Applies to:** Rig compatibility and motion-retargeting notices accompanying `C1`, `ML1`, and `ML2`.
+
+### CMU Graphics Lab Motion Capture Database (BVH Conversion)
+- **Upstream:** http://mocap.cs.cmu.edu (BVH conversion by Bruce Hahne).
+- **Required acknowledgment:** *The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.*
+- **Applies to:** Embedded motion clip provenance notices accompanying `C1`, `ML1`, and `ML2`.
+
+### 100STYLE Motion Dataset (Reference / Diagnostic Only — Not Bundled)
+- **Upstream:** Ian Mason, Sebastian Starke, Taku Komura (Zenodo record `8127870`).
+- **Licence:** Creative Commons Attribution 4.0 International (CC-BY-4.0).
+- **Scope:** Referenced for motion-diagnostic benchmarking only; no 100STYLE binary files are bundled in this repository.
+
+---
+
+## 2. Poly Haven Environment Assets — CC0 1.0 Universal (Public Domain Dedication)
 
 - **Upstream provider:** Poly Haven (https://polyhaven.com)
 - **Licence:** CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
@@ -19,12 +47,12 @@ third-party asset retains its original upstream licence documented below and in
 | --- | --- | --- | --- | --- | ---: | --- |
 | `autumn_park` | hdri | `CC0-1.0` | Poly Haven contributors | https://polyhaven.com/a/autumn_park | 1 | *(shared library)* |
 | `belfast_open_field` | hdri | `CC0-1.0` | Poly Haven contributors | https://polyhaven.com/a/belfast_open_field | 1 | *(shared library)* |
-| `dancing_hall` | hdri | `CC0-1.0` | Poly Haven contributors | https://polyhaven.com/a/dancing_hall | 1 | L03 |
-| `entrance_hall` | hdri | `CC0-1.0` | Poly Haven contributors | https://polyhaven.com/a/entrance_hall | 1 | S05 |
-| `hotel_room` | hdri | `CC0-1.0` | Poly Haven contributors | https://polyhaven.com/a/hotel_room | 1 | L01 |
+| `dancing_hall` | hdri | `CC0-1.0` | Poly Haven contributors | https://polyhaven.com/a/dancing_hall | 1 | L03 (E16) |
+| `entrance_hall` | hdri | `CC0-1.0` | Poly Haven contributors | https://polyhaven.com/a/entrance_hall | 1 | S05 (E13) |
+| `hotel_room` | hdri | `CC0-1.0` | Poly Haven contributors | https://polyhaven.com/a/hotel_room | 1 | L01 (E14) |
 | `kloofendal_43d_clear_puresky` | hdri | `CC0-1.0` | Poly Haven contributors | https://polyhaven.com/a/kloofendal_43d_clear_puresky | 1 | S02, S03 |
 | `kloofendal_48d_partly_cloudy_puresky` | hdri | `CC0-1.0` | Poly Haven contributors | https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky | 1 | H01, H02, K01, K02, K03, R02, S01 |
-| `large_corridor` | hdri | `CC0-1.0` | Poly Haven contributors | https://polyhaven.com/a/large_corridor | 1 | L02 |
+| `large_corridor` | hdri | `CC0-1.0` | Poly Haven contributors | https://polyhaven.com/a/large_corridor | 1 | L02 (E15) |
 | `photo_studio_loft_hall` | hdri | `CC0-1.0` | Poly Haven contributors | https://polyhaven.com/a/photo_studio_loft_hall | 1 | L04, R01 |
 | `photo_studio_london_hall` | hdri | `CC0-1.0` | Poly Haven contributors | https://polyhaven.com/a/photo_studio_london_hall | 1 | *(shared library)* |
 | `qwantani_afternoon_puresky` | hdri | `CC0-1.0` | Poly Haven contributors | https://polyhaven.com/a/qwantani_afternoon_puresky | 1 | *(shared library)* |
@@ -108,8 +136,10 @@ third-party asset retains its original upstream licence documented below and in
 | `wood_floor` | texture | `CC0-1.0` | Poly Haven contributors | https://polyhaven.com/a/wood_floor | 4 | K03 |
 | `wool_boucle` | texture | `CC0-1.0` | Poly Haven contributors | https://polyhaven.com/a/wool_boucle | 3 | H01, H02, K01, K02, K03, L04 |
 
-## Fonts, Photographs, Artwork, and Signage
+---
+
+## 3. Fonts, Photographs, Artwork, and Signage
 
 - **Embedded `.blend` fonts:** `0` across all 17 standalone environments.
 - **HUDs, signage, calibration boards, menu board, notebooks, drawings, star chart, and lift indicators/artworks:** Generated procedurally in Python (NumPy / Pillow / 5×7 pixel bitmap font) under Apache-2.0. No third-party photographs, proprietary signage, or uncleared AI-generated artworks are included in any released environment package.
-- **Characters and robots:** Explicitly excluded (`0` armatures across all 17 standalone environments) so third-party character licences never contaminate environment packages.
+- **Characters inside environments:** Strictly excluded (`0` armatures across all 17 standalone environments). Cleared characters (`C1`, `ML1`, `ML2`) are packaged independently in Release `v0.5.0`.

@@ -32,16 +32,21 @@ jobs:
       - name: Run automated test suite
         run: pytest -v
 
-      - name: Run standalone CLI smoke checks (dry-run + environments + condition resolver)
+      - name: Run self-contained zero-download example
+        run: python examples/run_self_contained_example.py
+
+      - name: Run standalone CLI smoke checks (dry-run + environments + characters + condition resolver)
         shell: python
         run: |
-          import json, subprocess, tempfile
+          import json, subprocess, sys, tempfile
           from pathlib import Path
+
+          py = sys.executable
 
           with tempfile.TemporaryDirectory() as td:
               out = Path(td) / "dry run with spaces"
               proc = subprocess.run(
-                  ["stimulus-studio", "dry-run", "--output", str(out), "--seed", "42"],
+                  [py, "-m", "stimulus_studio", "dry-run", "--output", str(out), "--seed", "42"],
                   check=True,
                   capture_output=True,
                   text=True,
@@ -56,7 +61,7 @@ jobs:
 
               env_list = json.loads(
                   subprocess.run(
-                      ["stimulus-studio", "environments", "list"],
+                      [py, "-m", "stimulus_studio", "environments", "list"],
                       check=True,
                       capture_output=True,
                       text=True,
@@ -64,10 +69,23 @@ jobs:
               )
               assert env_list["count"] == 17, env_list
 
+              char_list = json.loads(
+                  subprocess.run(
+                      [py, "-m", "stimulus_studio", "characters", "list", "--public-only"],
+                      check=True,
+                      capture_output=True,
+                      text=True,
+                  ).stdout
+              )
+              assert [c["character_id"] for c in char_list["characters"]] == ["C1", "ML1", "ML2"], char_list
+              assert char_list["clip_inventory"]["count"] == 22, char_list
+
               cond_out = Path(td) / "resolved condition.json"
               cond_proc = subprocess.run(
                   [
-                      "stimulus-studio",
+                      py,
+                      "-m",
+                      "stimulus_studio",
                       "environments",
                       "resolve-condition",
                       "examples/condition_h01_orange.json",
@@ -84,4 +102,12 @@ jobs:
               assert resolved["fps"] == 24
               assert resolved["departures"] == []
               assert cond_out.is_file()
-              print("CLI smoke checks passed:", summary["conditions"], "conditions,", env_list["count"], "environments")
+              print(
+                  "CLI smoke checks passed:",
+                  summary["conditions"],
+                  "conditions,",
+                  env_list["count"],
+                  "environments,",
+                  len(char_list["characters"]),
+                  "public characters",
+              )
