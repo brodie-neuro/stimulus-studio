@@ -1,6 +1,6 @@
 # Copyright 2026 Stimulus Studio contributors.
 # Licensed under the Apache License, Version 2.0.
-"""Command-line interface for Stimulus Studio (inspect, export, dry-run, environments)."""
+"""Command-line interface for Stimulus Studio (inspect, export, dry-run, environments, map-rig, motion-qc)."""
 from __future__ import annotations
 
 import argparse
@@ -70,7 +70,6 @@ def _cmd_env_list(args: argparse.Namespace) -> int:
 
 def _cmd_env_inspect(args: argparse.Namespace) -> int:
     cfg = environments.load_environment_config(args.config)
-    # Try installed package first, fall back to canonical registry metadata
     try:
         pkg_dir = environments.resolve_environment_package_dir(args.target, env_root=args.env_root, config=cfg)
         meta = json.loads((pkg_dir / 'environment.json').read_text(encoding='utf-8'))
@@ -103,7 +102,7 @@ def _cmd_env_validate_all(args: argparse.Namespace) -> int:
     cfg = environments.load_environment_config(args.config)
     env_root = environments.resolve_environment_root(args.env_root, config=cfg)
     if env_root is None:
-        raise SystemExit('Supply --env-root <dir> or set STIMULUS_STUDIO_ENVIRONMENTS.')
+        raise ValueError('Supply --env-root <dir> or set STIMULUS_STUDIO_ENVIRONMENTS.')
     shared = environments.resolve_asset_root(args.shared_assets, config=cfg, must_exist=False)
     report = environments.validate_all_packages(
         env_root,
@@ -164,7 +163,7 @@ def _cmd_env_install(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog='stimulus-studio',
-        description='Stimulus Studio: portable glTF 2.0 exports, validated Blender environments, and factorial experiment planning.',
+        description='Stimulus Studio: portable glTF 2.0 exports, validated Blender environments, motion QC, and factorial experiment planning.',
     )
     parser.add_argument('--version', action='version', version=f'%(prog)s {__version__}')
     sub = parser.add_subparsers(dest='command', required=True)
@@ -254,13 +253,28 @@ def build_parser() -> argparse.ArgumentParser:
     pe_inst.add_argument('--config', type=Path, default=None, help='Optional environment JSON configuration file.')
     pe_inst.set_defaults(func=_cmd_env_install)
 
+    from . import rig_map, motion
+    rig = sub.add_parser('map-rig', help='Report canonical joints, hierarchy and clip coverage.')
+    rig.add_argument('asset')
+    rig.add_argument('--mapping', help='Canonical to source names or node indices, JSON')
+    rig.add_argument('--skin', type=int, default=0)
+    rig.add_argument('--strict', action='store_true')
+    rig.set_defaults(func=rig_map.command)
+    qc = sub.add_parser('motion-qc', help='Measure linear walk tracks over three cycles.')
+    qc.add_argument('asset')
+    qc.add_argument('--clip', default='Walk_Cycle')
+    qc.add_argument('--speed', type=float, required=True, help='Forward speed in m/s along +Z')
+    qc.set_defaults(func=motion.command)
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    return int(args.func(args))
+    try:
+        return int(args.func(args))
+    except (ValueError, OSError, IndexError, KeyError, TypeError) as exc:
+        parser.error(str(exc))
 
 
 if __name__ == '__main__':

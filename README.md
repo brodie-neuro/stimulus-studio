@@ -122,3 +122,7 @@ pytest -v
 ## License
 
 Licensed under the [Apache License, Version 2.0](LICENSE).
+
+## Motion tools
+
+[Map a skeleton, check motion and generate prop targets](docs/motion.md) with a synthetic example.
