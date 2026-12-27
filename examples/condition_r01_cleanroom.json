@@ -1,0 +1,28 @@
+{
+  "environment": "R01",
+  "seed": 101,
+  "camera": {
+    "preset": "wide_context",
+    "resolution": [1440, 810],
+    "distance_m": 4.6
+  },
+  "lighting": {
+    "preset": "standard",
+    "temperature_k": 6000,
+    "intensity_scale": 1.05
+  },
+  "door_position": 0.0,
+  "props": [
+    {
+      "id": "calibration_tool",
+      "asset": "screwdriver",
+      "anchor": "PROP_ANCHOR_01"
+    },
+    {
+      "id": "sample_box",
+      "asset": "box",
+      "anchor": "PROP_ANCHOR_02"
+    }
+  ],
+  "fps": 24
+}

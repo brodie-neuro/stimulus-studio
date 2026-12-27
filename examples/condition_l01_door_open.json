@@ -1,0 +1,23 @@
+{
+  "environment": "L01",
+  "seed": 42,
+  "camera": {
+    "preset": "close_detail",
+    "resolution": [3840, 2160],
+    "distance_m": 2.0
+  },
+  "lighting": {
+    "preset": "standard",
+    "temperature_k": 4200,
+    "intensity_scale": 1.0
+  },
+  "door_position": 0.75,
+  "props": [
+    {
+      "id": "bench_item",
+      "asset": "book",
+      "anchor": "PROP_ANCHOR_01"
+    }
+  ],
+  "fps": 24
+}
