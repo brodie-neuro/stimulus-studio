@@ -199,6 +199,27 @@ RELEASE_ASSET_CATALOG: dict[str, dict[str, Any]] = {
         'zip_mb': 273.28,
         'sha256': 'ffa087a1e4a74107e5bd7c26c428062a53600fceb91611b36cda7930eed4e8e4',
     },
+    # --- Episodic Vehicle & Everyday Routine Suite (Release v0.7.0) ---
+    'H03': {
+        'asset_id': 'H03',
+        'canonical_id': 'E18',
+        'kind': 'environment',
+        'title': 'Suburban Driveway and Parked Hatchback',
+        'release_tag': 'v0.7.0',
+        'zip_name': 'stimulus-studio-env-H03-v0.7.0.zip',
+        'zip_mb': 751.0,
+        'sha256': '209ebdbb47309a00796ff46676ad25d2b7c2a7d84966605842181d30a148681f',
+    },
+    'H04': {
+        'asset_id': 'H04',
+        'canonical_id': 'E19',
+        'kind': 'environment',
+        'title': 'Quiet Surface Car Park and Target Bay',
+        'release_tag': 'v0.7.0',
+        'zip_name': 'stimulus-studio-env-H04-v0.7.0.zip',
+        'zip_mb': 512.13,
+        'sha256': '05ae5cbeffd5d190016905a704d7e3eec733bef78ee4bcf41caa9992a8e6c316',
+    },
     # --- Cleared Modular Neutral Characters (Release v0.5.0) ---
     'C1': {
         'asset_id': 'C1',

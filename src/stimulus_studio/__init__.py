@@ -21,7 +21,7 @@ from .experiment import (
 from . import anonymize, batch, characters, environments, fetch
 from .portable import digest, export, inspect, load_glb, rewrite_transforms, save_glb, vec
 
-__version__ = '0.6.0'
+__version__ = '0.7.0'
 
 __all__ = [
     '__version__',

@@ -429,6 +429,80 @@ ENVIRONMENT_PROP_SPECS: dict[str, list[dict[str, Any]]] = {
             'controls_tested': False,
         },
     ],
+    'H03': [
+        {
+            'semantic_id': 'PROP_H03_FRONT_DOOR',
+            'mesh_pattern': 'H03_Front_Door',
+            'category': 'hinged_door',
+            'interaction': {'type': 'hinge_z', 'min_deg': 0.0, 'max_deg': 85.0},
+            'controls_tested': False,
+        },
+        {
+            'semantic_id': 'PROP_H03_CAR_DOOR_DRIVER',
+            'mesh_pattern': 'H03_Car_Door_Driver',
+            'category': 'vehicle_door',
+            'interaction': {'type': 'hinge_z', 'min_deg': 0.0, 'max_deg': 62.0},
+            'controls_tested': False,
+        },
+        {
+            'semantic_id': 'PROP_H03_CAR_BOOT_HATCH',
+            'mesh_pattern': 'H03_Car_Boot_Hatch',
+            'category': 'vehicle_boot',
+            'interaction': {'type': 'hinge_x', 'min_deg': 0.0, 'max_deg': 75.0},
+            'controls_tested': False,
+        },
+        {
+            'semantic_id': 'PROP_H03_CAR_BONNET_HOOD',
+            'mesh_pattern': 'H03_Car_Bonnet_Hood',
+            'category': 'vehicle_bonnet',
+            'interaction': {'type': 'hinge_x', 'min_deg': 0.0, 'max_deg': 48.0},
+            'controls_tested': False,
+        },
+        {
+            'semantic_id': 'PROP_H03_CAR_REVERSE_TRACK',
+            'mesh_pattern': 'H03_Car_Root',
+            'category': 'vehicle_root',
+            'interaction': {'type': 'slide_y', 'min_m': -5.5, 'max_m': 0.0},
+            'controls_tested': False,
+        },
+    ],
+    'H04': [
+        {
+            'semantic_id': 'PROP_H04_CAR_DOOR_DRIVER',
+            'mesh_pattern': 'H04_Car_Door_Driver',
+            'category': 'vehicle_door',
+            'interaction': {'type': 'hinge_z', 'min_deg': 0.0, 'max_deg': 62.0},
+            'controls_tested': False,
+        },
+        {
+            'semantic_id': 'PROP_H04_CAR_BOOT_HATCH',
+            'mesh_pattern': 'H04_Car_Boot_Hatch',
+            'category': 'vehicle_boot',
+            'interaction': {'type': 'hinge_x', 'min_deg': 0.0, 'max_deg': 75.0},
+            'controls_tested': False,
+        },
+        {
+            'semantic_id': 'PROP_H04_CAR_BONNET_HOOD',
+            'mesh_pattern': 'H04_Car_Bonnet_Hood',
+            'category': 'vehicle_bonnet',
+            'interaction': {'type': 'hinge_x', 'min_deg': 0.0, 'max_deg': 48.0},
+            'controls_tested': False,
+        },
+        {
+            'semantic_id': 'PROP_H04_CAR_REVERSE_TRACK',
+            'mesh_pattern': 'H04_Car_Root',
+            'category': 'vehicle_root',
+            'interaction': {'type': 'slide_y', 'min_m': -4.5, 'max_m': 0.0},
+            'controls_tested': False,
+        },
+        {
+            'semantic_id': 'PROP_H04_SHOPPING_TROLLEY',
+            'mesh_pattern': 'H04_Trolley_Root',
+            'category': 'trolley',
+            'interaction': {'type': 'slide_y', 'min_m': -2.0, 'max_m': 0.0},
+            'controls_tested': False,
+        },
+    ],
 }
 
 
@@ -467,6 +541,18 @@ def compute_constraint_offset(
     was_clamped = abs(clamped_val - raw) > 1e-9
 
     itype = interaction.get('type', 'free_rigid')
+    if itype == 'hinge_x':
+        lo = float(interaction.get('min_deg', 0.0))
+        hi = float(interaction.get('max_deg', 75.0))
+        deg = lo + (hi - lo) * clamped_val
+        return {
+            'type': itype,
+            'normalized_value': round(clamped_val, 4),
+            'clamped': was_clamped,
+            'rotation_x_deg': round(deg, 3),
+            'rotation_z_deg': 0.0,
+            'translation_delta_m': [0.0, 0.0, 0.0],
+        }
     if itype == 'hinge_z':
         lo = float(interaction.get('min_deg', 0.0))
         hi = float(interaction.get('max_deg', 90.0))
@@ -475,6 +561,7 @@ def compute_constraint_offset(
             'type': itype,
             'normalized_value': round(clamped_val, 4),
             'clamped': was_clamped,
+            'rotation_x_deg': 0.0,
             'rotation_z_deg': round(deg, 3),
             'translation_delta_m': [0.0, 0.0, 0.0],
         }

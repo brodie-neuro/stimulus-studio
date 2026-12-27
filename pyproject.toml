@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "stimulus-studio"
-version = "0.6.0"
+version = "0.7.0"
 description = "Open-source research software for modular 3D stimulus authoring, portable glTF 2.0 actors, standardized Blender environments, motion QC, and reproducible factorial experiments."
 readme = "README.md"
 license = { file = "LICENSE" }

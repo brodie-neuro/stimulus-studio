@@ -87,17 +87,28 @@ class PortableStudioHandler(BaseHTTPRequestHandler):
                     return self._send_bytes(target.read_bytes(), 'image/png')
         self._send_json({'error': f'Preview {filename!r} not found for installed environment {env_id!r}.'}, 404)
 
+    def _drain_request_body(self) -> None:
+        try:
+            length = int(self.headers.get('Content-Length', '0'))
+            if 0 < length <= 1_048_576:
+                self.rfile.read(length)
+        except Exception:
+            pass
+
     def _require_loopback_json(self) -> bool:
         host = self.headers.get('Host', '')
         origin = self.headers.get('Origin')
         ctype = self.headers.get_content_type()
         if not _LOOPBACK_HOST_RE.fullmatch(host):
+            self._drain_request_body()
             self._send_json({'error': 'Loopback Host header required.'}, 403)
             return False
         if origin is not None and origin != f'http://{host}':
+            self._drain_request_body()
             self._send_json({'error': 'Cross-origin POST requests are blocked.'}, 403)
             return False
         if ctype != 'application/json':
+            self._drain_request_body()
             self._send_json({'error': 'Content-Type: application/json required.'}, 403)
             return False
         return True
