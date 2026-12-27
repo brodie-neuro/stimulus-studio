@@ -1,0 +1,22 @@
+{
+  "environment": "E18",
+  "seed": 42,
+  "fps": 24,
+  "door_position": 0.5,
+  "camera": {
+    "preset": "standard_full_body",
+    "resolution": [3840, 2160],
+    "distance_m": 3.5
+  },
+  "lighting": {
+    "preset": "morning",
+    "temperature_k": 5200
+  },
+  "props": [
+    {
+      "id": "car_keys",
+      "asset": "key",
+      "anchor": "PROP_ANCHOR_01"
+    }
+  ]
+}

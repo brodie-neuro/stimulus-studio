@@ -2,7 +2,7 @@ cff-version: 1.2.0
 title: "Stimulus Studio"
 message: "If you use Stimulus Studio, its standalone CC0 environment packages, or cleared neutral character packs in research, please cite the software using the metadata below."
 type: software
-version: "0.6.0"
+version: "0.7.0"
 license: Apache-2.0
 repository-code: "https://github.com/brodie-neuro/stimulus-studio"
 authors:

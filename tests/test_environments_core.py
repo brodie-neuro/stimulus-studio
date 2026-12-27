@@ -36,8 +36,9 @@ def _make_synthetic_blend(base: Path, name: str = 'scene.blend') -> Path:
 def test_registry_lists_17_canonical_environments_and_rejects_duplicates(tmp_path: Path) -> None:
     reg = environments.default_registry()
     all_envs = reg.list_environments()
-    assert len(all_envs) == 17
+    assert len(all_envs) == 19
     assert len(reg.list_environments(suite='expanded_8')) == 8
+    assert len(reg.list_environments(suite='episodic_vehicles')) == 2
     assert len(reg.list_environments(suite='original_5')) == 5
     assert len(reg.list_environments(suite='lifts_4')) == 4
     assert reg.get('H01')['native_fps'] == 24

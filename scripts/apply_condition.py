@@ -180,14 +180,18 @@ def apply_condition_to_scene(resolved: dict[str, Any], *, insert_proxy_actor: bo
             tested_doors.append({'semantic_id': dctrl['semantic_id'], 'found': False, 'controls_tested': False})
             continue
         before_loc = target_obj.location.copy()
+        before_rot_x = float(target_obj.rotation_euler.x)
         before_rot_z = float(target_obj.rotation_euler.z)
         dx, dy, dz = dctrl['translation_delta_m']
+        rot_x_deg = float(dctrl.get('rotation_x_deg', 0.0))
+        rot_z_deg = float(dctrl.get('rotation_z_deg', 0.0))
         target_obj.location = Vector((before_loc.x + dx, before_loc.y + dy, before_loc.z + dz))
-        target_obj.rotation_euler.z = before_rot_z + math.radians(float(dctrl['rotation_z_deg']))
+        target_obj.rotation_euler.x = before_rot_x + math.radians(rot_x_deg)
+        target_obj.rotation_euler.z = before_rot_z + math.radians(rot_z_deg)
         bpy.context.view_layer.update()
         moved_dist = (target_obj.location - before_loc).length
-        moved_rad = abs(float(target_obj.rotation_euler.z) - before_rot_z)
-        expected_move = (abs(dx) + abs(dy) + abs(dz) > 1e-6) or (abs(float(dctrl['rotation_z_deg'])) > 1e-6)
+        moved_rad = abs(float(target_obj.rotation_euler.z) - before_rot_z) + abs(float(target_obj.rotation_euler.x) - before_rot_x)
+        expected_move = (abs(dx) + abs(dy) + abs(dz) > 1e-6) or (abs(rot_x_deg) + abs(rot_z_deg) > 1e-6)
         verified = (not expected_move) or (moved_dist > 1e-5 or moved_rad > 1e-5)
         target_obj['semantic_id'] = dctrl['semantic_id']
         target_obj['controls_tested'] = verified

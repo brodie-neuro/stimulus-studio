@@ -2,21 +2,21 @@
 
 **Stimulus Studio** is an open-source, modular Python research software platform (**Apache-2.0**) for constructing controlled, reproducible 3D experimental stimuli: inspecting, anonymising, and exporting portable glTF 2.0 (`.glb`) characters; managing and standardizing standalone Blender 4.5+ environments; running humanoid rig mapping and gait/contact QC; manipulating environmental variables in isolation; and generating deterministic factorial experimental designs.
 
-> **Version `0.5.0` — Consolidated Authoritative Public Repository**
-> This repository consolidates the Stimulus Studio software, schemas, manifests, tests, portable localhost Studio UI, and documentation into one public home, while distributing large `.blend` environments (`v0.4.0`) and cleared neutral character archives (`v0.5.0`) separately via SHA-256-verified [GitHub Releases](https://github.com/brodie-neuro/stimulus-studio/releases).
+> **Version `0.7.0` — Consolidated Authoritative Public Repository (19 Standalone Environments)**
+> This repository consolidates the Stimulus Studio software, schemas, manifests, tests, portable localhost Studio UI, and documentation into one public home, while distributing large `.blend` environments (`v0.4.0`: `E01`–`E17`; `v0.7.0`: `E18`–`E19`) and cleared neutral character archives (`v0.5.0`: `C1`, `ML1`, `ML2`) separately via SHA-256-verified [GitHub Releases](https://github.com/brodie-neuro/stimulus-studio/releases).
 > Automated verification checks software, geometric, kinematic, and checksum contracts only and does **not** establish perceived realism or empirical behavioural validity (see [`VALIDATION.md`](VALIDATION.md)).
 
 ## Capability Status Overview
 
 | Capability | Status | Entry Point / Documentation |
 | --- | --- | --- |
-| **Bring Your Own Environment (BYOE)** & 17 standardized CC0 Blender environments (`E01`–`E17` / `R01`–`L04`) | **Implemented** | `stimulus-studio environments ...`, [`BYOE.md`](BYOE.md), [Release `v0.4.0`](https://github.com/brodie-neuro/stimulus-studio/releases/tag/v0.4.0) |
+| **Bring Your Own Environment (BYOE)** & 19 standardized CC0 Blender environments (`E01`–`E19` / `R01`–`L04`, `H03`–`H04`) | **Implemented** | `stimulus-studio environments ...`, [`BYOE.md`](BYOE.md), [Release `v0.4.0`](https://github.com/brodie-neuro/stimulus-studio/releases/tag/v0.4.0), [Release `v0.7.0`](https://github.com/brodie-neuro/stimulus-studio/releases/tag/v0.7.0) |
 | **Bring Your Own Character (BYOC)** GLB inspection, portable export & binary-preserving anonymisation | **Implemented** | `inspect`, `export`, `anonymize-glb`, [`BYOC.md`](BYOC.md) |
 | **Cleared Modular Neutral Characters** (`C1`, `ML1`, `ML2`; 88 mapped joints + 4 scarf accessory controls on `C1`; 22-clip current inventory) | **Implemented** | `stimulus-studio characters ...`, [`ASSET_DISTRIBUTION.md`](ASSET_DISTRIBUTION.md), Release `v0.5.0` |
 | **Humanoid Rig Mapping & Gait/Contact QC** (`rig_map`, `motion`, `contact`) | **Implemented** | `map-rig`, `motion-qc`, [`docs/motion.md`](docs/motion.md) |
 | **Interchangeable Props, Camera Calibration & Isolated Condition Control** | **Implemented** | `environments props`, `environments resolve-condition`, `scripts/apply_condition.py` |
 | **Reproducible Factorial Experiment Planning & Explicit FPS Validation** | **Implemented** | `dry-run` (`recipe.json`, `trials.csv`, `planned_events.tsv`), [`experiments/`](experiments/README.md) |
-| **Selective One-Command Asset Fetcher** (`E01`–`E17`, `C1`, `ML1`, `ML2`) | **Implemented** | `stimulus-studio fetch E01 ML1 --dest ./study_assets` (SHA-256 verified) |
+| **Selective One-Command Asset Fetcher** (`E01`–`E19`, `C1`, `ML1`, `ML2`) | **Implemented** | `stimulus-studio fetch E18 E19 ML1 --dest ./study_assets` (SHA-256 verified) |
 | **Multi-Trial Batch Planner, Remote GPU Scripts & Measured Timing Logs** | **Implemented** | `stimulus-studio batch {plan,stage,status,record-measured}` (`local_render_enabled: false`) |
 | **Portable Localhost Researcher Studio UI** | **Implemented (Core)** | `stimulus-studio studio --assets-root ./study_assets` ([`studio/`](studio/README.md)) — asset status, preview PNGs, visual condition diff & batch queue; WebGL 3D viewport planned |
 | **Facial Expression / Gaze Authoring & Object-Grasp Composition** | **Partially Implemented** | Morph preservation & `contact.py` transfer frames implemented; high-level researcher scripting API & full grasp solver planned |

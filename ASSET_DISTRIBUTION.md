@@ -33,8 +33,10 @@ All 17 archives are live at `https://github.com/brodie-neuro/stimulus-studio/rel
 | `E15` | `L02` | Canary Wharf Steel Lift | 2.68 | 258.39 | 258.21 | 27 | PASS | 2 | `65b825d89eeb` |
 | `E16` | `L03` | Kensington Heritage Lift | 3.96 | 259.72 | 259.27 | 32 | PASS | 2 | `a61def201ab1` |
 | `E17` | `L04` | Nordic Oak Limestone Lift | 3.61 | 273.45 | 273.28 | 27 | PASS | 2 | `ffa087a1e4a7` |
+| `E18` | `H03` | Suburban Driveway & Parked Hatchback (`v0.7.0`) | 83.92 | 762.20 | 751.00 | 156 | PASS | 5 | `209ebdbb4730` |
+| `E19` | `H04` | Quiet Surface Car Park & Target Bay (`v0.7.0`) | 27.76 | 521.50 | 512.13 | 117 | PASS | 5 | `05ae5cbeffd5` |
 
-- **Total across all 17 standalone archives (if downloading every environment independently):** `5.78 GB` compressed (most laboratories only need 1–2 archives, e.g., `E01` = `90.51 MB` or `E13` = `149.45 MB`).
+- **Total across all 19 standalone archives (if downloading every environment independently):** `7.04 GB` compressed (`v0.4.0` `E01`–`E17` + `v0.7.0` `E18`–`E19`; most laboratories fetch only 1–2 archives via `stimulus-studio fetch E18 E19`).
 - **Full deduplicated CC0 texture/HDRI/model library (90 Poly Haven sets):** `1.89 GB` (`510` files verified in `ASSET_MANIFEST.json`).
 
 ## Cleared Modular Character Archives (Release `v0.5.0`)

@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 ENV_ID_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$')
-VALID_SUITES = frozenset({'expanded_8', 'original_5', 'lifts_4', 'custom'})
+VALID_SUITES = frozenset({'expanded_8', 'original_5', 'lifts_4', 'episodic_vehicles', 'custom'})
 VALID_CATEGORIES = frozenset({'robot', 'human', 'child', 'general', 'custom'})
 
 COORDINATE_CONVENTION = {
@@ -22,7 +22,7 @@ COORDINATE_CONVENTION = {
     'structural_floor_z_m': 0.0,
 }
 
-# Stable canonical neutral E01-E17 environment mapping (1-to-1 with suite IDs R01..L04).
+# Stable canonical neutral E01-E19 environment mapping (1-to-1 with suite IDs R01..L04, H03, H04).
 CANONICAL_ENV_ID_MAP: dict[str, str] = {
     'E01': 'R01',
     'E02': 'R02',
@@ -41,6 +41,8 @@ CANONICAL_ENV_ID_MAP: dict[str, str] = {
     'E15': 'L02',
     'E16': 'L03',
     'E17': 'L04',
+    'E18': 'H03',
+    'E19': 'H04',
 }
 SUITE_TO_CANONICAL_ID_MAP: dict[str, str] = {v: k for k, v in CANONICAL_ENV_ID_MAP.items()}
 
@@ -280,6 +282,33 @@ BUILTIN_ENVIRONMENTS: tuple[dict[str, Any], ...] = (
         'primary_spawn_m': [0.0, 0.0, 0.0],
         'floor_elevation_m': 0.0,
         'description': 'Sunlit Nordic architectural apartment lift lobby and cab interior in pale limestone, white-oak slats, and limewash plaster.',
+    },
+    # --- Episodic Vehicle & Everyday Routine Suite (E18-E19) ---
+    {
+        'env_id': 'H03',
+        'slug': 'H03_Suburban_Driveway',
+        'title': 'Suburban Driveway and Parked Hatchback',
+        'suite': 'episodic_vehicles',
+        'category': 'human',
+        'native_fps': 24,
+        'source_blend': 'Environments_HyperReal/Expanded_Suite/H03_Suburban_Driveway.blend',
+        'preview_image': 'Environments_HyperReal/Expanded_Suite/H03_Suburban_Driveway_HD.png',
+        'primary_spawn_m': [0.0, 0.0, 0.0],
+        'floor_elevation_m': 0.0,
+        'description': 'Mundane British suburban residential morning driveway with brick-and-render facade, hinged front door, parked 5-door hatchback (hinged driver door, boot, bonnet, reverse corridor), and enclosed quiet street.',
+    },
+    {
+        'env_id': 'H04',
+        'slug': 'H04_Surface_Car_Park',
+        'title': 'Quiet Surface Car Park and Target Bay',
+        'suite': 'episodic_vehicles',
+        'category': 'human',
+        'native_fps': 24,
+        'source_blend': 'Environments_HyperReal/Expanded_Suite/H04_Surface_Car_Park.blend',
+        'preview_image': 'Environments_HyperReal/Expanded_Suite/H04_Surface_Car_Park_HD.png',
+        'primary_spawn_m': [0.0, 0.0, 0.0],
+        'floor_elevation_m': 0.0,
+        'description': 'Low-salience weathered tarmac surface car park with stenciled bays, open flanking bays around target hatchback (hinged door/boot/bonnet + reverse lane), movable shopping trolley, pedestrian walkway, and neutral retail facade.',
     },
 )
 

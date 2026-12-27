@@ -239,6 +239,34 @@
       "external_dependencies": 27,
       "texture_disk_mb": 269.57,
       "load_time_s": 0.21
+    },
+    {
+      "canonical_id": "E18",
+      "suite_id": "H03",
+      "title": "Suburban Driveway and Parked Hatchback",
+      "blend_mb": 83.92,
+      "portable_package_mb": 762.2,
+      "zip_mb": 751.0,
+      "unique_meshes": 1675,
+      "vertices": 18618780,
+      "triangles": 23539897,
+      "external_dependencies": 156,
+      "texture_disk_mb": 674.51,
+      "load_time_s": 1.303
+    },
+    {
+      "canonical_id": "E19",
+      "suite_id": "H04",
+      "title": "Quiet Surface Car Park and Target Bay",
+      "blend_mb": 27.76,
+      "portable_package_mb": 521.5,
+      "zip_mb": 512.13,
+      "unique_meshes": 697,
+      "vertices": 7195822,
+      "triangles": 7207315,
+      "external_dependencies": 117,
+      "texture_disk_mb": 742.87,
+      "load_time_s": 0.713
     }
   ],
   "synthetic_motion_qc_reference": {

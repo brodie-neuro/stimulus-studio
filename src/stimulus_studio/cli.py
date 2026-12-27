@@ -425,7 +425,7 @@ def build_parser() -> argparse.ArgumentParser:
     env_sub = p_env.add_subparsers(dest='env_command', required=True)
 
     pe_list = env_sub.add_parser('list', help='List registered standalone environments.')
-    pe_list.add_argument('--suite', choices=('expanded_8', 'original_5', 'lifts_4', 'custom'), default=None)
+    pe_list.add_argument('--suite', choices=('expanded_8', 'original_5', 'lifts_4', 'episodic_vehicles', 'custom'), default=None)
     pe_list.add_argument('--category', choices=('robot', 'human', 'child', 'general', 'custom'), default=None)
     pe_list.add_argument('--registry', type=Path, default=None, help='Optional custom BYOE registry JSON file.')
     pe_list.set_defaults(func=_cmd_env_list)

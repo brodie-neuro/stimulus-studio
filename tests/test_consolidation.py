@@ -100,21 +100,31 @@ def test_character_catalog_and_accessory_metadata() -> None:
 
 
 # ---------------------------------------------------------------------------
-# 3. Canonical E01-E17 <-> R01-L04 Environment Aliasing
+# 3. Canonical E01-E19 <-> R01-L04, H03-H04 Environment Aliasing
 # ---------------------------------------------------------------------------
 
 
-def test_canonical_e01_to_e17_aliases_consistent() -> None:
+def test_canonical_e01_to_e19_aliases_consistent() -> None:
     reg = environments.default_registry()
     items = reg.list_environments()
-    assert len(items) == 17
+    assert len(items) == 19
 
     canonical_ids = {item['canonical_id'] for item in items}
-    assert canonical_ids == {f'E{i:02d}' for i in range(1, 18)}
+    assert canonical_ids == {f'E{i:02d}' for i in range(1, 20)}
 
-    # E04 <-> H01 and E06 <-> K01 resolve identically across modules
+    # E04 <-> H01, E06 <-> K01, E18 <-> H03, E19 <-> H04 resolve identically across modules
     assert reg.get('E04')['env_id'] == 'H01'
     assert reg.get('E06')['env_id'] == 'K01'
+    assert reg.get('E18')['env_id'] == 'H03'
+    assert reg.get('E19')['env_id'] == 'H04'
+    assert len(reg.list_environments(suite='episodic_vehicles')) == 2
+    assert len(environments.get_environment_props('E18')) == 5
+    assert len(environments.get_environment_props('E19')) == 5
+    # Verify hinge_x constraint math (vehicle boot/bonnet)
+    boot_prop = next(p for p in environments.get_environment_props('E18') if p['category'] == 'vehicle_boot')
+    boot_open = environments.compute_constraint_offset(boot_prop['interaction'], 1.0)
+    assert boot_open['rotation_x_deg'] == 75.0
+    assert boot_open['rotation_z_deg'] == 0.0
     assert environments.get_staging_spec('E06')['ACTOR_SPAWN_01'] == [0.0, -0.45, 0.013]
     assert len(environments.build_standard_marker_records('E06')) == len(environments.build_standard_marker_records('K01'))
     assert len(environments.get_environment_props('E04')) == len(environments.get_environment_props('H01'))
@@ -184,8 +194,8 @@ def test_required_deliverables_and_manifests_exist() -> None:
         assert anonymize.NEUTRAL_CHAR_ID_RE.fullmatch(ch['character_id'])
 
     env_manifest = json.loads((REPO_ROOT / 'environments' / 'environment_manifest.json').read_text(encoding='utf-8'))
-    assert env_manifest['count'] == 17
-    assert len(env_manifest['environments']) == 17
+    assert env_manifest['count'] == 19
+    assert len(env_manifest['environments']) == 19
     assert all(e['armature_count'] == 0 and e['third_party_license'] != 'Apache-2.0' for e in env_manifest['environments'])
 
     clips_manifest = json.loads((REPO_ROOT / 'motions' / 'clip_inventory.json').read_text(encoding='utf-8'))
@@ -229,7 +239,7 @@ def test_portable_studio_server_loopback_and_cors_guards() -> None:
 
         with urllib.request.urlopen(f'{base}/api/environments') as resp:
             envs = json.loads(resp.read().decode('utf-8'))
-            assert len(envs['environments']) == 17
+            assert len(envs['environments']) == 19
             assert len(envs['common_props']) == 10
 
         with urllib.request.urlopen(f'{base}/api/characters?public_only=true') as resp:
