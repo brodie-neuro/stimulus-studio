@@ -19,7 +19,7 @@ Status legend:
 | **Automated verification & numerical QC** | **Implemented** | `pytest` suite across Windows & Linux (Python 3.11 & 3.12), strict `rig_map` + 30/60 Hz `motion-qc`, 17/17 Blender 4.5.17 clearance & 35/35 prop control checks, variable-isolation audits, SHA-256 archive verification. |
 | **Genuine, transparent development history** | **Implemented** | Public commits, issues, milestones (`v0.2.0`–`v0.4.0`), and reviewed PRs (#7–#12) with zero fabricated history or synthetic adoption claims. |
 | **Original Software Publication (OSP) manuscript & metadata table** | **Partially Implemented** | Draft manuscript starter exists at `paper/paper.md` and `paper/paper.bib`; must be expanded into SoftwareX's structured sections (*Motivation and significance*, *Software description*, *Illustrative examples*, *Impact*, *Conclusions*) plus mandatory SoftwareX Code Metadata Table. |
-| **Archival DOI & author/affiliation metadata** | **Partially Implemented** | `CITATION.cff` currently uses GitHub handle `brodie-neuro` and lacks a permanent Zenodo archival DOI. Before submission: add full author names, ORCIDs, institutional affiliations, and mint a Zenodo DOI for the submission release tag. |
+| **Archival DOI & author/affiliation metadata** | **Partially Implemented** | `CITATION.cff`, `pyproject.toml`, and `paper/paper.md` list author **Brodie Mangan**; before submission add ORCID, institutional affiliation, and mint a Zenodo DOI for the submission release tag. |
 | **Interactive 3D viewport & automated batch rendering orchestration** | **Partially Implemented** | Headless Blender scripts (`standardize_environment.py`, `apply_condition.py`, `place_in_blender.py`) and portable localhost Studio catalog/condition/dry-run UI (`studio/`) are implemented; browser WebGL 3D viewport + end-to-end automated multi-trial batch render queue remain **Planned / Partially Implemented**. |
 | **External empirical case study / independent lab usage** | **Planned** | Not yet performed and explicitly **not claimed**. A pilot cognitive/behavioural study or documented external reproduction run will strengthen the SoftwareX *Impact* section prior to journal submission. |
 
@@ -52,7 +52,7 @@ Status legend:
 
 ## 4. Recommended Pre-Submission Actions for Maintainers
 
-1. Populate `CITATION.cff` and `paper/paper.md` with full author names, ORCIDs, and institutional affiliations.
+1. Add ORCID and institutional affiliation metadata to `CITATION.cff` and `paper/paper.md` (author name **Brodie Mangan** is already set).
 2. Complete the SoftwareX Code Metadata Table and expand the literature comparison in `paper/paper.md` / `paper/paper.bib`.
 3. Mint a Zenodo archival release DOI mirroring the submission tag (and optionally mirror the `v0.4.0`/`v0.5.0` release assets for permanent archival).
 4. Have one independent colleague (outside the development machine) run `INSTALLATION.md` and `RESEARCHER_QUICKSTART.md` on a fresh Linux or macOS machine and log any usability feedback as GitHub Issues.

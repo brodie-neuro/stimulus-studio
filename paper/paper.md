@@ -8,7 +8,7 @@ tags:
   - cognitive neuroscience
   - reproducibility
 authors:
-  - name: brodie-neuro
+  - name: Brodie Mangan
     affiliation: 1
 affiliations:
   - name: Independent Research Maintainer (institutional metadata to be completed prior to submission)
