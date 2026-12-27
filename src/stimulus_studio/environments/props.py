@@ -178,7 +178,7 @@ ENVIRONMENT_PROP_SPECS: dict[str, list[dict[str, Any]]] = {
             'semantic_id': 'PROP_R02_CONVEYOR_PARCEL_01',
             'mesh_pattern': 'R02 | FlapSeam conv_parcel_1',
             'category': 'box',
-            'interaction': {'type': 'slide_y', 'min_m': -1.2, 'max_m': 1.2},
+            'interaction': {'type': 'slide_y', 'min_m': 0.0, 'max_m': 1.2},
             'controls_tested': False,
         },
         {
