@@ -1,0 +1,21 @@
+{
+  "environment": "H01",
+  "seed": 42,
+  "camera": {
+    "preset": "standard_full_body",
+    "resolution": [3840, 2160],
+    "distance_m": 3.5
+  },
+  "lighting": {
+    "preset": "standard",
+    "temperature_k": 5500
+  },
+  "props": [
+    {
+      "id": "target_object",
+      "asset": "orange",
+      "anchor": "PROP_ANCHOR_01"
+    }
+  ],
+  "fps": 24
+}

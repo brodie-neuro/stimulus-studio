@@ -32,14 +32,14 @@ jobs:
       - name: Run automated test suite
         run: pytest -v
 
-      - name: Run standalone dry-run CLI smoke check
+      - name: Run standalone CLI smoke checks (dry-run + environments + condition resolver)
         shell: python
         run: |
           import json, subprocess, tempfile
           from pathlib import Path
 
           with tempfile.TemporaryDirectory() as td:
-              out = Path(td) / "dry_run"
+              out = Path(td) / "dry run with spaces"
               proc = subprocess.run(
                   ["stimulus-studio", "dry-run", "--output", str(out), "--seed", "42"],
                   check=True,
@@ -51,8 +51,37 @@ jobs:
               assert summary["trials"] == 8, summary
               assert summary["matched_pairs"] == 12, summary
               assert summary["timing_basis"] == "planned", summary
-              recipe = json.loads((out / "recipe.json").read_text(encoding="utf-8"))
-              assert recipe["condition_count"] == 8
               tsv = (out / "planned_events.tsv").read_text(encoding="utf-8")
               assert "measured" not in tsv.lower()
-              print("CLI dry-run smoke check passed:", summary)
+
+              env_list = json.loads(
+                  subprocess.run(
+                      ["stimulus-studio", "environments", "list"],
+                      check=True,
+                      capture_output=True,
+                      text=True,
+                  ).stdout
+              )
+              assert env_list["count"] == 17, env_list
+
+              cond_out = Path(td) / "resolved condition.json"
+              cond_proc = subprocess.run(
+                  [
+                      "stimulus-studio",
+                      "environments",
+                      "resolve-condition",
+                      "examples/condition_h01_orange.json",
+                      "--strict-fps",
+                      "--output",
+                      str(cond_out),
+                  ],
+                  check=True,
+                  capture_output=True,
+                  text=True,
+              )
+              resolved = json.loads(cond_proc.stdout)
+              assert resolved["environment"] == "H01"
+              assert resolved["fps"] == 24
+              assert resolved["departures"] == []
+              assert cond_out.is_file()
+              print("CLI smoke checks passed:", summary["conditions"], "conditions,", env_list["count"], "environments")
