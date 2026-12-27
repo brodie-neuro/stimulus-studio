@@ -1,0 +1,46 @@
+Stimulus Studio
+Copyright 2026 Stimulus Studio contributors
+
+This software is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+================================================================================
+Upstream & Third-Party Attribution Notices
+================================================================================
+
+1. Poly Haven CC0 Assets (Environments E01–E17 Release Packages)
+   External PBR textures (50 sets), HDRI light probes (13), and 3D photogrammetry
+   models (27) distributed inside Stimulus Studio standalone environment archives
+   are sourced from Poly Haven (https://polyhaven.com) under the Creative Commons
+   Zero v1.0 Universal Public Domain Dedication (CC0-1.0). Third-party CC0 assets
+   retain their original CC0-1.0 status and are not relicensed under Apache-2.0.
+   See ASSET_MANIFEST.json, ASSET_MANIFEST.csv, and THIRD_PARTY_NOTICES.md.
+
+2. Google GNM (Generative aNthropometric Model)
+   https://github.com/google/GNM · https://huggingface.co/google/gnm-v4
+   Licensed under the Apache License, Version 2.0.
+   Includes tongue animation meshes adapted from Salvador Medina under the MIT
+   License (Copyright (c) 2022 Salvador Medina).
+
+3. Meta Momentum Human Rig (MHR)
+   https://github.com/facebookresearch/MHR
+   Copyright (c) Meta Platforms, Inc. and affiliates.
+   Licensed under the Apache License, Version 2.0.
+
+4. Microsoft Rocketbox & MoveBox
+   https://github.com/microsoft/Microsoft-Rocketbox
+   https://github.com/microsoft/MoveBox-for-Microsoft-Rocketbox
+   Copyright (c) 2020 Microsoft. Licensed under the MIT License.
+
+5. Carnegie Mellon University Graphics Lab Motion Capture Database (CMU Mocap)
+   "The data used in this project was obtained from mocap.cs.cmu.edu.
+   The database was created with funding from NSF EIA-0196217."
+   MotionBuilder-friendly BVH conversion by Bruce Hahne (cgspeed.com, 2010),
+   unrestricted academic and commercial use with attribution.
+
+6. 100STYLE Motion Dataset (Reference/Diagnostic Benchmarking Only)
+   Ian Mason, Sebastian Starke, Taku Komura (2022/2023), Zenodo record 8127870.
+   Licensed under Creative Commons Attribution 4.0 International (CC-BY-4.0).
+
+7. Blender 4.5 LTS
+   Optional 3D authoring and rendering engine (GPL-2.0-or-later); invoked only as
+   an external user-installed command-line process and not bundled in this repository.

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/brodie-neuro/stimulus-studio/schemas/experiment_recipe.schema.json",
+  "title": "Stimulus Studio Non-Visual Factorial Experiment Recipe",
+  "type": "object",
+  "required": ["schema", "timing_basis", "seed", "repeats", "factors", "fixed"],
+  "properties": {
+    "schema": { "type": "integer", "const": 1 },
+    "timing_basis": { "type": "string", "const": "planned" },
+    "seed": { "type": "integer" },
+    "repeats": { "type": "integer", "minimum": 1, "maximum": 100 },
+    "factors": {
+      "type": "object",
+      "required": ["actors", "environments", "props"]
+    },
+    "fixed": {
+      "type": "object",
+      "required": ["camera", "lighting", "duration_s", "fps", "total_frames", "motion", "planned_events"]
+    }
+  }
+}

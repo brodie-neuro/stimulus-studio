@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "count": 22,
+  "clips": [
+    "Idle_Stance",
+    "Walk_Cycle",
+    "Jog_Cycle",
+    "Sprint_Dash",
+    "Forward_Lunge",
+    "Side_Walk",
+    "Turn_90_Walk",
+    "Pivot_Turn_360",
+    "Backpedal_Walk",
+    "Crouch_Walk",
+    "Crouch_Jump",
+    "Everyday_Action_Flow",
+    "Narrative_Sequence_Chain",
+    "Biomechanical_Master_DOF",
+    "Cinema_Human_Presence",
+    "Full_DOF_ROM",
+    "Hand_Wrist_DOF",
+    "Object_Manipulation",
+    "Arms_Up",
+    "Arms_Out",
+    "Dance_Groove",
+    "Dance_Move_Around"
+  ],
+  "scope_note": "Current embedded animation inventory only. These 22 clips are NOT claimed to be a complete biomechanical movement system or 22 independently validated behaviours."
+}

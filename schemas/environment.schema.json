@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/brodie-neuro/stimulus-studio/schemas/environment.schema.json",
+  "title": "Stimulus Studio Portable Environment Package Metadata",
+  "type": "object",
+  "required": ["schema_version", "env_id", "blend_file", "software_license", "native_fps", "armature_count", "contains_characters", "dependencies"],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "env_id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$" },
+    "canonical_id": { "type": "string" },
+    "package_mode": { "type": "string", "enum": ["standalone", "shared_library"] },
+    "blend_file": { "type": "string" },
+    "software_license": { "type": "string", "const": "Apache-2.0" },
+    "third_party_asset_license": { "type": "string", "not": { "const": "Apache-2.0" } },
+    "native_fps": { "type": "integer", "minimum": 1, "maximum": 240 },
+    "armature_count": { "type": "integer", "const": 0 },
+    "contains_characters": { "type": "boolean", "const": false },
+    "dependencies": { "type": "array" },
+    "markers": { "type": "array" },
+    "cameras": { "type": "array" },
+    "props": { "type": "array" },
+    "benchmarks": { "type": "object" }
+  }
+}

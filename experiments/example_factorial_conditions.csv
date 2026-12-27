@@ -1,0 +1,9 @@
+condition,actor,environment,prop,action,camera,light,fps,contact_frame_zero_based,timing_basis,status
+C01,C1,E13,apple,pick_and_replace,CAMERA_STANDARD,standard_5500k,24,48,planned,planned
+C02,C1,E13,orange,pick_and_replace,CAMERA_STANDARD,standard_5500k,24,48,planned,planned
+C03,C1,E12,apple,pick_and_replace,CAMERA_STANDARD,standard_5500k,24,48,planned,planned
+C04,C1,E12,orange,pick_and_replace,CAMERA_STANDARD,standard_5500k,24,48,planned,planned
+C05,ML1,E13,apple,pick_and_replace,CAMERA_STANDARD,standard_5500k,24,48,planned,planned
+C06,ML1,E13,orange,pick_and_replace,CAMERA_STANDARD,standard_5500k,24,48,planned,planned
+C07,ML1,E12,apple,pick_and_replace,CAMERA_STANDARD,standard_5500k,24,48,planned,planned
+C08,ML1,E12,orange,pick_and_replace,CAMERA_STANDARD,standard_5500k,24,48,planned,planned
