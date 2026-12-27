@@ -329,10 +329,12 @@ ENVIRONMENT_STAGING_SPECS: dict[str, dict[str, Any]] = {
 
 
 def get_staging_spec(env_id: str) -> dict[str, Any]:
-    """Return the validated staging marker specification for a canonical environment."""
-    if env_id not in ENVIRONMENT_STAGING_SPECS:
+    """Return the validated staging marker specification for a canonical environment (accepts E01-E17 or R01-L04)."""
+    from .registry import resolve_env_alias
+    key = resolve_env_alias(env_id)
+    if key not in ENVIRONMENT_STAGING_SPECS:
         raise KeyError(f'No built-in staging spec for environment {env_id!r}')
-    return copy.deepcopy(ENVIRONMENT_STAGING_SPECS[env_id])
+    return copy.deepcopy(ENVIRONMENT_STAGING_SPECS[key])
 
 
 def get_proxy_spec(kind: str = 'adult') -> dict[str, Any]:

@@ -68,9 +68,12 @@ from .props import (
 )
 from .registry import (
     BUILTIN_ENVIRONMENTS,
+    CANONICAL_ENV_ID_MAP,
     COORDINATE_CONVENTION,
+    SUITE_TO_CANONICAL_ID_MAP,
     EnvironmentRegistry,
     default_registry,
+    resolve_env_alias,
     validate_env_id,
     validate_unique_env_ids,
 )
@@ -84,6 +87,7 @@ from .validation import (
 __all__ = [
     'BUILTIN_ENVIRONMENTS',
     'CAMERA_PRESETS',
+    'CANONICAL_ENV_ID_MAP',
     'CLOSE_DETAIL_DISTANCE_M',
     'COMMON_PROP_LIBRARY',
     'CONDITION_SCHEMA_VERSION',
@@ -99,6 +103,7 @@ __all__ = [
     'PREVIEW_RESOLUTION',
     'PRODUCTION_RESOLUTION',
     'STANDARD_MARKER_IDS',
+    'SUITE_TO_CANONICAL_ID_MAP',
     'TIME_OF_DAY_PRESETS',
     'VALID_CLUTTER_LEVELS',
     'VALID_FPS_POLICIES',
@@ -131,6 +136,7 @@ __all__ = [
     'resolve_asset_root',
     'resolve_condition',
     'resolve_dependency_file',
+    'resolve_env_alias',
     'resolve_environment_package_dir',
     'resolve_environment_root',
     'resolve_lighting_condition',

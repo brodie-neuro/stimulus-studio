@@ -18,13 +18,15 @@ from .experiment import (
     run_dry_run,
     write_dry_run,
 )
-from . import environments
+from . import anonymize, characters, environments
 from .portable import digest, export, inspect, load_glb, rewrite_transforms, save_glb, vec
 
-__version__ = '0.4.0'
+__version__ = '0.5.0'
 
 __all__ = [
     '__version__',
+    'anonymize',
+    'characters',
     'environments',
     'DEFAULT_ACTORS',
     'DEFAULT_DURATION_S',

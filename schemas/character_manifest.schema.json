@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/brodie-neuro/stimulus-studio/schemas/character_manifest.schema.json",
+  "title": "Stimulus Studio Neutral Character Catalog Manifest",
+  "type": "object",
+  "required": ["schema_version", "characters", "clip_inventory"],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["character_id", "kind", "status", "mapped_skeletal_joints", "accessory_controls", "embedded_clip_count"],
+        "properties": {
+          "character_id": { "type": "string", "pattern": "^(?:C[1-9]\\d*|ML[1-9]\\d*)$" },
+          "kind": { "type": "string", "enum": ["human", "robot"] },
+          "status": { "type": "string", "enum": ["public_release_eligible", "local_restricted_not_distributed"] },
+          "mapped_skeletal_joints": { "type": "integer", "minimum": 1 },
+          "accessory_controls": { "type": "integer", "minimum": 0 },
+          "embedded_clip_count": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "clip_inventory": {
+      "type": "object",
+      "required": ["count", "clips", "scope_note"]
+    }
+  }
+}

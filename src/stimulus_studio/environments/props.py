@@ -446,8 +446,10 @@ def get_common_prop(asset_name: str) -> dict[str, Any]:
 
 
 def get_environment_props(env_id: str) -> list[dict[str, Any]]:
-    """Return environment-native manipulable prop descriptors."""
-    return copy.deepcopy(ENVIRONMENT_PROP_SPECS.get(env_id, []))
+    """Return environment-native manipulable prop descriptors (accepts E01-E17 or R01-L04)."""
+    from .registry import resolve_env_alias
+    key = resolve_env_alias(env_id)
+    return copy.deepcopy(ENVIRONMENT_PROP_SPECS.get(key, []))
 
 
 def compute_constraint_offset(
