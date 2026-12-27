@@ -102,6 +102,35 @@ jobs:
               assert resolved["fps"] == 24
               assert resolved["departures"] == []
               assert cond_out.is_file()
+
+              fetch_dry = json.loads(
+                  subprocess.run(
+                      [py, "-m", "stimulus_studio", "fetch", "E01", "ML1", "--dry-run"],
+                      check=True,
+                      capture_output=True,
+                      text=True,
+                  ).stdout
+              )
+              assert fetch_dry["ok"] is True and len(fetch_dry["items"]) == 2
+
+              batch_dir = Path(td) / "batch plan with spaces"
+              batch_plan = json.loads(
+                  subprocess.run(
+                      [
+                          py, "-m", "stimulus_studio", "batch", "plan",
+                          "--actors", "C1,ML1", "--environments", "E01,E04",
+                          "--props", "apple,orange", "--fps", "24",
+                          "--profile", "production", "--output", str(batch_dir),
+                      ],
+                      check=True,
+                      capture_output=True,
+                      text=True,
+                  ).stdout
+              )
+              assert batch_plan["ok"] is True
+              assert batch_plan["local_render_enabled"] is False
+              assert batch_plan["trial_count"] == 8
+              assert (batch_dir / "render_batch.sh").is_file()
               print(
                   "CLI smoke checks passed:",
                   summary["conditions"],
@@ -109,5 +138,7 @@ jobs:
                   env_list["count"],
                   "environments,",
                   len(char_list["characters"]),
-                  "public characters",
+                  "public characters,",
+                  batch_plan["trial_count"],
+                  "batch trials",
               )

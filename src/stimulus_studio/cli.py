@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 import sys
 
-from . import __version__, anonymize, characters, environments, experiment, portable
+from . import __version__, anonymize, batch, characters, environments, experiment, fetch, portable
 
 
 def _cmd_inspect(args: argparse.Namespace) -> int:
@@ -213,7 +213,97 @@ def _cmd_studio(args: argparse.Namespace) -> int:
     if str(repo_root) not in sys.path:
         sys.path.insert(0, str(repo_root))
     from studio.server import run_studio_server
-    return run_studio_server(host=args.host, port=args.port)
+    return run_studio_server(host=args.host, port=args.port, assets_root=args.assets_root)
+
+
+def _cmd_fetch(args: argparse.Namespace) -> int:
+    if args.list_assets:
+        items = fetch.list_fetchable_assets(kind=args.kind, base_url=args.base_url)
+        print(json.dumps({'count': len(items), 'assets': items}, indent=2))
+        return 0
+    if not args.targets:
+        raise ValueError('Provide one or more asset IDs (e.g. E01 ML1) or pass --list.')
+    res = fetch.fetch_assets(
+        args.targets,
+        args.dest,
+        base_url=args.base_url,
+        source_dir=args.source_dir,
+        dry_run=args.dry_run,
+        verify=not args.no_verify,
+        overwrite=args.overwrite,
+        verify_pinned_sha=not args.skip_pinned_sha,
+        shared_assets_root=args.shared_assets,
+    )
+    print(json.dumps(res, indent=2))
+    return 0
+
+
+def _cmd_batch(args: argparse.Namespace) -> int:
+    if args.batch_command == 'plan':
+        if args.recipe is not None:
+            recipe = experiment.load_recipe_spec(args.recipe)
+        else:
+            recipe = experiment.default_recipe_spec(
+                actors=[p.strip() for p in args.actors.split(',') if p.strip()],
+                environments=[p.strip() for p in args.environments.split(',') if p.strip()],
+                props=[p.strip() for p in args.props.split(',') if p.strip()],
+                seed=args.seed,
+                repeats=args.repeats,
+                duration_s=args.duration,
+                fps=args.fps,
+                fps_policy=args.fps_policy,
+            )
+        res = batch.plan_batch(
+            recipe,
+            args.output,
+            assets_root=args.assets_root,
+            profile=args.profile,
+            engine=args.engine,
+            camera_preset=args.camera_preset,
+            lighting_preset=args.lighting_preset,
+            strict_fps=args.strict_fps,
+            overwrite=args.overwrite,
+        )
+        summary = {
+            'ok': res['ok'],
+            'batch_sha256': res['manifest']['batch_sha256'],
+            'trial_count': res['manifest']['trial_count'],
+            'profile': res['manifest']['render_profile_name'],
+            'local_render_enabled': res['manifest']['local_render_enabled'],
+            'written': res['written'],
+        }
+        print(json.dumps(summary, indent=2))
+        return 0
+
+    if args.batch_command == 'status':
+        print(json.dumps(batch.batch_status(args.manifest), indent=2))
+        return 0
+
+    if args.batch_command == 'stage':
+        res = batch.stage_batch(
+            args.manifest,
+            assets_root=args.assets_root,
+            blender_exe=args.blender,
+            resume=not args.no_resume,
+            dry_run=args.dry_run,
+        )
+        print(json.dumps(res, indent=2))
+        return 0 if res['ok'] else 1
+
+    if args.batch_command == 'record-measured':
+        raw = json.loads(args.measurements.read_text(encoding='utf-8'))
+        records = raw['events'] if isinstance(raw, dict) and isinstance(raw.get('events'), list) else raw
+        res = batch.record_measured_events(
+            args.manifest,
+            records,
+            args.output,
+            summary_json=args.summary_json,
+            max_abs_delta_ms=args.max_delta_ms,
+        )
+        print(json.dumps(res, indent=2))
+        return 0 if res['ok'] else 1
+
+    return 1
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -254,7 +344,65 @@ def build_parser() -> argparse.ArgumentParser:
     p_studio = sub.add_parser('studio', help='Start the portable localhost researcher Studio web interface (never auto-opens external executables).')
     p_studio.add_argument('--host', type=str, default='127.0.0.1', help='Loopback bind address (default: 127.0.0.1).')
     p_studio.add_argument('--port', type=int, default=8765, help='Port number (default: 8765).')
+    p_studio.add_argument('--assets-root', type=Path, default=None, help='Optional local assets root directory (environments/ and characters/).')
     p_studio.set_defaults(func=_cmd_studio)
+
+    p_fetch = sub.add_parser('fetch', help='Download, SHA-256 verify, and install selective environment (E01-E17) or character (C1, ML1, ML2) release packs.')
+    p_fetch.add_argument('targets', nargs='*', help='Asset IDs to fetch (e.g. E01 E04 C1 ML1).')
+    p_fetch.add_argument('--list', dest='list_assets', action='store_true', help='List all fetchable release assets and exit.')
+    p_fetch.add_argument('--kind', choices=('environment', 'character'), default=None, help='Filter --list by asset kind.')
+    p_fetch.add_argument('--dest', type=Path, default=Path('./study_assets'), help='Destination root directory (default: ./study_assets).')
+    p_fetch.add_argument('--base-url', type=str, default=fetch.DEFAULT_GITHUB_DOWNLOAD_BASE, help='Optional custom release base URL.')
+    p_fetch.add_argument('--source-dir', type=Path, default=None, help='Optional local directory containing pre-downloaded .zip/.sha256 archives (offline mode).')
+    p_fetch.add_argument('--shared-assets', type=Path, default=None, help='Optional shared CC0 asset library root.')
+    p_fetch.add_argument('--dry-run', action='store_true', help='Print exact download URLs, sizes, SHA-256s, and paths without downloading.')
+    p_fetch.add_argument('--no-verify', action='store_true', help='Skip SHA-256 and package verification.')
+    p_fetch.add_argument('--skip-pinned-sha', action='store_true', help='Only verify companion .sha256 sidecar (for custom mirrors).')
+    p_fetch.add_argument('--overwrite', action='store_true', help='Replace existing installed packages.')
+    p_fetch.set_defaults(func=_cmd_fetch)
+
+    p_batch = sub.add_parser('batch', help='Plan multi-trial scenes, generate remote GPU render scripts, stage .blends headlessly, and record measured_events.tsv.')
+    batch_sub = p_batch.add_subparsers(dest='batch_command', required=True)
+
+    pb_plan = batch_sub.add_parser('plan', help='Create batch_manifest.json, per-trial condition JSONs, and remote GPU render scripts (never renders locally).')
+    pb_plan.add_argument('--recipe', type=Path, default=None, help='Optional input recipe.json file.')
+    pb_plan.add_argument('--actors', type=str, default='C1,ML1', help='Comma-separated actor IDs (when --recipe is omitted).')
+    pb_plan.add_argument('--environments', type=str, default='E01,E04', help='Comma-separated environment IDs.')
+    pb_plan.add_argument('--props', type=str, default='apple,orange', help='Comma-separated prop IDs.')
+    pb_plan.add_argument('--seed', type=int, default=experiment.DEFAULT_SEED)
+    pb_plan.add_argument('--repeats', type=int, default=1)
+    pb_plan.add_argument('--duration', type=float, default=experiment.DEFAULT_DURATION_S)
+    pb_plan.add_argument('--fps', type=int, default=24)
+    pb_plan.add_argument('--fps-policy', choices=('strict', 'explicit_override'), default='strict')
+    pb_plan.add_argument('--profile', choices=('preview', 'production'), default='production')
+    pb_plan.add_argument('--engine', choices=('CYCLES', 'BLENDER_EEVEE_NEXT'), default='CYCLES')
+    pb_plan.add_argument('--camera-preset', type=str, default='standard_full_body')
+    pb_plan.add_argument('--lighting-preset', type=str, default='standard')
+    pb_plan.add_argument('--strict-fps', action='store_true')
+    pb_plan.add_argument('--assets-root', type=Path, default=None)
+    pb_plan.add_argument('--output', type=Path, required=True, help='Output batch directory.')
+    pb_plan.add_argument('--overwrite', action='store_true')
+    pb_plan.set_defaults(func=_cmd_batch)
+
+    pb_status = batch_sub.add_parser('status', help='Print JSON progress summary for a batch_manifest.json.')
+    pb_status.add_argument('manifest', type=Path)
+    pb_status.set_defaults(func=_cmd_batch)
+
+    pb_stage = batch_sub.add_parser('stage', help='Stage per-trial .blend scenes headlessly with resume support (stage-only, never renders).')
+    pb_stage.add_argument('manifest', type=Path)
+    pb_stage.add_argument('--assets-root', type=Path, default=None)
+    pb_stage.add_argument('--blender', type=Path, default=None)
+    pb_stage.add_argument('--no-resume', action='store_true')
+    pb_stage.add_argument('--dry-run', action='store_true', help='Print planned headless Blender staging commands without executing.')
+    pb_stage.set_defaults(func=_cmd_batch)
+
+    pb_meas = batch_sub.add_parser('record-measured', help='Validate post-render timing observations and write measured_events.tsv separate from planned_events.tsv.')
+    pb_meas.add_argument('--manifest', type=Path, required=True)
+    pb_meas.add_argument('--measurements', type=Path, required=True, help='JSON list (or {"events": [...]}) of observed trial event timings.')
+    pb_meas.add_argument('--output', type=Path, required=True, help='Output path for measured_events.tsv.')
+    pb_meas.add_argument('--summary-json', type=Path, default=None)
+    pb_meas.add_argument('--max-delta-ms', type=float, default=None, help='Optional tolerance threshold in ms.')
+    pb_meas.set_defaults(func=_cmd_batch)
 
     p_dry = sub.add_parser('dry-run', help='Generate a non-visual factorial recipe, trial CSV, and planned-event TSV.')
     p_dry.add_argument('--recipe', type=Path, default=None, help='Optional input recipe JSON file.')

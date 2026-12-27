@@ -9,9 +9,10 @@ tags:
   - reproducibility
 authors:
   - name: Brodie Mangan
+    orcid: 0009-0002-8466-5423
     affiliation: 1
 affiliations:
-  - name: Independent Research Maintainer (institutional metadata to be completed prior to submission)
+  - name: Memory Lab, Hebrew University of Jerusalem
     index: 1
 date: 2026-12-27
 bibliography: paper.bib

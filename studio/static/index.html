@@ -5,74 +5,208 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Stimulus Studio — Portable Researcher Interface</title>
   <style>
-    :root { --bg: #0f131a; --card: #171d27; --border: #283244; --text: #e8edf5; --muted: #9aa7bd; --accent: #4db6e5; }
+    :root { --bg: #0d1117; --card: #161b22; --panel: #0a0e14; --border: #2a3342; --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff; --ok: #3fb950; --warn: #d29922; --bad: #f85149; }
+    * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); }
-    header { padding: 18px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-    main { max-width: 1180px; margin: 20px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    header { padding: 16px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    h1 { margin: 0; font-size: 1.2rem; }
+    h2 { margin: 0 0 12px; font-size: 1.02rem; color: var(--accent); }
+    h3 { margin: 12px 0 6px; font-size: 0.9rem; color: var(--text); }
+    .sub { font-size: 0.8rem; color: var(--muted); }
+    nav { display: flex; gap: 8px; padding: 12px 24px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .tab { padding: 8px 14px; border: 1px solid var(--border); border-bottom: none; border-radius: 8px 8px 0 0; background: var(--panel); color: var(--muted); cursor: pointer; font-weight: 600; font-size: 0.85rem; }
+    .tab.active { background: var(--card); color: var(--text); border-color: var(--accent); }
+    main { max-width: 1260px; margin: 18px auto 40px; padding: 0 20px; }
+    .view { display: none; }
+    .view.active { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .full { grid-column: 1 / -1; }
     section { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
-    h1 { margin: 0; font-size: 1.25rem; }
-    h2 { margin: 0 0 12px; font-size: 1.05rem; color: var(--accent); }
-    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 8px 0 4px; }
-    select, input, button { width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border); background: #0c1016; color: var(--text); }
-    button { background: var(--accent); color: #081018; font-weight: 600; cursor: pointer; margin-top: 12px; }
-    pre { background: #0a0d12; padding: 12px; border-radius: 6px; overflow: auto; max-height: 290px; font-size: 0.78rem; border: 1px solid var(--border); }
-    .pill { font-size: 0.78rem; color: var(--muted); }
-    @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin: 8px 0 4px; }
+    select, input, button { width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font-size: 0.86rem; }
+    button.primary { background: var(--accent); color: #071019; font-weight: 700; cursor: pointer; margin-top: 12px; }
+    button.mini { width: auto; padding: 4px 10px; font-size: 0.76rem; cursor: pointer; margin-top: 0; }
+    pre { background: var(--panel); padding: 12px; border-radius: 6px; overflow: auto; max-height: 310px; font-size: 0.76rem; border: 1px solid var(--border); margin: 10px 0 0; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; border: 1px solid var(--border); }
+    .badge.ok { color: var(--ok); border-color: var(--ok); }
+    .badge.warn { color: var(--warn); border-color: var(--warn); }
+    .badge.bad { color: var(--bad); border-color: var(--bad); }
+    .asset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; margin-top: 12px; }
+    .asset-card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .preview-strip { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    .preview-strip img { max-width: 100%; width: 240px; border-radius: 6px; border: 1px solid var(--border); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; color: #a5d6ff; }
+    @media (max-width: 900px) { .view.active, .row2 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <header>
     <div>
       <h1>Stimulus Studio — Portable Researcher Interface</h1>
-      <div class="pill">Open-source Apache-2.0 · Offline condition builder, BYOC/BYOE catalog &amp; non-visual factorial dry-run</div>
+      <div class="sub">Apache-2.0 · Offline-capable catalog, preview viewer, visual condition diff &amp; remote GPU batch planner (zero local rendering)</div>
     </div>
-    <span id="healthBadge" class="pill">Connecting…</span>
+    <span id="healthBadge" class="badge">Connecting…</span>
   </header>
+
+  <nav>
+    <button class="tab active" data-tab="assets">1. Asset Library &amp; Previews</button>
+    <button class="tab" data-tab="diff">2. Condition Builder &amp; Visual Diff</button>
+    <button class="tab" data-tab="batch">3. Factorial &amp; Remote Batch Queue</button>
+    <button class="tab" data-tab="chars">4. Characters &amp; Clip Scope</button>
+  </nav>
+
   <main>
-    <section>
-      <h2>1. Environment &amp; Prop Condition Builder</h2>
-      <label for="envSelect">Environment (Canonical E01–E17 / Suite ID)</label>
-      <select id="envSelect"></select>
-      <label for="propSelect">Target Prop (CC0 Common Library)</label>
-      <select id="propSelect"></select>
-      <label for="camPreset">Camera Preset</label>
-      <select id="camPreset">
-        <option value="standard_full_body">standard_full_body (3.5 m, 62% actor height)</option>
-        <option value="wide_context">wide_context (4.6 m, 45% actor height)</option>
-        <option value="upper_body">upper_body (2.6 m eye-level)</option>
-        <option value="close_detail">close_detail (2.0 m close evaluation)</option>
-      </select>
-      <label for="tempK">Lighting Temperature (Kelvin)</label>
-      <input id="tempK" type="number" min="1800" max="12000" step="100" value="5500" />
-      <label for="doorPos">Door Opening (0.0 closed – 1.0 open)</label>
-      <input id="doorPos" type="number" min="0" max="1" step="0.1" value="0.0" />
-      <label for="condFps">Target FPS (native environments = 24 FPS)</label>
-      <input id="condFps" type="number" min="1" max="120" value="24" />
-      <button id="resolveBtn" type="button">Resolve &amp; Validate Condition JSON</button>
-      <pre id="condOut">Click "Resolve &amp; Validate Condition JSON" to compute camera matrices, lighting RGB, prop anchor, and departures.</pre>
-    </section>
+    <!-- TAB 1: ASSET LIBRARY & PREVIEWS -->
+    <div id="tab-assets" class="view active">
+      <section class="full">
+        <h2>Installed &amp; Downloadable Assets (Selective Fetch)</h2>
+        <div id="assetSummary" class="sub">Scanning local assets root…</div>
+        <div id="envAssetGrid" class="asset-grid"></div>
+        <h3>Cleared Modular Character Packs (Release v0.5.0)</h3>
+        <div id="charAssetGrid" class="asset-grid"></div>
+      </section>
+    </div>
 
-    <section>
-      <h2>2. Non-Visual 2×2×2 Factorial Experiment Dry Run</h2>
-      <label for="dryActors">Actors (comma-separated neutral IDs)</label>
-      <input id="dryActors" value="C1,ML1" />
-      <label for="dryEnvs">Environments (comma-separated E01–E17 or custom IDs)</label>
-      <input id="dryEnvs" value="E04,E05" />
-      <label for="dryProps">Props</label>
-      <input id="dryProps" value="apple,orange" />
-      <label for="dryFps">Fixed FPS</label>
-      <input id="dryFps" type="number" value="24" />
-      <label for="drySeed">Randomisation Seed</label>
-      <input id="drySeed" type="number" value="42" />
-      <button id="dryRunBtn" type="button">Generate Factorial Recipe &amp; Planned Schedule</button>
-      <pre id="dryOut">All dry-run event timings are explicitly marked timing_basis = "planned" and never "measured".</pre>
-    </section>
+    <!-- TAB 2: CONDITION BUILDER & VISUAL DIFF -->
+    <div id="tab-diff" class="view">
+      <section>
+        <h2>Condition A (Baseline)</h2>
+        <label for="envA">Environment</label>
+        <select id="envA"></select>
+        <div class="row2">
+          <div>
+            <label for="propA">Target Prop (CC0)</label>
+            <select id="propA"></select>
+          </div>
+          <div>
+            <label for="camA">Camera Preset</label>
+            <select id="camA">
+              <option value="standard_full_body">standard_full_body (3.5 m)</option>
+              <option value="wide_context">wide_context (4.6 m)</option>
+              <option value="upper_body">upper_body (2.6 m)</option>
+              <option value="close_detail">close_detail (2.0 m)</option>
+            </select>
+          </div>
+        </div>
+        <div class="row2">
+          <div>
+            <label for="tempA">Lighting Kelvin</label>
+            <input id="tempA" type="number" min="1800" max="12000" step="100" value="5500" />
+          </div>
+          <div>
+            <label for="doorA">Door Position (0–1)</label>
+            <input id="doorA" type="number" min="0" max="1" step="0.1" value="0.0" />
+          </div>
+        </div>
+        <label for="fpsA">Target FPS</label>
+        <input id="fpsA" type="number" min="1" max="120" value="24" />
+        <button id="resolveABtn" class="primary" type="button">Resolve Condition A Only</button>
+      </section>
 
-    <section style="grid-column: 1 / -1;">
-      <h2>3. Neutral Character &amp; Embedded Clip Inventory (BYOC Compatible)</h2>
-      <pre id="charOut">Loading catalog…</pre>
-    </section>
+      <section>
+        <h2>Condition B (Manipulated Comparison)</h2>
+        <label for="envB">Environment</label>
+        <select id="envB"></select>
+        <div class="row2">
+          <div>
+            <label for="propB">Target Prop (CC0)</label>
+            <select id="propB"></select>
+          </div>
+          <div>
+            <label for="camB">Camera Preset</label>
+            <select id="camB">
+              <option value="standard_full_body">standard_full_body (3.5 m)</option>
+              <option value="wide_context">wide_context (4.6 m)</option>
+              <option value="upper_body">upper_body (2.6 m)</option>
+              <option value="close_detail">close_detail (2.0 m)</option>
+            </select>
+          </div>
+        </div>
+        <div class="row2">
+          <div>
+            <label for="tempB">Lighting Kelvin</label>
+            <input id="tempB" type="number" min="1800" max="12000" step="100" value="5500" />
+          </div>
+          <div>
+            <label for="doorB">Door Position (0–1)</label>
+            <input id="doorB" type="number" min="0" max="1" step="0.1" value="0.0" />
+          </div>
+        </div>
+        <label for="expChanged">Expected Changed Factors (comma-separated: props, lighting, door_position, camera, environment)</label>
+        <input id="expChanged" value="props" />
+        <button id="diffBtn" class="primary" type="button">Run Side-by-Side Variable-Isolation Diff</button>
+      </section>
+
+      <section class="full">
+        <h2>Condition Resolution &amp; Variable-Isolation Audit</h2>
+        <div id="diffChips" class="chips"></div>
+        <pre id="diffOut">Choose Condition A and Condition B, then run a side-by-side variable-isolation check.</pre>
+      </section>
+    </div>
+
+    <!-- TAB 3: FACTORIAL & REMOTE BATCH QUEUE -->
+    <div id="tab-batch" class="view">
+      <section>
+        <h2>Factorial Recipe &amp; Remote GPU Batch Planner</h2>
+        <div class="sub">Plans resumable multi-trial scenes and exports remote GPU render scripts without rendering locally.</div>
+        <label for="batchActors">Actors (neutral IDs)</label>
+        <input id="batchActors" value="C1,ML1" />
+        <label for="batchEnvs">Environments (E01–E17 or BYOE)</label>
+        <input id="batchEnvs" value="E01,E04" />
+        <label for="batchProps">Props</label>
+        <input id="batchProps" value="apple,orange" />
+        <div class="row2">
+          <div>
+            <label for="batchProfile">Render Profile (Remote)</label>
+            <select id="batchProfile">
+              <option value="production">production (3840×2160, 256 samples)</option>
+              <option value="preview">preview (1440×810, 64 samples)</option>
+            </select>
+          </div>
+          <div>
+            <label for="batchEngine">Render Engine</label>
+            <select id="batchEngine">
+              <option value="CYCLES">CYCLES</option>
+              <option value="BLENDER_EEVEE_NEXT">BLENDER_EEVEE_NEXT</option>
+            </select>
+          </div>
+        </div>
+        <div class="row2">
+          <div>
+            <label for="batchFps">Fixed FPS</label>
+            <input id="batchFps" type="number" value="24" />
+          </div>
+          <div>
+            <label for="batchSeed">Randomisation Seed</label>
+            <input id="batchSeed" type="number" value="42" />
+          </div>
+        </div>
+        <button id="planBatchBtn" class="primary" type="button">Build Batch Manifest &amp; Remote Render Script</button>
+      </section>
+
+      <section>
+        <h2>Remote GPU Shell Script (<code>render_batch.sh</code>)</h2>
+        <div class="sub">Copy to your cloud/HPC GPU machine after staging <code>.blend</code> trials.</div>
+        <pre id="batchScriptOut">Click "Build Batch Manifest &amp; Remote Render Script" to generate a resumable remote script.</pre>
+      </section>
+
+      <section class="full">
+        <h2>Batch Manifest Summary (<code>timing_basis = "planned"</code>)</h2>
+        <pre id="batchManifestOut">No batch planned yet.</pre>
+      </section>
+    </div>
+
+    <!-- TAB 4: CHARACTERS & CLIPS -->
+    <div id="tab-chars" class="view">
+      <section class="full">
+        <h2>Neutral Character Catalog &amp; 22-Clip Embedded Inventory</h2>
+        <div class="sub">88 shared mapped skeletal joints (+4 scarf accessory controls on C1). The 22 clips are the current embedded inventory—not claimed as validated behaviours.</div>
+        <pre id="charOut">Loading catalog…</pre>
+      </section>
+    </div>
   </main>
+
   <script src="/static/app.js"></script>
 </body>
 </html>

@@ -2,6 +2,14 @@
 
 All notable changes to Stimulus Studio will be documented in this file.
 
+## [0.6.0] - 2026-12-27
+
+### Added
+- `stimulus_studio.fetch` & `stimulus-studio fetch`: one-command selective downloader for individual verified environment archives (`E01`–`E17` / `R01`–`L04` from `v0.4.0`) and cleared neutral characters (`C1`, `ML1`, `ML2` from `v0.5.0`), with pinned SHA-256 + sidecar verification, `--dry-run`, `--source-dir` offline mirror support, zip-slip protection, and automatic package/rig verification.
+- `stimulus_studio.batch` & `stimulus-studio batch {plan, stage, status, record-measured}`: automated multi-trial batch scene & remote GPU render orchestrator (strictly `local_render_enabled: false` — never renders locally), generating resumable `batch_manifest.json`, per-trial condition JSONs, portable `render_batch.sh` / `render_batch.ps1` scripts (`preview` `1440×810` and `production` `3840×2160` profiles), and post-render `measured_events.tsv` validation with frame/ms deltas strictly separated from `planned_events.tsv`.
+- Portable Studio UI (`studio/`) usability upgrade: 4-tab researcher layout adding installed-asset status & fetch commands (`GET /api/assets/status`), sandboxed preview PNG serving (`GET /api/previews/<env_id>/<file>.png`), side-by-side visual variable-isolation condition diffing (`POST /api/environments/diff-conditions`), and interactive remote GPU batch planning (`POST /api/batch/plan`).
+- Complete author citation metadata (**Brodie Mangan**, ORCID `0009-0002-8466-5423`, **Memory Lab, Hebrew University of Jerusalem**) in `CITATION.cff`, `pyproject.toml`, and `paper/paper.md`.
+
 ## [0.5.0] - 2026-12-27
 
 ### Added
