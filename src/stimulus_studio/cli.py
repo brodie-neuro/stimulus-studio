@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 import sys
 
-from . import __version__, environments, experiment, portable
+from . import __version__, anonymize, characters, environments, experiment, portable
 
 
 def _cmd_inspect(args: argparse.Namespace) -> int:
@@ -182,6 +182,40 @@ def _cmd_env_resolve_condition(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_anonymize_glb(args: argparse.Namespace) -> int:
+    tokens = [t.strip() for t in args.redact.split(',') if t.strip()]
+    res = anonymize.anonymize_glb(
+        args.source,
+        args.output,
+        neutral_id=args.neutral_id,
+        redact_tokens=tokens,
+    )
+    print(json.dumps(res, indent=2))
+    return 0
+
+
+def _cmd_characters(args: argparse.Namespace) -> int:
+    if args.char_command == 'list':
+        payload = {
+            'characters': characters.list_characters(public_only=args.public_only, kind=args.kind),
+            'clip_inventory': characters.clip_inventory(),
+        }
+        print(json.dumps(payload, indent=2))
+        return 0
+    if args.char_command == 'inspect':
+        print(json.dumps(characters.get_character(args.character_id), indent=2))
+        return 0
+    return 1
+
+
+def _cmd_studio(args: argparse.Namespace) -> int:
+    repo_root = Path(__file__).resolve().parents[2]
+    if str(repo_root) not in sys.path:
+        sys.path.insert(0, str(repo_root))
+    from studio.server import run_studio_server
+    return run_studio_server(host=args.host, port=args.port)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog='stimulus-studio',
@@ -199,6 +233,28 @@ def build_parser() -> argparse.ArgumentParser:
     p_exp.add_argument('output', type=Path, help='Fresh output GLB path (refuses to overwrite existing files).')
     p_exp.add_argument('--settings', type=Path, required=True, help='JSON file with clip, transforms, hidden, materials, and optional maps.')
     p_exp.set_defaults(func=_cmd_export)
+
+    p_anon = sub.add_parser('anonymize-glb', help='Create an anonymised copy of a self-contained GLB without modifying geometry or animations.')
+    p_anon.add_argument('source', type=Path, help='Source GLB 2.0 file (read-only).')
+    p_anon.add_argument('output', type=Path, help='Fresh output GLB path (refuses to overwrite existing files).')
+    p_anon.add_argument('--neutral-id', type=str, required=True, help='Neutral character identifier (e.g. C1, ML1).')
+    p_anon.add_argument('--redact', type=str, required=True, help='Comma-separated personal or identifying substrings to redact from glTF JSON metadata.')
+    p_anon.set_defaults(func=_cmd_anonymize_glb)
+
+    p_chars = sub.add_parser('characters', help='List or inspect neutral character catalog and embedded clip inventory.')
+    char_sub = p_chars.add_subparsers(dest='char_command', required=True)
+    pc_list = char_sub.add_parser('list', help='List neutral character entries (C1..C6, ML1, ML2).')
+    pc_list.add_argument('--public-only', action='store_true', help='Show only public-release-eligible characters.')
+    pc_list.add_argument('--kind', choices=('human', 'robot'), default=None)
+    pc_list.set_defaults(func=_cmd_characters)
+    pc_ins = char_sub.add_parser('inspect', help='Inspect one neutral character catalog entry.')
+    pc_ins.add_argument('character_id', type=str, help='Neutral ID (e.g. C1, ML1, ML2).')
+    pc_ins.set_defaults(func=_cmd_characters)
+
+    p_studio = sub.add_parser('studio', help='Start the portable localhost researcher Studio web interface (never auto-opens external executables).')
+    p_studio.add_argument('--host', type=str, default='127.0.0.1', help='Loopback bind address (default: 127.0.0.1).')
+    p_studio.add_argument('--port', type=int, default=8765, help='Port number (default: 8765).')
+    p_studio.set_defaults(func=_cmd_studio)
 
     p_dry = sub.add_parser('dry-run', help='Generate a non-visual factorial recipe, trial CSV, and planned-event TSV.')
     p_dry.add_argument('--recipe', type=Path, default=None, help='Optional input recipe JSON file.')

@@ -22,6 +22,35 @@ COORDINATE_CONVENTION = {
     'structural_floor_z_m': 0.0,
 }
 
+# Stable canonical neutral E01-E17 environment mapping (1-to-1 with suite IDs R01..L04).
+CANONICAL_ENV_ID_MAP: dict[str, str] = {
+    'E01': 'R01',
+    'E02': 'R02',
+    'E03': 'R03',
+    'E04': 'H01',
+    'E05': 'H02',
+    'E06': 'K01',
+    'E07': 'K02',
+    'E08': 'K03',
+    'E09': 'S01',
+    'E10': 'S02',
+    'E11': 'S03',
+    'E12': 'S04',
+    'E13': 'S05',
+    'E14': 'L01',
+    'E15': 'L02',
+    'E16': 'L03',
+    'E17': 'L04',
+}
+SUITE_TO_CANONICAL_ID_MAP: dict[str, str] = {v: k for k, v in CANONICAL_ENV_ID_MAP.items()}
+
+
+def resolve_env_alias(env_id: str) -> str:
+    """Resolve either a canonical neutral ID (E01-E17) or suite ID (R01..L04) to the primary registry key."""
+    eid = validate_env_id(env_id)
+    return CANONICAL_ENV_ID_MAP.get(eid, eid)
+
+
 # Canonical 17 standalone editable Blender environments (zero characters or robots included).
 BUILTIN_ENVIRONMENTS: tuple[dict[str, Any], ...] = (
     # --- Expanded 8 (priority newly created suite) ---
@@ -305,6 +334,7 @@ class EnvironmentRegistry:
         entry = copy.deepcopy(record)
         entry.setdefault('slug', eid)
         entry.setdefault('title', eid)
+        entry.setdefault('canonical_id', SUITE_TO_CANONICAL_ID_MAP.get(eid, eid))
         entry.setdefault('suite', suite)
         entry.setdefault('category', category)
         entry.setdefault('native_fps', fps)
@@ -313,14 +343,20 @@ class EnvironmentRegistry:
         return copy.deepcopy(entry)
 
     def get(self, env_id: str) -> dict[str, Any]:
-        eid = validate_env_id(env_id)
+        eid = resolve_env_alias(env_id)
         if eid not in self._records:
             known = ', '.join(sorted(self._records))
-            raise KeyError(f'Unknown environment identifier {eid!r}. Known environments: {known}')
+            raise KeyError(f'Unknown environment identifier {env_id!r}. Known environments: {known}')
         return copy.deepcopy(self._records[eid])
 
     def has(self, env_id: str) -> bool:
-        return isinstance(env_id, str) and env_id in self._records
+        if not isinstance(env_id, str):
+            return False
+        try:
+            eid = resolve_env_alias(env_id)
+        except ValueError:
+            return False
+        return eid in self._records
 
     def list_environments(
         self,

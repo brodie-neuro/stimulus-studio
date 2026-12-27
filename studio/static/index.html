@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stimulus Studio — Portable Researcher Interface</title>
+  <style>
+    :root { --bg: #0f131a; --card: #171d27; --border: #283244; --text: #e8edf5; --muted: #9aa7bd; --accent: #4db6e5; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); }
+    header { padding: 18px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    main { max-width: 1180px; margin: 20px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    section { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+    h1 { margin: 0; font-size: 1.25rem; }
+    h2 { margin: 0 0 12px; font-size: 1.05rem; color: var(--accent); }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 8px 0 4px; }
+    select, input, button { width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border); background: #0c1016; color: var(--text); }
+    button { background: var(--accent); color: #081018; font-weight: 600; cursor: pointer; margin-top: 12px; }
+    pre { background: #0a0d12; padding: 12px; border-radius: 6px; overflow: auto; max-height: 290px; font-size: 0.78rem; border: 1px solid var(--border); }
+    .pill { font-size: 0.78rem; color: var(--muted); }
+    @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Stimulus Studio — Portable Researcher Interface</h1>
+      <div class="pill">Open-source Apache-2.0 · Offline condition builder, BYOC/BYOE catalog &amp; non-visual factorial dry-run</div>
+    </div>
+    <span id="healthBadge" class="pill">Connecting…</span>
+  </header>
+  <main>
+    <section>
+      <h2>1. Environment &amp; Prop Condition Builder</h2>
+      <label for="envSelect">Environment (Canonical E01–E17 / Suite ID)</label>
+      <select id="envSelect"></select>
+      <label for="propSelect">Target Prop (CC0 Common Library)</label>
+      <select id="propSelect"></select>
+      <label for="camPreset">Camera Preset</label>
+      <select id="camPreset">
+        <option value="standard_full_body">standard_full_body (3.5 m, 62% actor height)</option>
+        <option value="wide_context">wide_context (4.6 m, 45% actor height)</option>
+        <option value="upper_body">upper_body (2.6 m eye-level)</option>
+        <option value="close_detail">close_detail (2.0 m close evaluation)</option>
+      </select>
+      <label for="tempK">Lighting Temperature (Kelvin)</label>
+      <input id="tempK" type="number" min="1800" max="12000" step="100" value="5500" />
+      <label for="doorPos">Door Opening (0.0 closed – 1.0 open)</label>
+      <input id="doorPos" type="number" min="0" max="1" step="0.1" value="0.0" />
+      <label for="condFps">Target FPS (native environments = 24 FPS)</label>
+      <input id="condFps" type="number" min="1" max="120" value="24" />
+      <button id="resolveBtn" type="button">Resolve &amp; Validate Condition JSON</button>
+      <pre id="condOut">Click "Resolve &amp; Validate Condition JSON" to compute camera matrices, lighting RGB, prop anchor, and departures.</pre>
+    </section>
+
+    <section>
+      <h2>2. Non-Visual 2×2×2 Factorial Experiment Dry Run</h2>
+      <label for="dryActors">Actors (comma-separated neutral IDs)</label>
+      <input id="dryActors" value="C1,ML1" />
+      <label for="dryEnvs">Environments (comma-separated E01–E17 or custom IDs)</label>
+      <input id="dryEnvs" value="E04,E05" />
+      <label for="dryProps">Props</label>
+      <input id="dryProps" value="apple,orange" />
+      <label for="dryFps">Fixed FPS</label>
+      <input id="dryFps" type="number" value="24" />
+      <label for="drySeed">Randomisation Seed</label>
+      <input id="drySeed" type="number" value="42" />
+      <button id="dryRunBtn" type="button">Generate Factorial Recipe &amp; Planned Schedule</button>
+      <pre id="dryOut">All dry-run event timings are explicitly marked timing_basis = "planned" and never "measured".</pre>
+    </section>
+
+    <section style="grid-column: 1 / -1;">
+      <h2>3. Neutral Character &amp; Embedded Clip Inventory (BYOC Compatible)</h2>
+      <pre id="charOut">Loading catalog…</pre>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

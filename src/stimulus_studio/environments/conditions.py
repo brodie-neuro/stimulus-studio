@@ -31,7 +31,7 @@ from .props import (
     get_environment_props,
     validate_rgb_color,
 )
-from .registry import default_registry, validate_env_id
+from .registry import CANONICAL_ENV_ID_MAP, SUITE_TO_CANONICAL_ID_MAP, default_registry, resolve_env_alias, validate_env_id
 from .validation import check_fps_consistency
 
 CONDITION_SCHEMA_VERSION = 1
@@ -72,6 +72,7 @@ def _canonical_sha256(payload: Any) -> str:
 
 
 def _resolve_anchor_xyz(env_id: str, anchor: str | None, location_m: Any) -> tuple[list[float], str]:
+    key = resolve_env_alias(env_id)
     if location_m is not None:
         if not isinstance(location_m, (list, tuple)) or len(location_m) != 3:
             raise ValueError(f'Prop location_m must be a 3-element coordinate list: {location_m!r}')
@@ -83,8 +84,8 @@ def _resolve_anchor_xyz(env_id: str, anchor: str | None, location_m: Any) -> tup
         return coords, anchor or 'CUSTOM_COORDINATE'
 
     anchor_name = anchor or 'PROP_ANCHOR_01'
-    if env_id in ENVIRONMENT_STAGING_SPECS and anchor_name in ENVIRONMENT_STAGING_SPECS[env_id]:
-        val = ENVIRONMENT_STAGING_SPECS[env_id][anchor_name]
+    if key in ENVIRONMENT_STAGING_SPECS and anchor_name in ENVIRONMENT_STAGING_SPECS[key]:
+        val = ENVIRONMENT_STAGING_SPECS[key][anchor_name]
         if isinstance(val, list) and len(val) == 3:
             return [round(float(v), 4) for v in val], anchor_name
     if anchor_name == 'PROP_ANCHOR_01':
@@ -147,7 +148,7 @@ def resolve_condition(
         raise ValueError(f'Unknown camera preset {preset_key!r}. Available: {known}')
     cam_base = dict(CAMERA_PRESETS[preset_key])
 
-    staging = get_staging_spec(env_id) if env_id in ENVIRONMENT_STAGING_SPECS else {
+    staging = get_staging_spec(env_id) if resolve_env_alias(env_id) in ENVIRONMENT_STAGING_SPECS else {
         'proxy': 'adult',
         'ACTOR_SPAWN_01': [0.0, 0.0, 0.0],
         'camera_azimuth_deg': 0.0,
