@@ -1,0 +1,4836 @@
+{
+  "schema_version": 1,
+  "project": "Stimulus Studio",
+  "software_license": "Apache-2.0",
+  "third_party_license_policy": "All third-party assets retain their original upstream licence (CC0-1.0 for Poly Haven PBR textures, HDRIs, and photogrammetry models) and are never relicensed as Apache-2.0.",
+  "previously_unmanifested_nine_verified": [
+    "cobblestone_02",
+    "dark_wooden_planks",
+    "flower_gazania",
+    "grass_bermuda_01",
+    "grass_medium_01",
+    "grass_medium_02",
+    "marble_tiles",
+    "red_bricks_04",
+    "wood_floor"
+  ],
+  "summary": {
+    "total_asset_sets": 93,
+    "third_party_cc0_sets": 90,
+    "original_procedural_sets": 3,
+    "total_files": 510,
+    "total_size_bytes": 1888038790,
+    "environments_covered": 17
+  },
+  "environments": {
+    "R01": {
+      "blend_slug": "R01_Robotics_Cleanroom_Lab",
+      "asset_set_count": 6,
+      "external_file_count": 15,
+      "asset_sets": [
+        "polyhaven:hdri:photo_studio_loft_hall",
+        "polyhaven:texture:concrete_wall_007",
+        "polyhaven:texture:slate_floor_02",
+        "polyhaven:texture:terrazzo_tiles",
+        "polyhaven:texture:white_plaster_02",
+        "stimulus-studio:procedural:embedded_signage_and_art"
+      ]
+    },
+    "R02": {
+      "blend_slug": "R02_Automated_Logistics_Bay",
+      "asset_set_count": 9,
+      "external_file_count": 27,
+      "asset_sets": [
+        "polyhaven:hdri:kloofendal_48d_partly_cloudy_puresky",
+        "polyhaven:model:utility_box_01",
+        "polyhaven:texture:beige_wall_001",
+        "polyhaven:texture:concrete_wall_007",
+        "polyhaven:texture:dirty_concrete",
+        "polyhaven:texture:metal_plate",
+        "polyhaven:texture:metal_plate_02",
+        "polyhaven:texture:oak_wood_planks",
+        "stimulus-studio:procedural:embedded_signage_and_art"
+      ]
+    },
+    "R03": {
+      "blend_slug": "R03_Orbital_Botanical_Airlock",
+      "asset_set_count": 11,
+      "external_file_count": 38,
+      "asset_sets": [
+        "polyhaven:hdri:rogland_clear_night",
+        "polyhaven:model:fern_02",
+        "polyhaven:model:flower_gazania",
+        "polyhaven:model:periwinkle_plant",
+        "polyhaven:model:potted_plant_02",
+        "polyhaven:model:potted_plant_04",
+        "polyhaven:texture:brown_mud_02",
+        "polyhaven:texture:dirty_concrete",
+        "polyhaven:texture:metal_plate_02",
+        "polyhaven:texture:white_plaster_02",
+        "stimulus-studio:procedural:embedded_signage_and_art"
+      ]
+    },
+    "H01": {
+      "blend_slug": "H01_Artisan_Coffee_Shop",
+      "asset_set_count": 24,
+      "external_file_count": 94,
+      "asset_sets": [
+        "polyhaven:hdri:kloofendal_48d_partly_cloudy_puresky",
+        "polyhaven:model:fancy_picture_frame_01",
+        "polyhaven:model:fir_sapling_medium",
+        "polyhaven:model:island_tree_01",
+        "polyhaven:model:potted_plant_02",
+        "polyhaven:model:potted_plant_04",
+        "polyhaven:model:street_lamp_01",
+        "polyhaven:texture:american_walnut_veneer",
+        "polyhaven:texture:bark_brown_02",
+        "polyhaven:texture:cobblestone_02",
+        "polyhaven:texture:dark_wood",
+        "polyhaven:texture:herringbone_parquet",
+        "polyhaven:texture:marble_01",
+        "polyhaven:texture:marble_tiles",
+        "polyhaven:texture:metal_plate_02",
+        "polyhaven:texture:painted_plaster_wall",
+        "polyhaven:texture:precast_stone_paving",
+        "polyhaven:texture:red_brick_03",
+        "polyhaven:texture:red_bricks_04",
+        "polyhaven:texture:sandstone_blocks_05",
+        "polyhaven:texture:white_oak_veneer",
+        "polyhaven:texture:white_plaster_02",
+        "polyhaven:texture:wool_boucle",
+        "stimulus-studio:procedural:embedded_signage_and_art"
+      ]
+    },
+    "H02": {
+      "blend_slug": "H02_Heritage_Reading_Library",
+      "asset_set_count": 19,
+      "external_file_count": 75,
+      "asset_sets": [
+        "polyhaven:hdri:kloofendal_48d_partly_cloudy_puresky",
+        "polyhaven:model:fancy_picture_frame_01",
+        "polyhaven:model:fir_sapling_medium",
+        "polyhaven:model:island_tree_01",
+        "polyhaven:model:potted_plant_02",
+        "polyhaven:model:potted_plant_04",
+        "polyhaven:texture:bark_brown_02",
+        "polyhaven:texture:beige_wall_001",
+        "polyhaven:texture:brown_leather",
+        "polyhaven:texture:dark_wood",
+        "polyhaven:texture:dark_wooden_planks",
+        "polyhaven:texture:grass_ground",
+        "polyhaven:texture:large_sandstone_blocks",
+        "polyhaven:texture:metal_plate_02",
+        "polyhaven:texture:precast_stone_paving",
+        "polyhaven:texture:sandstone_blocks_05",
+        "polyhaven:texture:smoked_walnut_veneer",
+        "polyhaven:texture:wool_boucle",
+        "stimulus-studio:procedural:embedded_signage_and_art"
+      ]
+    },
+    "K01": {
+      "blend_slug": "K01_Montessori_Playroom",
+      "asset_set_count": 16,
+      "external_file_count": 64,
+      "asset_sets": [
+        "polyhaven:hdri:kloofendal_48d_partly_cloudy_puresky",
+        "polyhaven:model:fern_02",
+        "polyhaven:model:fir_sapling_medium",
+        "polyhaven:model:island_tree_01",
+        "polyhaven:model:periwinkle_plant",
+        "polyhaven:model:potted_plant_02",
+        "polyhaven:model:potted_plant_04",
+        "polyhaven:texture:bark_brown_02",
+        "polyhaven:texture:grass_ground",
+        "polyhaven:texture:oak_wood_planks",
+        "polyhaven:texture:painted_plaster_wall",
+        "polyhaven:texture:slate_floor_02",
+        "polyhaven:texture:white_oak_veneer",
+        "polyhaven:texture:white_plaster_02",
+        "polyhaven:texture:wool_boucle",
+        "stimulus-studio:procedural:embedded_signage_and_art"
+      ]
+    },
+    "K02": {
+      "blend_slug": "K02_Woodland_Adventure_Playground",
+      "asset_set_count": 24,
+      "external_file_count": 102,
+      "asset_sets": [
+        "polyhaven:hdri:kloofendal_48d_partly_cloudy_puresky",
+        "polyhaven:model:boulder_01",
+        "polyhaven:model:fern_02",
+        "polyhaven:model:fir_sapling_medium",
+        "polyhaven:model:flower_gazania",
+        "polyhaven:model:grass_bermuda_01",
+        "polyhaven:model:grass_medium_01",
+        "polyhaven:model:grass_medium_02",
+        "polyhaven:model:island_tree_01",
+        "polyhaven:model:painted_wooden_bench",
+        "polyhaven:model:periwinkle_plant",
+        "polyhaven:model:wooden_picnic_table",
+        "polyhaven:texture:asphalt_02",
+        "polyhaven:texture:bark_brown_02",
+        "polyhaven:texture:brown_mud_dry",
+        "polyhaven:texture:clay_floor_001",
+        "polyhaven:texture:grass_ground",
+        "polyhaven:texture:oak_wood_planks",
+        "polyhaven:texture:painted_plaster_wall",
+        "polyhaven:texture:precast_stone_paving",
+        "polyhaven:texture:sandstone_blocks_05",
+        "polyhaven:texture:white_oak_veneer",
+        "polyhaven:texture:wool_boucle",
+        "stimulus-studio:procedural:embedded_signage_and_art"
+      ]
+    },
+    "K03": {
+      "blend_slug": "K03_Childrens_Art_Treehouse",
+      "asset_set_count": 14,
+      "external_file_count": 54,
+      "asset_sets": [
+        "polyhaven:hdri:kloofendal_48d_partly_cloudy_puresky",
+        "polyhaven:model:fir_sapling_medium",
+        "polyhaven:model:island_tree_01",
+        "polyhaven:model:potted_plant_04",
+        "polyhaven:texture:asphalt_02",
+        "polyhaven:texture:bark_brown_02",
+        "polyhaven:texture:dark_wooden_planks",
+        "polyhaven:texture:grass_ground",
+        "polyhaven:texture:oak_wood_planks",
+        "polyhaven:texture:white_oak_veneer",
+        "polyhaven:texture:white_plaster_02",
+        "polyhaven:texture:wood_floor",
+        "polyhaven:texture:wool_boucle",
+        "stimulus-studio:procedural:embedded_signage_and_art"
+      ]
+    },
+    "S01": {
+      "blend_slug": "01_Junction_UK_HighStreet_HyperReal",
+      "asset_set_count": 20,
+      "external_file_count": 83,
+      "asset_sets": [
+        "polyhaven:hdri:kloofendal_48d_partly_cloudy_puresky",
+        "polyhaven:model:island_tree_01",
+        "polyhaven:model:metal_trash_can",
+        "polyhaven:model:painted_wooden_bench",
+        "polyhaven:model:street_lamp_01",
+        "polyhaven:model:utility_box_01",
+        "polyhaven:model:water_manhole_cover",
+        "polyhaven:texture:asphalt_02",
+        "polyhaven:texture:bark_brown_02",
+        "polyhaven:texture:brick_wall_001",
+        "polyhaven:texture:brown_mud_02",
+        "polyhaven:texture:dark_wood",
+        "polyhaven:texture:granite_tile_02",
+        "polyhaven:texture:large_sandstone_blocks",
+        "polyhaven:texture:metal_plate_02",
+        "polyhaven:texture:oak_wood_planks",
+        "polyhaven:texture:precast_stone_paving",
+        "polyhaven:texture:red_brick_03",
+        "polyhaven:texture:roof_slates_03",
+        "polyhaven:texture:sandstone_blocks_05"
+      ]
+    },
+    "S02": {
+      "blend_slug": "02_Baseball_Field_Park_HyperReal",
+      "asset_set_count": 16,
+      "external_file_count": 69,
+      "asset_sets": [
+        "polyhaven:hdri:kloofendal_43d_clear_puresky",
+        "polyhaven:model:boulder_01",
+        "polyhaven:model:fern_02",
+        "polyhaven:model:fir_sapling_medium",
+        "polyhaven:model:island_tree_01",
+        "polyhaven:model:painted_wooden_bench",
+        "polyhaven:model:wooden_picnic_table",
+        "polyhaven:texture:bark_brown_02",
+        "polyhaven:texture:brown_mud_02",
+        "polyhaven:texture:brown_mud_dry",
+        "polyhaven:texture:clay_floor_001",
+        "polyhaven:texture:grass_ground",
+        "polyhaven:texture:leafy_grass",
+        "polyhaven:texture:metal_plate_02",
+        "polyhaven:texture:white_oak_veneer",
+        "stimulus-studio:procedural:foliage_sprigs"
+      ]
+    },
+    "S03": {
+      "blend_slug": "03_Postman_Georgian_Porch_HyperReal",
+      "asset_set_count": 20,
+      "external_file_count": 83,
+      "asset_sets": [
+        "polyhaven:hdri:kloofendal_43d_clear_puresky",
+        "polyhaven:model:fern_02",
+        "polyhaven:model:garden_hose_wall_mounted_01",
+        "polyhaven:model:island_tree_01",
+        "polyhaven:model:periwinkle_plant",
+        "polyhaven:model:potted_plant_02",
+        "polyhaven:model:street_lamp_01",
+        "polyhaven:texture:asphalt_02",
+        "polyhaven:texture:bark_brown_02",
+        "polyhaven:texture:beige_wall_001",
+        "polyhaven:texture:brown_mud_02",
+        "polyhaven:texture:grass_ground",
+        "polyhaven:texture:herringbone_parquet",
+        "polyhaven:texture:large_sandstone_blocks",
+        "polyhaven:texture:metal_plate_02",
+        "polyhaven:texture:oak_wood_planks",
+        "polyhaven:texture:painted_plaster_wall",
+        "polyhaven:texture:precast_stone_paving",
+        "polyhaven:texture:red_brick_03",
+        "stimulus-studio:procedural:foliage_sprigs"
+      ]
+    },
+    "S04": {
+      "blend_slug": "04_Observatory_Dome_HyperReal",
+      "asset_set_count": 10,
+      "external_file_count": 32,
+      "asset_sets": [
+        "polyhaven:hdri:rogland_clear_night",
+        "polyhaven:model:potted_plant_02",
+        "polyhaven:model:potted_plant_04",
+        "polyhaven:texture:dark_wood",
+        "polyhaven:texture:herringbone_parquet",
+        "polyhaven:texture:marble_01",
+        "polyhaven:texture:metal_plate_02",
+        "polyhaven:texture:painted_plaster_wall",
+        "polyhaven:texture:white_plaster_02",
+        "stimulus-studio:procedural:embedded_signage_and_art"
+      ]
+    },
+    "S05": {
+      "blend_slug": "05_Architectural_Gallery_Stairwell_HyperReal",
+      "asset_set_count": 9,
+      "external_file_count": 33,
+      "asset_sets": [
+        "polyhaven:hdri:entrance_hall",
+        "polyhaven:model:potted_plant_02",
+        "polyhaven:model:potted_plant_04",
+        "polyhaven:texture:brown_leather",
+        "polyhaven:texture:concrete_wall_007",
+        "polyhaven:texture:dark_wood",
+        "polyhaven:texture:dirty_concrete",
+        "polyhaven:texture:marble_01",
+        "polyhaven:texture:slate_floor_02"
+      ]
+    },
+    "L01": {
+      "blend_slug": "Lift_01_Mayfair_Hotel_Brass",
+      "asset_set_count": 10,
+      "external_file_count": 27,
+      "asset_sets": [
+        "polyhaven:hdri:hotel_room",
+        "polyhaven:model:potted_plant_02",
+        "polyhaven:texture:american_walnut_veneer",
+        "polyhaven:texture:beige_wall_001",
+        "polyhaven:texture:brown_leather",
+        "polyhaven:texture:granite_tile",
+        "polyhaven:texture:marble_01",
+        "polyhaven:texture:metal_plate",
+        "polyhaven:texture:white_plaster_02",
+        "stimulus-studio:procedural:lift_graphics"
+      ]
+    },
+    "L02": {
+      "blend_slug": "Lift_02_Canary_Wharf_Steel",
+      "asset_set_count": 10,
+      "external_file_count": 27,
+      "asset_sets": [
+        "polyhaven:hdri:large_corridor",
+        "polyhaven:model:potted_plant_02",
+        "polyhaven:texture:brown_leather",
+        "polyhaven:texture:granite_tile",
+        "polyhaven:texture:metal_plate",
+        "polyhaven:texture:smoked_walnut_veneer",
+        "polyhaven:texture:terrazzo_tiles",
+        "polyhaven:texture:washed_grey_oak_veneer",
+        "polyhaven:texture:white_plaster_02",
+        "stimulus-studio:procedural:lift_graphics"
+      ]
+    },
+    "L03": {
+      "blend_slug": "Lift_03_Kensington_Heritage",
+      "asset_set_count": 11,
+      "external_file_count": 32,
+      "asset_sets": [
+        "polyhaven:hdri:dancing_hall",
+        "polyhaven:model:fancy_picture_frame_01",
+        "polyhaven:model:potted_plant_02",
+        "polyhaven:texture:granite_tile",
+        "polyhaven:texture:leather_red_02",
+        "polyhaven:texture:marble_01",
+        "polyhaven:texture:metal_plate",
+        "polyhaven:texture:painted_plaster_wall",
+        "polyhaven:texture:smoked_walnut_veneer",
+        "polyhaven:texture:white_plaster_02",
+        "stimulus-studio:procedural:lift_graphics"
+      ]
+    },
+    "L04": {
+      "blend_slug": "Lift_04_Nordic_Oak_Limestone",
+      "asset_set_count": 10,
+      "external_file_count": 27,
+      "asset_sets": [
+        "polyhaven:hdri:photo_studio_loft_hall",
+        "polyhaven:model:potted_plant_02",
+        "polyhaven:texture:beige_wall_001",
+        "polyhaven:texture:marble_01",
+        "polyhaven:texture:metal_plate",
+        "polyhaven:texture:terrazzo_tiles",
+        "polyhaven:texture:white_oak_veneer",
+        "polyhaven:texture:white_plaster_02",
+        "polyhaven:texture:wool_boucle",
+        "stimulus-studio:procedural:lift_graphics"
+      ]
+    }
+  },
+  "assets": [
+    {
+      "asset_id": "polyhaven:hdri:autumn_park",
+      "slug": "autumn_park",
+      "category": "hdri",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/autumn_park",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [],
+      "files": [
+        {
+          "relative_path": "hdris/autumn_park_2k.exr",
+          "size_bytes": 5529511,
+          "sha256": "d9d9c0aea513cc9815b44395f6714bfca00d4b37d4dafe87ce56c8ff74b5e430"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:hdri:belfast_open_field",
+      "slug": "belfast_open_field",
+      "category": "hdri",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/belfast_open_field",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [],
+      "files": [
+        {
+          "relative_path": "hdris/belfast_open_field_2k.exr",
+          "size_bytes": 22067743,
+          "sha256": "8f6c9fb80a678a5b3e7336609184eb6a57e9258ba219d01af6b8013e354590cd"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:hdri:dancing_hall",
+      "slug": "dancing_hall",
+      "category": "hdri",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/dancing_hall",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "L03"
+      ],
+      "files": [
+        {
+          "relative_path": "hdris/dancing_hall_2k.exr",
+          "size_bytes": 6475135,
+          "sha256": "4d9cc94167347e4580543688221ac0f625a28f5f6927ba6ff7a33bedfba0c2d5"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:hdri:entrance_hall",
+      "slug": "entrance_hall",
+      "category": "hdri",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/entrance_hall",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "S05"
+      ],
+      "files": [
+        {
+          "relative_path": "hdris/entrance_hall_2k.exr",
+          "size_bytes": 5393195,
+          "sha256": "dfa8a765fccace0ce3d718311e40b07d38bb3f46ec70d68d8141e18ee1b1f088"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:hdri:hotel_room",
+      "slug": "hotel_room",
+      "category": "hdri",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/hotel_room",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "L01"
+      ],
+      "files": [
+        {
+          "relative_path": "hdris/hotel_room_2k.exr",
+          "size_bytes": 4931794,
+          "sha256": "249edce5f4a85e13203150bd5f78a6c3bac295fb88968e121d3c4909c07a8746"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:hdri:kloofendal_43d_clear_puresky",
+      "slug": "kloofendal_43d_clear_puresky",
+      "category": "hdri",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/kloofendal_43d_clear_puresky",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "S02",
+        "S03"
+      ],
+      "files": [
+        {
+          "relative_path": "hdris/kloofendal_43d_clear_puresky_2k.exr",
+          "size_bytes": 18420718,
+          "sha256": "9659c5650ac535adbb99c2ae38a0950cda3b8ea5ffed8292f9fbc89152392571"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:hdri:kloofendal_48d_partly_cloudy_puresky",
+      "slug": "kloofendal_48d_partly_cloudy_puresky",
+      "category": "hdri",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "H01",
+        "H02",
+        "K01",
+        "K02",
+        "K03",
+        "R02",
+        "S01"
+      ],
+      "files": [
+        {
+          "relative_path": "hdris/kloofendal_48d_partly_cloudy_puresky_4k.hdr",
+          "size_bytes": 20674857,
+          "sha256": "3061c00a16ecae748e84fd6c44c04804f539c118bb66325db858bad87b11bf88"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:hdri:large_corridor",
+      "slug": "large_corridor",
+      "category": "hdri",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/large_corridor",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "L02"
+      ],
+      "files": [
+        {
+          "relative_path": "hdris/large_corridor_2k.exr",
+          "size_bytes": 5439948,
+          "sha256": "9b0753231d9e218245e0e36e007c81e2739ce3fe35a5c0652e1d2086308a5597"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:hdri:photo_studio_loft_hall",
+      "slug": "photo_studio_loft_hall",
+      "category": "hdri",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/photo_studio_loft_hall",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "L04",
+        "R01"
+      ],
+      "files": [
+        {
+          "relative_path": "hdris/photo_studio_loft_hall_2k.exr",
+          "size_bytes": 5719241,
+          "sha256": "e93d503b18f35292e3257e9d657c98f4449e024fa98e44b74668478c46e8f4ce"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:hdri:photo_studio_london_hall",
+      "slug": "photo_studio_london_hall",
+      "category": "hdri",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/photo_studio_london_hall",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [],
+      "files": [
+        {
+          "relative_path": "hdris/photo_studio_london_hall_2k.exr",
+          "size_bytes": 4971358,
+          "sha256": "834bb4d0634db27bef5333728e694c978d0c7b57aeb78b87e644592ab40d0cb3"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:hdri:qwantani_afternoon_puresky",
+      "slug": "qwantani_afternoon_puresky",
+      "category": "hdri",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/qwantani_afternoon_puresky",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [],
+      "files": [
+        {
+          "relative_path": "hdris/qwantani_afternoon_puresky_2k.exr",
+          "size_bytes": 18347953,
+          "sha256": "79945c9e9e8808c899591606c395271932a291e202c86f812bd47c16a882d04d"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:hdri:rogland_clear_night",
+      "slug": "rogland_clear_night",
+      "category": "hdri",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/rogland_clear_night",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "R03",
+        "S04"
+      ],
+      "files": [
+        {
+          "relative_path": "hdris/rogland_clear_night_4k.hdr",
+          "size_bytes": 27915523,
+          "sha256": "133d77ddf6a69926a138574169e5cdf4c04b785e8d22545274aa285f1ec3d879"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:hdri:urban_street_01",
+      "slug": "urban_street_01",
+      "category": "hdri",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/urban_street_01",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [],
+      "files": [
+        {
+          "relative_path": "hdris/urban_street_01_2k.exr",
+          "size_bytes": 7498227,
+          "sha256": "ce18a14388e21bf58f73a90b6a830cc3e9bead3768fade6380c8ee2e5f07012d"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:model:baseball_bat",
+      "slug": "baseball_bat",
+      "category": "model",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/baseball_bat",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [],
+      "files": [
+        {
+          "relative_path": "models/baseball_bat/baseball_bat_2k.blend",
+          "size_bytes": 196102,
+          "sha256": "19ff318d5a57979fd65a623bbff8b29d16758d78df11805bb04f0013058b9c8e"
+        },
+        {
+          "relative_path": "models/baseball_bat/textures/baseball_bat_diff_2k.jpg",
+          "size_bytes": 1456474,
+          "sha256": "4508b6dd505e158fd082bba9d2a78c26d70dc6fb663cec498417a62f2b186004"
+        },
+        {
+          "relative_path": "models/baseball_bat/textures/baseball_bat_nor_gl_2k.exr",
+          "size_bytes": 4180844,
+          "sha256": "4d80027c01d1961ea0df650e7ef7e0a1b2d37127aa18cc1a0be68c3de66636d3"
+        },
+        {
+          "relative_path": "models/baseball_bat/textures/baseball_bat_rough_2k.exr",
+          "size_bytes": 2655970,
+          "sha256": "9fc4352083fd15817acc6c4150280fe3d290d01cc24bdcd82f4205cf3fff6006"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:model:boulder_01",
+      "slug": "boulder_01",
+      "category": "model",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/boulder_01",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "K02",
+        "S02"
+      ],
+      "files": [
+        {
+          "relative_path": "models/boulder_01/boulder_01_2k.blend",
+          "size_bytes": 5370331,
+          "sha256": "13d651c28c309476cd89bbf8fbc722327b8a8597a467a70fc1f7c46454a38a04"
+        },
+        {
+          "relative_path": "models/boulder_01/textures/boulder_01_diff_2k.jpg",
+          "size_bytes": 3672483,
+          "sha256": "90bbaa17c1fe0254d2b0b6e5148264fa834953a72724d566f14af029eebe3ca3"
+        },
+        {
+          "relative_path": "models/boulder_01/textures/boulder_01_nor_gl_2k.exr",
+          "size_bytes": 9451901,
+          "sha256": "73683b485cf8e5768a62a3d56ddc5a511b4f8cf90348d9064755824a5207c060"
+        },
+        {
+          "relative_path": "models/boulder_01/textures/boulder_01_rough_2k.exr",
+          "size_bytes": 1767701,
+          "sha256": "8d295ee0bcbebecfc1c92ab159828a33a69095fada961a7d6ae46df3cc986aca"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:model:exterior_aircon_unit",
+      "slug": "exterior_aircon_unit",
+      "category": "model",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/exterior_aircon_unit",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [],
+      "files": [
+        {
+          "relative_path": "models/exterior_aircon_unit/exterior_aircon_unit_2k.blend",
+          "size_bytes": 393834,
+          "sha256": "0b7604f133e45153d3169140adffdb66927503640ca6f9fa28d4a65952e3eeec"
+        },
+        {
+          "relative_path": "models/exterior_aircon_unit/textures/exterior_aircon_unit_01_diff_2k.png",
+          "size_bytes": 2504533,
+          "sha256": "21e8cd0254916d2fdcb8de9522df201cbc21327d687f48f87c2118173dabcf79"
+        },
+        {
+          "relative_path": "models/exterior_aircon_unit/textures/exterior_aircon_unit_01_metal_2k.png",
+          "size_bytes": 65678,
+          "sha256": "62cab2a8e678daf5b8132e8ffacf0851cc146d2cf11922913f17a1448608ca26"
+        },
+        {
+          "relative_path": "models/exterior_aircon_unit/textures/exterior_aircon_unit_01_nor_gl_2k.png",
+          "size_bytes": 3114526,
+          "sha256": "830afc01d67bd00a6df339aaa3364ce7d798380877ee1381c259c6f1695b72a4"
+        },
+        {
+          "relative_path": "models/exterior_aircon_unit/textures/exterior_aircon_unit_01_opacity_2k.png",
+          "size_bytes": 424520,
+          "sha256": "9cbfb8cb1781a8842f713350f3c5d725ce6ae2e63f6cb0452d8d4101f291c751"
+        },
+        {
+          "relative_path": "models/exterior_aircon_unit/textures/exterior_aircon_unit_01_rough_2k.png",
+          "size_bytes": 1718580,
+          "sha256": "b12cee10f18ad4a1cfb8d7e6527813445b8d350d44b02b65e4f32de1135c2941"
+        },
+        {
+          "relative_path": "models/exterior_aircon_unit/textures/exterior_aircon_unit_02_diff_2k.png",
+          "size_bytes": 2651128,
+          "sha256": "7af2c79bc73cb87c3ff172608c7b57576eb75b8378967a9a8a4451f27b1e8f82"
+        },
+        {
+          "relative_path": "models/exterior_aircon_unit/textures/exterior_aircon_unit_02_metal_2k.png",
+          "size_bytes": 837953,
+          "sha256": "c5ef388fad9869185b57bd99dc7ef2abeb2572cf32412759676d23c487f21a34"
+        },
+        {
+          "relative_path": "models/exterior_aircon_unit/textures/exterior_aircon_unit_02_nor_gl_2k.png",
+          "size_bytes": 4266686,
+          "sha256": "02f35aeb1cd191ba11a832d6e4f91f296f5c220712ac6d317432cc94e20c2bfa"
+        },
+        {
+          "relative_path": "models/exterior_aircon_unit/textures/exterior_aircon_unit_02_rough_2k.png",
+          "size_bytes": 1268637,
+          "sha256": "30cdbff083f893196ff1fa1e07d8f44adaaa43be28e551bd50a6ca668d5e03bf"
+        },
+        {
+          "relative_path": "models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_01_diff_2k.png",
+          "size_bytes": 3472269,
+          "sha256": "4e1642730b07d935201e7221647bd7cc77eb2ab5607713c36fe5e9e665028e62"
+        },
+        {
+          "relative_path": "models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_01_metal_2k.png",
+          "size_bytes": 138925,
+          "sha256": "650c6ff1aae64dbdaa2b86fd2505f7762eb6787f882e162c17f17514bf79e812"
+        },
+        {
+          "relative_path": "models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_01_nor_gl_2k.png",
+          "size_bytes": 3712970,
+          "sha256": "5af7bbed70125bfd87e32becd14ea12f355e469d172a6e98a85cd136ddc5290f"
+        },
+        {
+          "relative_path": "models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_01_rough_2k.png",
+          "size_bytes": 1729452,
+          "sha256": "63dca0cc4e0a9d31047a8473d9d221e91535552809006daab0cce4bfe07478fa"
+        },
+        {
+          "relative_path": "models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_02_diff_2k.png",
+          "size_bytes": 3355641,
+          "sha256": "4f0137ed50cbcc788b92a944af294b747512fac2197a0f80ca0e530d0dcc1e80"
+        },
+        {
+          "relative_path": "models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_02_metal_2k.png",
+          "size_bytes": 838091,
+          "sha256": "7863bb16d0fa79ff0f0bb955589ed80b876a898e2c994de42e0a1bb4682c5aa2"
+        },
+        {
+          "relative_path": "models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_02_nor_gl_2k.png",
+          "size_bytes": 4622221,
+          "sha256": "36c92c05a627c74c3b254c81d7978059e95cd0840cf7e2089a67a7208c4d9001"
+        },
+        {
+          "relative_path": "models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_02_opacity_2k.png",
+          "size_bytes": 485809,
+          "sha256": "c902f6dc8a9de7202f3b912126f8630ba3b16a81b0e4fb07d164edda731fac75"
+        },
+        {
+          "relative_path": "models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_02_rough_2k.png",
+          "size_bytes": 1660169,
+          "sha256": "f92b19594d030d3efcf8abf5c58f139f290401f24f0137f2e9df15900f57e9cb"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:model:fancy_picture_frame_01",
+      "slug": "fancy_picture_frame_01",
+      "category": "model",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/fancy_picture_frame_01",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "H01",
+        "H02",
+        "L03"
+      ],
+      "files": [
+        {
+          "relative_path": "models/fancy_picture_frame_01/fancy_picture_frame_01_2k.blend",
+          "size_bytes": 171433,
+          "sha256": "2861d1414662415685b2d7c4925ddbf285f500df04d6cd42f31beda9f1aa432f"
+        },
+        {
+          "relative_path": "models/fancy_picture_frame_01/textures/fancy_picture_frame_01_canvas_diff_2k.png",
+          "size_bytes": 2839789,
+          "sha256": "84e27c33bd33b44c737eee36a1e4678b2a85746e7acf80bcd12121e07d473f7d"
+        },
+        {
+          "relative_path": "models/fancy_picture_frame_01/textures/fancy_picture_frame_01_canvas_nor_gl_2k.png",
+          "size_bytes": 2359046,
+          "sha256": "66ae4fd01189075ed1cca6f15d6630e2a89784e105d716782ea9b2cd40e15a85"
+        },
+        {
+          "relative_path": "models/fancy_picture_frame_01/textures/fancy_picture_frame_01_canvas_rough_2k.png",
+          "size_bytes": 1724959,
+          "sha256": "537452a5a60756a46e0f8adc30b078ff67e3d660f7a40cb3defbcec6e65a8d19"
+        },
+        {
+          "relative_path": "models/fancy_picture_frame_01/textures/fancy_picture_frame_01_diff_2k.jpg",
+          "size_bytes": 495698,
+          "sha256": "ea3245d3f7add589ea68cf34f6346afba98aaf54acd8280c37c49b79b068cc01"
+        },
+        {
+          "relative_path": "models/fancy_picture_frame_01/textures/fancy_picture_frame_01_nor_gl_2k.exr",
+          "size_bytes": 7238080,
+          "sha256": "127eb267da0a4156208aed6041fbe351395ea49315bda099398bf2df4e867a71"
+        },
+        {
+          "relative_path": "models/fancy_picture_frame_01/textures/fancy_picture_frame_01_rough_2k.jpg",
+          "size_bytes": 392276,
+          "sha256": "5d6bf8f0fcf2303c36744f61ab566e9364cfb8b7fff572566ec85cc37e7f7398"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:model:fern_02",
+      "slug": "fern_02",
+      "category": "model",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/fern_02",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "K01",
+        "K02",
+        "R03",
+        "S02",
+        "S03"
+      ],
+      "files": [
+        {
+          "relative_path": "models/fern_02/fern_02_2k.blend",
+          "size_bytes": 262018,
+          "sha256": "cf721e00ed5bb72f0b9c3fb59b8febc7b2b9b2082f162d5a80ba3a11e4e7028d"
+        },
+        {
+          "relative_path": "models/fern_02/textures/fern_02_alpha_2k.png",
+          "size_bytes": 230089,
+          "sha256": "f51eb9b8f9f4b25a882f8fe12d1ef53ba69448bac7e71396ec1f05b684e9ea75"
+        },
+        {
+          "relative_path": "models/fern_02/textures/fern_02_diff_2k.jpg",
+          "size_bytes": 993703,
+          "sha256": "9ee18172170728050871772e2cd6d8d37b52f9138e61b49b04486623f9caf84b"
+        },
+        {
+          "relative_path": "models/fern_02/textures/fern_02_nor_gl_2k.exr",
+          "size_bytes": 2895843,
+          "sha256": "2787b69707c37a4b90627085f36e818b13816c6587aa0d06c5c6d004ccde7557"
+        },
+        {
+          "relative_path": "models/fern_02/textures/fern_02_rough_2k.exr",
+          "size_bytes": 901394,
+          "sha256": "877fd64af4d815a2522700c676b2c32c6f075ce8bca59c6a2d267309b2fca550"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:model:fir_sapling_medium",
+      "slug": "fir_sapling_medium",
+      "category": "model",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/fir_sapling_medium",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "H01",
+        "H02",
+        "K01",
+        "K02",
+        "K03",
+        "S02"
+      ],
+      "files": [
+        {
+          "relative_path": "models/fir_sapling_medium/fir_sapling_medium_2k.blend",
+          "size_bytes": 41801517,
+          "sha256": "37066f18c0d2e8d801e9441f6dad3182a03a32b039eae46ac5df32049c92d17b"
+        },
+        {
+          "relative_path": "models/fir_sapling_medium/textures/fir_sapling_medium_branches_diff_2k.png",
+          "size_bytes": 22203773,
+          "sha256": "733bfdd255dd468886a68487d5ddc990384ce92f10646af92076e86d789f79b9"
+        },
+        {
+          "relative_path": "models/fir_sapling_medium/textures/fir_sapling_medium_branches_disp_2k.png",
+          "size_bytes": 5850817,
+          "sha256": "1248d2c6990840fb51d041054b85bd173994feb1d5368dec0b527825f75c40f8"
+        },
+        {
+          "relative_path": "models/fir_sapling_medium/textures/fir_sapling_medium_branches_nor_gl_2k.png",
+          "size_bytes": 22422527,
+          "sha256": "32940b0be3a6f9ce10ec9579d2057fac2e7b639f279a37f623467ec12a58e836"
+        },
+        {
+          "relative_path": "models/fir_sapling_medium/textures/fir_sapling_medium_branches_rough_2k.png",
+          "size_bytes": 6980724,
+          "sha256": "246a070e5af82648545b5b0adc6b3a784f98bd99db00e403a514cbdd1489cf38"
+        },
+        {
+          "relative_path": "models/fir_sapling_medium/textures/fir_sapling_medium_twigs_alpha_2k.png",
+          "size_bytes": 996187,
+          "sha256": "6eecd1cf1e059488be2a41d15bb3c8cb3d844765ed11be8087e6e02acd58b181"
+        },
+        {
+          "relative_path": "models/fir_sapling_medium/textures/fir_sapling_medium_twigs_diff_2k.png",
+          "size_bytes": 5625379,
+          "sha256": "013b359c023bf3b879ef472e0949c7cc1d048162cf3c26e76ed0a5a599098c69"
+        },
+        {
+          "relative_path": "models/fir_sapling_medium/textures/fir_sapling_medium_twigs_mask_2k.png",
+          "size_bytes": 4852003,
+          "sha256": "3c43e3ec0de7b9898e11198927fce96bcacb10e007ac9f6546f7e14d7bc121bd"
+        },
+        {
+          "relative_path": "models/fir_sapling_medium/textures/fir_sapling_medium_twigs_nor_gl_2k.png",
+          "size_bytes": 5650048,
+          "sha256": "03f6a70cebfe684ba61d84a6abbfab078a6a252ec52f6bbe8fcdb87de62add0a"
+        },
+        {
+          "relative_path": "models/fir_sapling_medium/textures/fir_sapling_medium_twigs_rough_2k.png",
+          "size_bytes": 3825796,
+          "sha256": "3215a92d9b4f2cb088a5215a27a526b00c68a91691c4b5298b2b6e41e2cd9101"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:model:flood_lights",
+      "slug": "flood_lights",
+      "category": "model",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/flood_lights",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [],
+      "files": [
+        {
+          "relative_path": "models/flood_lights/flood_lights_2k.blend",
+          "size_bytes": 750071,
+          "sha256": "d0cacddd71267f2cb848f066cfc5c5b22a41a329cd807d2991da80895cc2317a"
+        },
+        {
+          "relative_path": "models/flood_lights/textures/flood_lights_diff_2k.jpg",
+          "size_bytes": 2682723,
+          "sha256": "ae39de928c0141a9326e32907277f35c0340bba02486c800f501417618904002"
+        },
+        {
+          "relative_path": "models/flood_lights/textures/flood_lights_emissive_2k.png",
+          "size_bytes": 51868,
+          "sha256": "036c28cdd27c89d3e1518e586bb707b0db8f68ece8d9fa173bc44643a300a4b2"
+        },
+        {
+          "relative_path": "models/flood_lights/textures/flood_lights_glass_alpha_2k.png",
+          "size_bytes": 2811929,
+          "sha256": "c09ea2e0b43fed986d167a026c8a354c257a0b0165e14cf311ec4f7b32795e53"
+        },
+        {
+          "relative_path": "models/flood_lights/textures/flood_lights_glass_diff_2k.png",
+          "size_bytes": 11037365,
+          "sha256": "6d0c32cdc884f4d93d4fd4d95f857aa864a397fb2dc2d86bd48b2c66457bdc9f"
+        },
+        {
+          "relative_path": "models/flood_lights/textures/flood_lights_glass_nor_gl_2k.png",
+          "size_bytes": 11375959,
+          "sha256": "fd5fb602554490d4df348d17d34ab43013b97c5d2336dfbdd9c4d485ed9b5b35"
+        },
+        {
+          "relative_path": "models/flood_lights/textures/flood_lights_glass_rough_2k.png",
+          "size_bytes": 3001612,
+          "sha256": "699681da6e7e3e3cc7d10706f220175979f2e82feb875e4db1772ca92eaf362f"
+        },
+        {
+          "relative_path": "models/flood_lights/textures/flood_lights_metal_2k.exr",
+          "size_bytes": 2720101,
+          "sha256": "3d7fc05e811439a4b599797bc542f73a01a6d1ac3066c45b0e6cf718af0e292e"
+        },
+        {
+          "relative_path": "models/flood_lights/textures/flood_lights_nor_gl_2k.exr",
+          "size_bytes": 6160199,
+          "sha256": "f152ff847ea2b36e3d9aa1c43017e276dfea2243d66a0c2d5737ce74f8437557"
+        },
+        {
+          "relative_path": "models/flood_lights/textures/flood_lights_rough_2k.exr",
+          "size_bytes": 2493704,
+          "sha256": "96780ed1f3c48f802e380ab763371acf7a7f8d9cbdf8789b1b1bcddb05cf9650"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:model:flower_gazania",
+      "slug": "flower_gazania",
+      "category": "model",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/flower_gazania",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "K02",
+        "R03"
+      ],
+      "files": [
+        {
+          "relative_path": "models/flower_gazania/flower_gazania_2k.blend",
+          "size_bytes": 839183,
+          "sha256": "a7450eb38cbca650c5ff30750d514898d2ebb71ea4c1666021395a3bbbe92871"
+        },
+        {
+          "relative_path": "models/flower_gazania/textures/flower_gazania_alpha_2k.png",
+          "size_bytes": 281216,
+          "sha256": "9f871a62eaa9ac15c86878d5f5419ded2146b89c0e5407059e1ab834ff49f94a"
+        },
+        {
+          "relative_path": "models/flower_gazania/textures/flower_gazania_diff_2k.jpg",
+          "size_bytes": 1313843,
+          "sha256": "46f0a1a7dde2c3f7e9fb09f674bea7841484a3b21c1b184daccd441256741080"
+        },
+        {
+          "relative_path": "models/flower_gazania/textures/flower_gazania_disp_2k.png",
+          "size_bytes": 4508264,
+          "sha256": "a44b7dd989ea88f5cf819055aa0e3bc3a7fb4e39901bc33be140d24a899b14c9"
+        },
+        {
+          "relative_path": "models/flower_gazania/textures/flower_gazania_nor_gl_2k.exr",
+          "size_bytes": 6268163,
+          "sha256": "22161905ec7df75fb774f529e310dd443a685fb97e5b1eb313fe09d42ef4592f"
+        },
+        {
+          "relative_path": "models/flower_gazania/textures/flower_gazania_rough_2k.exr",
+          "size_bytes": 1521094,
+          "sha256": "62742e5ebd6abd7b33df574a29e172843a68431f17a4b51ec4119d22c25df3de"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:model:garden_hose_wall_mounted_01",
+      "slug": "garden_hose_wall_mounted_01",
+      "category": "model",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/garden_hose_wall_mounted_01",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "S03"
+      ],
+      "files": [
+        {
+          "relative_path": "models/garden_hose_wall_mounted_01/garden_hose_wall_mounted_01_2k.blend",
+          "size_bytes": 398136,
+          "sha256": "c5ee3a770f02ad63530832870fb66d6e11f6187cca776e11c56487a346127389"
+        },
+        {
+          "relative_path": "models/garden_hose_wall_mounted_01/textures/garden_hose_wall_mounted_01_diff_2k.jpg",
+          "size_bytes": 3154493,
+          "sha256": "e7de0ee433b3b9e639531cdf07571c464f75dec6718f0352c2d05a9393eec048"
+        },
+        {
+          "relative_path": "models/garden_hose_wall_mounted_01/textures/garden_hose_wall_mounted_01_metal_2k.exr",
+          "size_bytes": 342412,
+          "sha256": "481173df56fecb9500533ab9407eb9cc07ed34978d7c542a9b247e6687135310"
+        },
+        {
+          "relative_path": "models/garden_hose_wall_mounted_01/textures/garden_hose_wall_mounted_01_nor_gl_2k.exr",
+          "size_bytes": 6420660,
+          "sha256": "6995ba2c498399d574c41a7d617c4f29897c0b06535289d480adb4653fb712b3"
+        },
+        {
+          "relative_path": "models/garden_hose_wall_mounted_01/textures/garden_hose_wall_mounted_01_rough_2k.exr",
+          "size_bytes": 4111514,
+          "sha256": "0b87e3fd30899c8b41abec0ddfcba8e354015eab92b5377c9c64780a27cd7c53"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:model:grass_bermuda_01",
+      "slug": "grass_bermuda_01",
+      "category": "model",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/grass_bermuda_01",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "K02"
+      ],
+      "files": [
+        {
+          "relative_path": "models/grass_bermuda_01/grass_bermuda_01_2k.blend",
+          "size_bytes": 185406,
+          "sha256": "3b2ec52390d293b9e810ec4e2a182d725ed2a858eb0912f5bb36909d9c5f5073"
+        },
+        {
+          "relative_path": "models/grass_bermuda_01/textures/grass_bermuda_01_alpha_2k.png",
+          "size_bytes": 118124,
+          "sha256": "2750b808598d2c4116e494c20065a2dbf7fba5a098c3ed445772ff6d02ec3d3c"
+        },
+        {
+          "relative_path": "models/grass_bermuda_01/textures/grass_bermuda_01_diff_2k.jpg",
+          "size_bytes": 494673,
+          "sha256": "30183c203739dee9812b70f21916fcdcd88719dcfe4fa3270d8ce208369ec933"
+        },
+        {
+          "relative_path": "models/grass_bermuda_01/textures/grass_bermuda_01_nor_gl_2k.exr",
+          "size_bytes": 5539729,
+          "sha256": "9455b54c57471a0a6816ef49a0169aa6180b16ba256e6c7179d1513ad79fe7d2"
+        },
+        {
+          "relative_path": "models/grass_bermuda_01/textures/grass_bermuda_01_rough_2k.exr",
+          "size_bytes": 1990710,
+          "sha256": "353ac7379043d9dee6883af0283f6949bb436e9b6c890a49959036bd0733f0e4"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:model:grass_medium_01",
+      "slug": "grass_medium_01",
+      "category": "model",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/grass_medium_01",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "K02"
+      ],
+      "files": [
+        {
+          "relative_path": "models/grass_medium_01/grass_medium_01_2k.blend",
+          "size_bytes": 1832480,
+          "sha256": "c5ec75dd54a425d39d9e26fbeeee4c6428bd5f60c4e24006425321be43bf055f"
+        },
+        {
+          "relative_path": "models/grass_medium_01/textures/grass_medium_01_alpha_2k.png",
+          "size_bytes": 1580653,
+          "sha256": "4af2c3d5ebf167764ad3746f8c925dc4fbe28f0df023656599123cb593b793dd"
+        },
+        {
+          "relative_path": "models/grass_medium_01/textures/grass_medium_01_diff_2k.jpg",
+          "size_bytes": 1166527,
+          "sha256": "f768aa68daf14f37a92dd96621628a5252b169f4d94b4d1cc830d62cd3ac9e68"
+        },
+        {
+          "relative_path": "models/grass_medium_01/textures/grass_medium_01_dry_diff_2k.png",
+          "size_bytes": 6652964,
+          "sha256": "b41838fcdbf5d0387cc0441dce8ffde10bf79d0256a372ac01dbf3f2175b7273"
+        },
+        {
+          "relative_path": "models/grass_medium_01/textures/grass_medium_01_nor_gl_2k.exr",
+          "size_bytes": 7389519,
+          "sha256": "37488442da10568ce47a24096df77ab82f35b2ccf294ca1c960b7506c95d47f1"
+        },
+        {
+          "relative_path": "models/grass_medium_01/textures/grass_medium_01_rough_2k.exr",
+          "size_bytes": 2627410,
+          "sha256": "f71e4e0c66f7ab0e53ea4352824b86ab074471eba1864c8a7b81fa8fca785470"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:model:grass_medium_02",
+      "slug": "grass_medium_02",
+      "category": "model",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/grass_medium_02",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "K02"
+      ],
+      "files": [
+        {
+          "relative_path": "models/grass_medium_02/grass_medium_02_2k.blend",
+          "size_bytes": 318801,
+          "sha256": "34abbbfe58861ce9904741c363466acc5ee656909381a834ae872e486ee52011"
+        },
+        {
+          "relative_path": "models/grass_medium_02/textures/grass_medium_02_alpha_2k.png",
+          "size_bytes": 303260,
+          "sha256": "c96abf8da86aa750ff6425b8ded78aa98cf61858834e3557ad2dcc5348359337"
+        },
+        {
+          "relative_path": "models/grass_medium_02/textures/grass_medium_02_diff_2k.jpg",
+          "size_bytes": 456989,
+          "sha256": "70c0e294fd94b980d01ed91bde30ab19fe7eeed1f2717088cc88ab20bb115c87"
+        },
+        {
+          "relative_path": "models/grass_medium_02/textures/grass_medium_02_dry_diff_2k.png",
+          "size_bytes": 3011488,
+          "sha256": "7d231bc60c2295393c28088c77f6e172cf25b16eed259ab4be2d5756976ff821"
+        },
+        {
+          "relative_path": "models/grass_medium_02/textures/grass_medium_02_nor_gl_2k.exr",
+          "size_bytes": 651146,
+          "sha256": "3110a10e925cde287eea2ea079b52abe7f889095e03f961ac8805e6766169fc2"
+        },
+        {
+          "relative_path": "models/grass_medium_02/textures/grass_medium_02_rough_2k.exr",
+          "size_bytes": 1114451,
+          "sha256": "f74c5bcb9c021624f5539290e7cd1ae38676b91ea762b9ee4cbb7487b7d72159"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:model:island_tree_01",
+      "slug": "island_tree_01",
+      "category": "model",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/island_tree_01",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "H01",
+        "H02",
+        "K01",
+        "K02",
+        "K03",
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "files": [
+        {
+          "relative_path": "models/island_tree_01/island_tree_01_2k.blend",
+          "size_bytes": 58077539,
+          "sha256": "77de2c504a7aa9b6ae8acb5877dbcd155d4bda6eb156f761c492c48c843bdcd2"
+        },
+        {
+          "relative_path": "models/island_tree_01/textures/island_tree_01_branches_diff_2k.png",
+          "size_bytes": 19963299,
+          "sha256": "fcfaaa1262cb8f31327ca084e6f8d69cda0b6af0d1f065a68c5a47b906ec02ff"
+        },
+        {
+          "relative_path": "models/island_tree_01/textures/island_tree_01_branches_nor_gl_2k.png",
+          "size_bytes": 20594936,
+          "sha256": "2ee3ff83fdf8f01cd9d26d5c4665b866bf69f2557e02582577f23d6d007f9c78"
+        },
+        {
+          "relative_path": "models/island_tree_01/textures/island_tree_01_branches_rough_2k.png",
+          "size_bytes": 4730461,
+          "sha256": "e6d3c688b07dea15344672516433d7ba681727f5149c8be446dc1a5bbed9afdc"
+        },
+        {
+          "relative_path": "models/island_tree_01/textures/island_tree_01_diff_2k.jpg",
+          "size_bytes": 2954942,
+          "sha256": "08df798e0cadae17359d480bfda1dba59f757a7b1d03e288d3360c289dd28f78"
+        },
+        {
+          "relative_path": "models/island_tree_01/textures/island_tree_01_leaves_alpha_2k.png",
+          "size_bytes": 139077,
+          "sha256": "30c36ae0d9023400035f0af9d336ed5f73a84bf8a88c8e2bec8faa07d725992b"
+        },
+        {
+          "relative_path": "models/island_tree_01/textures/island_tree_01_leaves_diff_2k.png",
+          "size_bytes": 6428036,
+          "sha256": "fca98db31845a92e6374fccd032d40d6134e2c80fdca8038b063897c8e8f0035"
+        },
+        {
+          "relative_path": "models/island_tree_01/textures/island_tree_01_leaves_nor_gl_2k.png",
+          "size_bytes": 10109651,
+          "sha256": "2d152d8530e707056fce44303de71cf63503f5d95b80d0820dc7625c99d8d2d9"
+        },
+        {
+          "relative_path": "models/island_tree_01/textures/island_tree_01_leaves_rough_2k.png",
+          "size_bytes": 2723975,
+          "sha256": "eccee8f209c8dd869b478a209ec0b44a3de6bae11c9594700f7e201771a9eac2"
+        },
+        {
+          "relative_path": "models/island_tree_01/textures/island_tree_01_nor_gl_2k.exr",
+          "size_bytes": 9051990,
+          "sha256": "8b6559dee2df66980c9a9f1e1fd1e6ae60054f200bab0648709529df6edbbe78"
+        },
+        {
+          "relative_path": "models/island_tree_01/textures/island_tree_01_rough_2k.exr",
+          "size_bytes": 3207496,
+          "sha256": "db5c91ee39874c8ee4760e5c9378ac08fb881b4ea8619c80603455beac182546"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:model:island_tree_02",
+      "slug": "island_tree_02",
+      "category": "model",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/island_tree_02",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [],
+      "files": [
+        {
+          "relative_path": "models/island_tree_02/island_tree_02_2k.blend",
+          "size_bytes": 38797376,
+          "sha256": "c8a6482dc86ad0d9c37d53334ffa29c59214b79d4d3b35a85fc3649dcf447890"
+        },
+        {
+          "relative_path": "models/island_tree_02/textures/island_tree_02_branches_diff_2k.png",
+          "size_bytes": 19963299,
+          "sha256": "fcfaaa1262cb8f31327ca084e6f8d69cda0b6af0d1f065a68c5a47b906ec02ff"
+        },
+        {
+          "relative_path": "models/island_tree_02/textures/island_tree_02_branches_nor_gl_2k.png",
+          "size_bytes": 20594936,
+          "sha256": "2ee3ff83fdf8f01cd9d26d5c4665b866bf69f2557e02582577f23d6d007f9c78"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:model:metal_trash_can",
+      "slug": "metal_trash_can",
+      "category": "model",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/metal_trash_can",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "S01"
+      ],
+      "files": [
+        {
+          "relative_path": "models/metal_trash_can/metal_trash_can_2k.blend",
+          "size_bytes": 417892,
+          "sha256": "bafcde1cb568a51187c56db4fb610d4fec6662e71f53386268d38bb7fecabe3c"
+        },
+        {
+          "relative_path": "models/metal_trash_can/textures/metal_trash_can_diff_2k.jpg",
+          "size_bytes": 2073937,
+          "sha256": "2f2cec31a3d8cd2117eb0358e253e53f78181310975441b9e6e45b580d0079e7"
+        },
+        {
+          "relative_path": "models/metal_trash_can/textures/metal_trash_can_metal_2k.exr",
+          "size_bytes": 3080586,
+          "sha256": "5513f38ef358c42b16dd082459d85027bd2a222eb767b865a6feab1cfc8ec7d0"
+        },
+        {
+          "relative_path": "models/metal_trash_can/textures/metal_trash_can_nor_gl_2k.exr",
+          "size_bytes": 6626127,
+          "sha256": "8c18e6c4dd3bca042ce7496dbc46294cdde32c2cbae322fd8611200eda53eab1"
+        },
+        {
+          "relative_path": "models/metal_trash_can/textures/metal_trash_can_rough_2k.exr",
+          "size_bytes": 2134564,
+          "sha256": "505afe147a6446334066c378ba2e985571b0dffe0eb561faa01483fba84f7b46"
+        },
+        {
+          "relative_path": "models/metal_trash_can/textures/metal_trash_can_rust_metal_2k.png",
+          "size_bytes": 8198068,
+          "sha256": "44a879302af89f03d2165edf1acc7cfbc276394d5ef7cab7f166c56633e186cf"
+        },
+        {
+          "relative_path": "models/metal_trash_can/textures/metal_trash_can_rust_nor_gl_2k.png",
+          "size_bytes": 21149372,
+          "sha256": "e8ed6167e4c1255ea6bf0e551fd45471d84970313b3764d0c108d24713b9c202"
+        },
+        {
+          "relative_path": "models/metal_trash_can/textures/metal_trash_can_rust_rough_2k.png",
+          "size_bytes": 5394566,
+          "sha256": "74a835e516e7a6d9caf0f991951fd5d5e6a0e443b5e70af58347b2ce5ad10385"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:model:modular_chainlink_fence",
+      "slug": "modular_chainlink_fence",
+      "category": "model",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/modular_chainlink_fence",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [],
+      "files": [
+        {
+          "relative_path": "models/modular_chainlink_fence/modular_chainlink_fence_2k.blend",
+          "size_bytes": 1901647,
+          "sha256": "0a5db28b212e0ac74465b75354f375f6ad2b44b293ff6e82d38ad22b0c733289"
+        },
+        {
+          "relative_path": "models/modular_chainlink_fence/textures/modular_chainlink_fence_posts_diff_2k.png",
+          "size_bytes": 16051889,
+          "sha256": "e87d417a6ecebb8cb61f1afc453d25438f57cf8de24f333e28a483451a7c5a1f"
+        },
+        {
+          "relative_path": "models/modular_chainlink_fence/textures/modular_chainlink_fence_posts_metal_2k.png",
+          "size_bytes": 255542,
+          "sha256": "e08c93f0693cfe9f30b10f00e74900256c004d00c373f550fa81ae6431b33e76"
+        },
+        {
+          "relative_path": "models/modular_chainlink_fence/textures/modular_chainlink_fence_posts_nor_gl_2k.png",
+          "size_bytes": 14418566,
+          "sha256": "214f9f09204f4d741433f54e640585e5695b418b5cb5a2460c32a7b48b236d80"
+        },
+        {
+          "relative_path": "models/modular_chainlink_fence/textures/modular_chainlink_fence_posts_rough_2k.png",
+          "size_bytes": 4979890,
+          "sha256": "c6c5345f1bf671343393061527b67299cf061c6ac265166c82be1d96b3e939b2"
+        },
+        {
+          "relative_path": "models/modular_chainlink_fence/textures/modular_chainlink_fence_wire_alpha_2k.png",
+          "size_bytes": 285570,
+          "sha256": "0363aa5168a45aaa5c02c1b6224d6a535d32ca60809890470e44bca8770ce3dd"
+        },
+        {
+          "relative_path": "models/modular_chainlink_fence/textures/modular_chainlink_fence_wire_diff_2k.png",
+          "size_bytes": 2480771,
+          "sha256": "8cd290f4a25fee4a2f9ebadadcaea2621c5786f91d0114cb2f5343567a342cd3"
+        },
+        {
+          "relative_path": "models/modular_chainlink_fence/textures/modular_chainlink_fence_wire_metal_2k.png",
+          "size_bytes": 515400,
+          "sha256": "319a8cc6456f406bf92d4bd8f937b59fe12b444991bde06369dbe3cc56841a26"
+        },
+        {
+          "relative_path": "models/modular_chainlink_fence/textures/modular_chainlink_fence_wire_nor_gl_2k.png",
+          "size_bytes": 6713975,
+          "sha256": "52a4f1a7210a265105f7ce2bf498c3edd78929fe7a7f4efde108175059860e43"
+        },
+        {
+          "relative_path": "models/modular_chainlink_fence/textures/modular_chainlink_fence_wire_rough_2k.png",
+          "size_bytes": 218908,
+          "sha256": "d9263e4d26ecfd322667ecdb7e10e578ceabd976c933ab490d36e04b47705837"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:model:modular_street_seating",
+      "slug": "modular_street_seating",
+      "category": "model",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/modular_street_seating",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [],
+      "files": [
+        {
+          "relative_path": "models/modular_street_seating/modular_street_seating_2k.blend",
+          "size_bytes": 672211,
+          "sha256": "bb77fd995e5905c1133de8fe6dd63d13d3b848d6ef7f68822a06f4372a3ab941"
+        },
+        {
+          "relative_path": "models/modular_street_seating/textures/modular_street_seating_armrests_diff_2k.png",
+          "size_bytes": 5161559,
+          "sha256": "d87883842af6217dfce4c7fdfc12ed76a9213ead31e3a97122704b5b8bebc4a2"
+        },
+        {
+          "relative_path": "models/modular_street_seating/textures/modular_street_seating_armrests_metal_2k.png",
+          "size_bytes": 2297399,
+          "sha256": "b569d47720eb49d52e0ba0f21c4b14fd0832e3247b49c048d0be5145844b25d6"
+        },
+        {
+          "relative_path": "models/modular_street_seating/textures/modular_street_seating_armrests_nor_gl_2k.png",
+          "size_bytes": 2792045,
+          "sha256": "39e2d56b7496f6ad5559426ac5eb43605b2653c40e4930900fbd68dd6b60e7a9"
+        },
+        {
+          "relative_path": "models/modular_street_seating/textures/modular_street_seating_armrests_rough_2k.png",
+          "size_bytes": 1966067,
+          "sha256": "7ce44b0b869d72d8320701820c9ee9750e8857a307c4437c2f5ae0d3d178a6ff"
+        },
+        {
+          "relative_path": "models/modular_street_seating/textures/modular_street_seating_connectors_diff_2k.png",
+          "size_bytes": 1567333,
+          "sha256": "d689b5d8d8c682485fd616f91c8fbd2d46def1cf1e6062e68105520912ba5d13"
+        },
+        {
+          "relative_path": "models/modular_street_seating/textures/modular_street_seating_connectors_nor_gl_2k.png",
+          "size_bytes": 3962108,
+          "sha256": "0f7003583f43a303c76b7f4d94bd44c4d09d28bd27ccdc564777c2b0317c3b94"
+        },
+        {
+          "relative_path": "models/modular_street_seating/textures/modular_street_seating_connectors_rough_2k.png",
+          "size_bytes": 1735121,
+          "sha256": "fc852b8bd8ee2f367daae54248c7989f1950797e087e18faef531a9ef3e1f0e6"
+        },
+        {
+          "relative_path": "models/modular_street_seating/textures/modular_street_seating_supports_diff_2k.png",
+          "size_bytes": 5537318,
+          "sha256": "eb31a26a8ea20a5d237205a9889f3a0d3fb55572365a3dea5a3fbcaa182bb3ae"
+        },
+        {
+          "relative_path": "models/modular_street_seating/textures/modular_street_seating_supports_metal_2k.png",
+          "size_bytes": 2583306,
+          "sha256": "a03fe18b7e10d779aadc5c1bedfcfe3af14594b2dcd38910ca13598a8476efc6"
+        },
+        {
+          "relative_path": "models/modular_street_seating/textures/modular_street_seating_supports_nor_gl_2k.png",
+          "size_bytes": 4018042,
+          "sha256": "2e19126ef40085c794c9c3c2aa22859220f3d0a7d2b872b67d25cb12518b62be"
+        },
+        {
+          "relative_path": "models/modular_street_seating/textures/modular_street_seating_supports_rough_2k.png",
+          "size_bytes": 2154551,
+          "sha256": "0ff94d813576b4f2ff3bad4f8dcd669d0291f75f4c75dff21c0c2c785a19dad2"
+        },
+        {
+          "relative_path": "models/modular_street_seating/textures/modular_street_seating_timber_diff_2k.png",
+          "size_bytes": 5414741,
+          "sha256": "96817a04b152a331c08362fe76f45bb35f48aae4b77413fffc02a08c69710dfa"
+        },
+        {
+          "relative_path": "models/modular_street_seating/textures/modular_street_seating_timber_nor_gl_2k.png",
+          "size_bytes": 4960352,
+          "sha256": "22135c88ba95f26fa165f41956f1397bcf6899294db7c59ae9b7447fca8e8239"
+        },
+        {
+          "relative_path": "models/modular_street_seating/textures/modular_street_seating_timber_rough_2k.png",
+          "size_bytes": 2540767,
+          "sha256": "cdc8506bf96456cd146840df73c119e83c54dac73652b8adaa087ea90df237de"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:model:painted_wooden_bench",
+      "slug": "painted_wooden_bench",
+      "category": "model",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/painted_wooden_bench",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "K02",
+        "S01",
+        "S02"
+      ],
+      "files": [
+        {
+          "relative_path": "models/painted_wooden_bench/painted_wooden_bench_2k.blend",
+          "size_bytes": 133205,
+          "sha256": "f57e41a0ef515478fe0a1a50deec4b5dfe38b2bb3e71f7a130a30259fd9cc29b"
+        },
+        {
+          "relative_path": "models/painted_wooden_bench/textures/painted_wooden_bench_diff_2k.jpg",
+          "size_bytes": 2210706,
+          "sha256": "1a0d4439212e01daad3437511defd9551db16f4d076129a73d5d6b2028b9cc57"
+        },
+        {
+          "relative_path": "models/painted_wooden_bench/textures/painted_wooden_bench_nor_gl_2k.exr",
+          "size_bytes": 7521287,
+          "sha256": "4369c67292656cea12085ee1566c988955f284ebddf45e32d620fab30c0c31df"
+        },
+        {
+          "relative_path": "models/painted_wooden_bench/textures/painted_wooden_bench_rough_2k.exr",
+          "size_bytes": 1985425,
+          "sha256": "e94f3ce3e80bd9deb63d95ca637c136049f902cfb70d7b30da81b74aca56a167"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:model:periwinkle_plant",
+      "slug": "periwinkle_plant",
+      "category": "model",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/periwinkle_plant",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "K01",
+        "K02",
+        "R03",
+        "S03"
+      ],
+      "files": [
+        {
+          "relative_path": "models/periwinkle_plant/periwinkle_plant_2k.blend",
+          "size_bytes": 1681322,
+          "sha256": "e9fc4300a8be05a9e7ec4423c239e9af37a2f3e4be9e6175a19ba82e1ffafd8a"
+        },
+        {
+          "relative_path": "models/periwinkle_plant/textures/periwinkle_plant_diff_2k.jpg",
+          "size_bytes": 1025276,
+          "sha256": "015ae7b001fa72a2be9a4297590e30d9e29ec4d686ca1f19d8a313671ac3d137"
+        },
+        {
+          "relative_path": "models/periwinkle_plant/textures/periwinkle_plant_disp_2k.png",
+          "size_bytes": 4535665,
+          "sha256": "a250a419e036265f81d0308ae91fc09087c5a83badfa684e843376e80f83c6c9"
+        },
+        {
+          "relative_path": "models/periwinkle_plant/textures/periwinkle_plant_nor_gl_2k.exr",
+          "size_bytes": 2614895,
+          "sha256": "6020c6645f6c3ea5eeec709d9b9b222bacccd406936346a8201a7e7161c69f0d"
+        },
+        {
+          "relative_path": "models/periwinkle_plant/textures/periwinkle_plant_opacity_2k.png",
+          "size_bytes": 195845,
+          "sha256": "969a29f3c44bd9be704e7acc22746785ac7ca26746eec7c157c9c7d1bee2e841"
+        },
+        {
+          "relative_path": "models/periwinkle_plant/textures/periwinkle_plant_rough_2k.exr",
+          "size_bytes": 543847,
+          "sha256": "696fd66e5105193d3808e1966c7404e0171efffc7f96cce131621bcaa2fecdf0"
+        },
+        {
+          "relative_path": "models/periwinkle_plant/textures/periwinkle_plant_translucency_2k.png",
+          "size_bytes": 18487011,
+          "sha256": "196ab842b29575688a77e5fcbf5163fb3393d6406ce73a956e5ffd34f139c469"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:model:planter_box_01",
+      "slug": "planter_box_01",
+      "category": "model",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/planter_box_01",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [],
+      "files": [
+        {
+          "relative_path": "models/planter_box_01/planter_box_01_2k.blend",
+          "size_bytes": 343348,
+          "sha256": "1eb42e803a0649421638c4e475da22dc3db0e235fc7177f1ba11c48d90ab875a"
+        },
+        {
+          "relative_path": "models/planter_box_01/textures/planter_box_01_diff_2k.jpg",
+          "size_bytes": 2351123,
+          "sha256": "2b3e15dc8759344a6ab8757e0ef72bc3dbad4c6273d090b006c0caa00f0400d9"
+        },
+        {
+          "relative_path": "models/planter_box_01/textures/planter_box_01_metal_2k.exr",
+          "size_bytes": 178890,
+          "sha256": "10154b165a2d3b62a1ceab7f1ee9073fc64116145d2ef7fb34463f9585965090"
+        },
+        {
+          "relative_path": "models/planter_box_01/textures/planter_box_01_nor_gl_2k.exr",
+          "size_bytes": 6136951,
+          "sha256": "c8a6a1706427277d47756b56198139c1323a1a2885b079ad18875a69ca9e742a"
+        },
+        {
+          "relative_path": "models/planter_box_01/textures/planter_box_01_rough_2k.exr",
+          "size_bytes": 3907237,
+          "sha256": "35cf24ab8a693353e7adb8c1fcd651bb4146effc91dd44933651ecf99ea0538c"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:model:potted_plant_02",
+      "slug": "potted_plant_02",
+      "category": "model",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/potted_plant_02",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "H01",
+        "H02",
+        "K01",
+        "L01",
+        "L02",
+        "L03",
+        "L04",
+        "R03",
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "files": [
+        {
+          "relative_path": "models/potted_plant_02/potted_plant_02_2k.blend",
+          "size_bytes": 8110103,
+          "sha256": "b62ded8ac23b439d2d4457916241f45e029d1455cd792f426ef3b0e5f889589c"
+        },
+        {
+          "relative_path": "models/potted_plant_02/textures/potted_plant_02_leaves_alpha_2k.png",
+          "size_bytes": 229028,
+          "sha256": "487f86c1fc838dcd24bf67f9bd99706e3415271cecd34ce2ddaca9021707c781"
+        },
+        {
+          "relative_path": "models/potted_plant_02/textures/potted_plant_02_leaves_diff_2k.png",
+          "size_bytes": 16449773,
+          "sha256": "9b41fa87fc40921c881d7d2978f7f6ccdd2a888d91c70afe7226d51b37c7954b"
+        },
+        {
+          "relative_path": "models/potted_plant_02/textures/potted_plant_02_leaves_nor_gl_2k.png",
+          "size_bytes": 16470559,
+          "sha256": "59928af6a248559a5b5d6c5f8cb5ff1fc698f34cebe718eeca111b583e9d5ddd"
+        },
+        {
+          "relative_path": "models/potted_plant_02/textures/potted_plant_02_leaves_rough_2k.png",
+          "size_bytes": 4823415,
+          "sha256": "cdd55e470604e3aa9028acf51210e73a36f51df27d620ba4ac52195e8e445a04"
+        },
+        {
+          "relative_path": "models/potted_plant_02/textures/potted_plant_02_pot_diff_2k.png",
+          "size_bytes": 19344861,
+          "sha256": "5c7623b2b337bc9e996446eaa0fb851f441e0f26febe53fb19dde5c03fa89551"
+        },
+        {
+          "relative_path": "models/potted_plant_02/textures/potted_plant_02_pot_nor_gl_2k.png",
+          "size_bytes": 14010302,
+          "sha256": "7777ef34cd4bf72280b387b739a553b98856b301ba9323259f2235dd290f1ee6"
+        },
+        {
+          "relative_path": "models/potted_plant_02/textures/potted_plant_02_pot_rough_2k.png",
+          "size_bytes": 4580543,
+          "sha256": "0d4e9695804d40d44da77dcc9d749d410e8546e8eebd2e40b4e337941347871d"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:model:potted_plant_04",
+      "slug": "potted_plant_04",
+      "category": "model",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/potted_plant_04",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "H01",
+        "H02",
+        "K01",
+        "K03",
+        "R03",
+        "S04",
+        "S05"
+      ],
+      "files": [
+        {
+          "relative_path": "models/potted_plant_04/potted_plant_04_2k.blend",
+          "size_bytes": 297303,
+          "sha256": "7c917f78e527ee5b882b53893c2b4dc9bc495da4f07dbb19aa7cf05428501003"
+        },
+        {
+          "relative_path": "models/potted_plant_04/textures/potted_plant_04_diff_2k.jpg",
+          "size_bytes": 1804144,
+          "sha256": "088004de42f405aaa5e14b22f9376e066d3b1ba58e957ad7a67a14697f086bcf"
+        },
+        {
+          "relative_path": "models/potted_plant_04/textures/potted_plant_04_nor_gl_2k.exr",
+          "size_bytes": 5472710,
+          "sha256": "c2cc78e35e9c83bc3647aeef124dbb3343d28a0d58b713cfcb543dd795c353da"
+        },
+        {
+          "relative_path": "models/potted_plant_04/textures/potted_plant_04_rough_2k.exr",
+          "size_bytes": 1458337,
+          "sha256": "cb53f3ac88b49cd394a0b703e9e14ed20fae68fe79d89fae7c9fe385dcdf7415"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:model:street_lamp_01",
+      "slug": "street_lamp_01",
+      "category": "model",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/street_lamp_01",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "H01",
+        "S01",
+        "S03"
+      ],
+      "files": [
+        {
+          "relative_path": "models/street_lamp_01/street_lamp_01_2k.blend",
+          "size_bytes": 793423,
+          "sha256": "8ce9027e0dc94e069f648d5438b2e33d1f1e45543c7d909022183f4bfb69bc13"
+        },
+        {
+          "relative_path": "models/street_lamp_01/textures/street_lamp_01_diff_2k.jpg",
+          "size_bytes": 993834,
+          "sha256": "c50a25bb68902c9e5909160924f615b4c58f31600e175c6aa976cc7b623ce41c"
+        },
+        {
+          "relative_path": "models/street_lamp_01/textures/street_lamp_01_metal_2k.exr",
+          "size_bytes": 1070239,
+          "sha256": "0b86873ddb3804f6470ba2855896cf04f5683fecf819dcc818a060537ffa9cb6"
+        },
+        {
+          "relative_path": "models/street_lamp_01/textures/street_lamp_01_nor_gl_2k.exr",
+          "size_bytes": 4006012,
+          "sha256": "097ddcbc54b24ffe3b732a38453477c456289087cd168823b7d366850b3faacb"
+        },
+        {
+          "relative_path": "models/street_lamp_01/textures/street_lamp_01_opacity_2k.png",
+          "size_bytes": 793855,
+          "sha256": "b9868d27ae854aa12e07e9f737b46c64b71c82dcca198c6c930f017a3b6fed46"
+        },
+        {
+          "relative_path": "models/street_lamp_01/textures/street_lamp_01_rough_2k.exr",
+          "size_bytes": 2198841,
+          "sha256": "4d5af1f392e8079d6906d99db9086daf3871ee1eb84379011ae72bf179271a33"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:model:street_lamp_02",
+      "slug": "street_lamp_02",
+      "category": "model",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/street_lamp_02",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [],
+      "files": [
+        {
+          "relative_path": "models/street_lamp_02/street_lamp_02_2k.blend",
+          "size_bytes": 562285,
+          "sha256": "4179fce090df7f006e22508fcaf88cc84cf5a9ab0c4f1266171b20baa7b615cc"
+        },
+        {
+          "relative_path": "models/street_lamp_02/textures/street_lamp_02_diff_2k.jpg",
+          "size_bytes": 963167,
+          "sha256": "dd54e9137ad8a0849421b8f42e523e787513905394e05bbc93db7c814dfdce42"
+        },
+        {
+          "relative_path": "models/street_lamp_02/textures/street_lamp_02_metal_2k.exr",
+          "size_bytes": 1113198,
+          "sha256": "bf056d04550acc81fb61bc975ea9ed8a51bd1021ddbb8b47416089e5469630f9"
+        },
+        {
+          "relative_path": "models/street_lamp_02/textures/street_lamp_02_nor_gl_2k.exr",
+          "size_bytes": 3034250,
+          "sha256": "029b8e59f36697ffaf1939e8920482d98ef8f6921894d9d4bf1970699a65a08c"
+        },
+        {
+          "relative_path": "models/street_lamp_02/textures/street_lamp_02_opacity_2k.png",
+          "size_bytes": 982786,
+          "sha256": "dd5b79842655fcac0bf77f727ffb4d0d0fca1bad5e81367f9c29bbcee271ddd5"
+        },
+        {
+          "relative_path": "models/street_lamp_02/textures/street_lamp_02_rough_2k.exr",
+          "size_bytes": 1969722,
+          "sha256": "a41801548dc36d3e1cb179ff17d43a3098ec57042bd2b45df79a659067324aee"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:model:utility_box_01",
+      "slug": "utility_box_01",
+      "category": "model",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/utility_box_01",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "R02",
+        "S01"
+      ],
+      "files": [
+        {
+          "relative_path": "models/utility_box_01/textures/utility_box_01_diff_2k.jpg",
+          "size_bytes": 1983621,
+          "sha256": "c0b5560ef0bc650139232edb5ae489012eb58bb1d0dfd4b1fde3ad737e11dc56"
+        },
+        {
+          "relative_path": "models/utility_box_01/textures/utility_box_01_metal_2k.exr",
+          "size_bytes": 2374865,
+          "sha256": "ed5724d3067962175664847136e1b03a701dcb870f711f1a1bed79729fa140b0"
+        },
+        {
+          "relative_path": "models/utility_box_01/textures/utility_box_01_nor_gl_2k.exr",
+          "size_bytes": 5526573,
+          "sha256": "5eb814298846530c72e48cbff927f7d91809aa296caf8bc295c4968d7eaeeb05"
+        },
+        {
+          "relative_path": "models/utility_box_01/textures/utility_box_01_rough_2k.exr",
+          "size_bytes": 3853864,
+          "sha256": "fa7e8d4f5b48ae57095e17f37e8d489436c0d036815e1abde0d4eb4399620f7a"
+        },
+        {
+          "relative_path": "models/utility_box_01/utility_box_01_2k.blend",
+          "size_bytes": 230211,
+          "sha256": "1ba441c15577967925b02c726dc5aa8c5cdab1a04340f31f50c1fd14643a1c86"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:model:water_manhole_cover",
+      "slug": "water_manhole_cover",
+      "category": "model",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/water_manhole_cover",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "S01"
+      ],
+      "files": [
+        {
+          "relative_path": "models/water_manhole_cover/textures/water_manhole_cover_diff_2k.jpg",
+          "size_bytes": 1519932,
+          "sha256": "f3038b11493dd09626e7b1e34c8eb72a8f594d77d9084d06d67bef34a35a8371"
+        },
+        {
+          "relative_path": "models/water_manhole_cover/textures/water_manhole_cover_metal_2k.exr",
+          "size_bytes": 4024586,
+          "sha256": "8b10f7973b67c27232e081a36a3070286f9480b166d77f2cf545b63e6e22f4be"
+        },
+        {
+          "relative_path": "models/water_manhole_cover/textures/water_manhole_cover_nor_gl_2k.exr",
+          "size_bytes": 8475483,
+          "sha256": "6a7dc8c01a9d7b2309ba9c484d3e3139e9ee3400380c3aa554fb548767ef140c"
+        },
+        {
+          "relative_path": "models/water_manhole_cover/textures/water_manhole_cover_rough_2k.exr",
+          "size_bytes": 2809536,
+          "sha256": "141e204736ecdbd05f806679e4915e5aa037186adba7f77ea7c8980af6656de2"
+        },
+        {
+          "relative_path": "models/water_manhole_cover/water_manhole_cover_2k.blend",
+          "size_bytes": 270520,
+          "sha256": "fca59fd570bc65e6fe72baf6761b4c14b67206cd433b95267d39599772f8b074"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:model:wooden_picnic_table",
+      "slug": "wooden_picnic_table",
+      "category": "model",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/wooden_picnic_table",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "K02",
+        "S02"
+      ],
+      "files": [
+        {
+          "relative_path": "models/wooden_picnic_table/textures/wooden_picnic_table_bottom_diff_2k.png",
+          "size_bytes": 16306847,
+          "sha256": "0fe9052ce94ecbdb47c150b7752bfd56ac5c2201d674a21fb2ff0bc75effd657"
+        },
+        {
+          "relative_path": "models/wooden_picnic_table/textures/wooden_picnic_table_bottom_metal_2k.png",
+          "size_bytes": 8435,
+          "sha256": "4645f02e92f540fb5fd81cddc697d6dc2dffdf6d9c8aa10bd9bc1c8282ea2a1f"
+        },
+        {
+          "relative_path": "models/wooden_picnic_table/textures/wooden_picnic_table_bottom_nor_gl_2k.png",
+          "size_bytes": 15859689,
+          "sha256": "97739fc00b6b06db47e01192c16fbf98ddd8a618f9aed011bc660e78678ae4f6"
+        },
+        {
+          "relative_path": "models/wooden_picnic_table/textures/wooden_picnic_table_bottom_rough_2k.png",
+          "size_bytes": 5214967,
+          "sha256": "1646e662d6def945c265f314a66bbbfa51238142bb905c0dcba6ff6f18d5ac72"
+        },
+        {
+          "relative_path": "models/wooden_picnic_table/textures/wooden_picnic_table_top_diff_2k.png",
+          "size_bytes": 19721219,
+          "sha256": "28153dd3f457f52c169630e9d7badbec712c3d551762d771002694dc77e467d1"
+        },
+        {
+          "relative_path": "models/wooden_picnic_table/textures/wooden_picnic_table_top_metal_2k.png",
+          "size_bytes": 139867,
+          "sha256": "7da0fc004841a47945a357a22fa8b71e5d51893ef38b4fecd1f8b9cf270cd9a4"
+        },
+        {
+          "relative_path": "models/wooden_picnic_table/textures/wooden_picnic_table_top_nor_gl_2k.png",
+          "size_bytes": 19719938,
+          "sha256": "1893d9dbf06472c9593cf684d0fa9d38c2ddfa872f096c7f674b6a9a3ce6ac37"
+        },
+        {
+          "relative_path": "models/wooden_picnic_table/textures/wooden_picnic_table_top_rough_2k.png",
+          "size_bytes": 6296245,
+          "sha256": "2dbf19cae9455ec3cf0579a3cf8d92d8cf36dfd038015fe105f7978e8a325f1b"
+        },
+        {
+          "relative_path": "models/wooden_picnic_table/wooden_picnic_table_2k.blend",
+          "size_bytes": 355903,
+          "sha256": "c03b7a989c852916247964c62049b0038ec8aa49837854f74920700326e4867c"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:american_walnut_veneer",
+      "slug": "american_walnut_veneer",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/american_walnut_veneer",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "H01",
+        "L01"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/american_walnut_veneer/american_walnut_veneer_Diffuse.jpg",
+          "size_bytes": 2418767,
+          "sha256": "278ed3382b3a28a95861a84ccf4f3b591abf96a203698152064d65fcc6425271"
+        },
+        {
+          "relative_path": "textures/american_walnut_veneer/american_walnut_veneer_nor_gl.png",
+          "size_bytes": 19650355,
+          "sha256": "494271740e2dde93d81c25216e5592be549ef165977738936865ff869d0e2b1e"
+        },
+        {
+          "relative_path": "textures/american_walnut_veneer/american_walnut_veneer_Rough.png",
+          "size_bytes": 7485486,
+          "sha256": "2087856acf0b1f221febb000ca3c3f0e380340008ca728165225a8bf804da8f5"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:asphalt_02",
+      "slug": "asphalt_02",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/asphalt_02",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "K02",
+        "K03",
+        "S01",
+        "S03"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/asphalt_02/asphalt_02_AO.jpg",
+          "size_bytes": 2039487,
+          "sha256": "5fe1737cbbcd55f2fec3632d6170762e5733f24bbc7a7816afb22a23c710b11f"
+        },
+        {
+          "relative_path": "textures/asphalt_02/asphalt_02_Diffuse.jpg",
+          "size_bytes": 3075676,
+          "sha256": "28f5ba8690553f192c0e5e1a5ff40f34765b4b93f4cc7059b1a3e9c795b6c28c"
+        },
+        {
+          "relative_path": "textures/asphalt_02/asphalt_02_nor_gl.jpg",
+          "size_bytes": 4943950,
+          "sha256": "ffe49db71a0fd34c1e259625df66a302a237597d6ef655307987ec4e45bc6f21"
+        },
+        {
+          "relative_path": "textures/asphalt_02/asphalt_02_Rough.jpg",
+          "size_bytes": 2230457,
+          "sha256": "b9a516b61b7040a9245ac206642d5f767ad9589a0169c4a1668221429e8a998c"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:asphalt_04",
+      "slug": "asphalt_04",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/asphalt_04",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [],
+      "files": [
+        {
+          "relative_path": "textures/asphalt_04/asphalt_04_AO.jpg",
+          "size_bytes": 2143804,
+          "sha256": "ba98b9ec276e8eee68a5b01b411207f386471ac898bac641380f4f5a5ae7b6ce"
+        },
+        {
+          "relative_path": "textures/asphalt_04/asphalt_04_Diffuse.jpg",
+          "size_bytes": 3999385,
+          "sha256": "e02ac16d23ea97008c2507cf58bfad7c18a3b5933b5bdea14f7f90f33a784976"
+        },
+        {
+          "relative_path": "textures/asphalt_04/asphalt_04_nor_gl.jpg",
+          "size_bytes": 4581129,
+          "sha256": "16ab393a8e9135ff1f30545bc0bc46b7b7f79da8db881bcb0da22cd12d528257"
+        },
+        {
+          "relative_path": "textures/asphalt_04/asphalt_04_Rough.jpg",
+          "size_bytes": 2281861,
+          "sha256": "4a5090564b400e481af564f97e2f8ba0db820a61f6b2d50d0cfe92160a7161ab"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:bark_brown_02",
+      "slug": "bark_brown_02",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/bark_brown_02",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "H01",
+        "H02",
+        "K01",
+        "K02",
+        "K03",
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/bark_brown_02/bark_brown_02_AO.jpg",
+          "size_bytes": 1919982,
+          "sha256": "7efd7e23faf79d17cd906e542028020fac0aed0e0ef7f7b996ab3f980a417951"
+        },
+        {
+          "relative_path": "textures/bark_brown_02/bark_brown_02_Diffuse.jpg",
+          "size_bytes": 2356592,
+          "sha256": "285051e34826ace29f4ab438ad35cc1201b2aae0a6157a5f3c0bf6667bbc539e"
+        },
+        {
+          "relative_path": "textures/bark_brown_02/bark_brown_02_nor_gl.jpg",
+          "size_bytes": 3707907,
+          "sha256": "aaba4529c3167a7811b4dbf5b4327d054a166c2fc8ea08ebd249a2692adace41"
+        },
+        {
+          "relative_path": "textures/bark_brown_02/bark_brown_02_Rough.jpg",
+          "size_bytes": 1236654,
+          "sha256": "adafcab150c1ca99150c77198329e251437dc00fa1f66019f75624366926996e"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:beige_wall_001",
+      "slug": "beige_wall_001",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/beige_wall_001",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "H02",
+        "L01",
+        "L04",
+        "R02",
+        "S03"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/beige_wall_001/beige_wall_001_Diffuse.jpg",
+          "size_bytes": 235868,
+          "sha256": "222d4d2e7d5c425c97e5a66790852388cec7706714d773f769fba6bfe08cea4e"
+        },
+        {
+          "relative_path": "textures/beige_wall_001/beige_wall_001_nor_gl.png",
+          "size_bytes": 22083339,
+          "sha256": "b3af77bc736141eefe095f2720b85a6fbcae73302a2af70baf6da07699d083d8"
+        },
+        {
+          "relative_path": "textures/beige_wall_001/beige_wall_001_Rough.png",
+          "size_bytes": 9843268,
+          "sha256": "6c764ac8a0c458024ec6c3af768f79e7a38c4c8490bb5baabbb75e38c4011258"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:brick_pavement_02",
+      "slug": "brick_pavement_02",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/brick_pavement_02",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [],
+      "files": [
+        {
+          "relative_path": "textures/brick_pavement_02/brick_pavement_02_AO.jpg",
+          "size_bytes": 2863546,
+          "sha256": "fdc5233ac65d4fc3edf620b2daa0e0f392691dc2bfbbe94539ca04268c92a0b6"
+        },
+        {
+          "relative_path": "textures/brick_pavement_02/brick_pavement_02_Diffuse.jpg",
+          "size_bytes": 3883116,
+          "sha256": "bc2ba4f02f517201f6e452ff2730d2e8b980bfd065b0e2548d6d953ec39b5762"
+        },
+        {
+          "relative_path": "textures/brick_pavement_02/brick_pavement_02_nor_gl.jpg",
+          "size_bytes": 4341100,
+          "sha256": "de0e51e9f2a9449e8ffa5f4bd3a4561f5b210a02fdc8277729e2f7e2eebdbd5a"
+        },
+        {
+          "relative_path": "textures/brick_pavement_02/brick_pavement_02_Rough.jpg",
+          "size_bytes": 2001634,
+          "sha256": "333e318813b64bb57ba3ec34c2af00e8a3756c64e5739a9c73ec2b070bda2f54"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:brick_wall_001",
+      "slug": "brick_wall_001",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/brick_wall_001",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "S01"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/brick_wall_001/brick_wall_001_AO.jpg",
+          "size_bytes": 1052369,
+          "sha256": "2bb16e9aaa1a48f5779e31126117665756670553b4e25aca35ed817183c891e3"
+        },
+        {
+          "relative_path": "textures/brick_wall_001/brick_wall_001_Diffuse.jpg",
+          "size_bytes": 2043756,
+          "sha256": "aefa7f3743282de2c7df4e4282c868de204239ac3c94e818b1ef74f2a2d74f1a"
+        },
+        {
+          "relative_path": "textures/brick_wall_001/brick_wall_001_nor_gl.jpg",
+          "size_bytes": 1160617,
+          "sha256": "62cc36d391b2f73c3855fd745a5815686db59d73bf3ef9db2ad96ca27eb97e32"
+        },
+        {
+          "relative_path": "textures/brick_wall_001/brick_wall_001_Rough.jpg",
+          "size_bytes": 788257,
+          "sha256": "96a124344ee8ace616cf4397324b7b2e47c4f07b6961d12bc19a7b90d2bf61a0"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:brown_leather",
+      "slug": "brown_leather",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/brown_leather",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "H02",
+        "L01",
+        "L02",
+        "S05"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/brown_leather/brown_leather_Diffuse.jpg",
+          "size_bytes": 2137518,
+          "sha256": "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8"
+        },
+        {
+          "relative_path": "textures/brown_leather/brown_leather_nor_gl.png",
+          "size_bytes": 7284076,
+          "sha256": "a9a3f2bf3d04c0ffefc97fbe6aa7b9ed56992359a9a97e37571faa6a15aeefd3"
+        },
+        {
+          "relative_path": "textures/brown_leather/brown_leather_Rough.png",
+          "size_bytes": 3959148,
+          "sha256": "f41d74519a09f24e5a58b0c3bd2f2439f292ab8c3553d6e88ed0cbca690c6e73"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:brown_mud_02",
+      "slug": "brown_mud_02",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/brown_mud_02",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "R03",
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/brown_mud_02/brown_mud_02_AO.jpg",
+          "size_bytes": 1611911,
+          "sha256": "00787413c68a6930dfd6cb78baf553aabd15f1c9d144400656fffc9fcbefcda6"
+        },
+        {
+          "relative_path": "textures/brown_mud_02/brown_mud_02_Diffuse.jpg",
+          "size_bytes": 2163682,
+          "sha256": "5c735b1df784ab1990f4e209c55d27fa4e7a19508e40484ed5aa783266783726"
+        },
+        {
+          "relative_path": "textures/brown_mud_02/brown_mud_02_nor_gl.jpg",
+          "size_bytes": 4234657,
+          "sha256": "3d6eec0adba8fd514d5634c56f806ad40206975c3ef17de1e2468b9e3ebcf719"
+        },
+        {
+          "relative_path": "textures/brown_mud_02/brown_mud_02_Rough.jpg",
+          "size_bytes": 1662813,
+          "sha256": "00ef047ecda114930311efd31cbdb371c7a236f211a00f1dfeb6b1b73ac2f674"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:brown_mud_dry",
+      "slug": "brown_mud_dry",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/brown_mud_dry",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "K02",
+        "S02"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/brown_mud_dry/brown_mud_dry_AO.jpg",
+          "size_bytes": 2084873,
+          "sha256": "288b72bd1b791de9c18470e449daf881804421c9455f761317648cb79aa3e274"
+        },
+        {
+          "relative_path": "textures/brown_mud_dry/brown_mud_dry_Diffuse.jpg",
+          "size_bytes": 3519711,
+          "sha256": "5f567f61a7e139101441a1209e9c174a4f92dce489b28bb168f6bfd0ca07e411"
+        },
+        {
+          "relative_path": "textures/brown_mud_dry/brown_mud_dry_nor_gl.jpg",
+          "size_bytes": 5092913,
+          "sha256": "b2cc46b8497f1c4a1e9cd51883175b1ae1c4eb8862c553573efb41ca0a4088bc"
+        },
+        {
+          "relative_path": "textures/brown_mud_dry/brown_mud_dry_Rough.jpg",
+          "size_bytes": 1554454,
+          "sha256": "f4038e84a4b3b9b7efa95d63d66bbdca27edddb2de9b496084cf140b18d75923"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:clay_floor_001",
+      "slug": "clay_floor_001",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/clay_floor_001",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "K02",
+        "S02"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/clay_floor_001/clay_floor_001_AO.jpg",
+          "size_bytes": 361531,
+          "sha256": "c18bd38da9fb063ba334ace430320e8791cd1b9a242336f14129dd17ad17f6d4"
+        },
+        {
+          "relative_path": "textures/clay_floor_001/clay_floor_001_Diffuse.jpg",
+          "size_bytes": 486125,
+          "sha256": "c4de5c599e1abbceefb2317e3a18ba0f8a5d86e41a70a22e950a80e870038dda"
+        },
+        {
+          "relative_path": "textures/clay_floor_001/clay_floor_001_nor_gl.jpg",
+          "size_bytes": 464460,
+          "sha256": "b71e3a64faa9f1e47de68aa2108daa8d2f6be11a844bcca846bd54bb476e4b0f"
+        },
+        {
+          "relative_path": "textures/clay_floor_001/clay_floor_001_Rough.jpg",
+          "size_bytes": 507378,
+          "sha256": "43a93290531209acfbf0669d47869f95122ba9badca154d79c8600c46abc97e9"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:cobblestone_02",
+      "slug": "cobblestone_02",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/cobblestone_02",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "H01"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/cobblestone_02/cobblestone_02_AO.jpg",
+          "size_bytes": 2587186,
+          "sha256": "3dbde1babe155a0ac2f36aed5bc5ae4347ca2822920471c7135ef16cf235a265"
+        },
+        {
+          "relative_path": "textures/cobblestone_02/cobblestone_02_Diffuse.jpg",
+          "size_bytes": 3096505,
+          "sha256": "7fffe78b3255926c337321d77ebf34ebef595ce70b72388e70fcee9ab418b632"
+        },
+        {
+          "relative_path": "textures/cobblestone_02/cobblestone_02_nor_gl.jpg",
+          "size_bytes": 4069743,
+          "sha256": "e4c67fadca00d903fb93106d2f2a07f8147ff6aa4068d0da0d215aa7f68e620e"
+        },
+        {
+          "relative_path": "textures/cobblestone_02/cobblestone_02_Rough.jpg",
+          "size_bytes": 2376091,
+          "sha256": "5bb2c3d9e0f0ecdd823549ff6b791d4b0b0ad7a0e773290f16e9001077f2325d"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:concrete_wall_007",
+      "slug": "concrete_wall_007",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/concrete_wall_007",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "R01",
+        "R02",
+        "S05"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/concrete_wall_007/concrete_wall_007_AO.jpg",
+          "size_bytes": 2434588,
+          "sha256": "a71ce237be4abc562e71703d7ce2c8d21ae3c043da15710bef5cc62f33e4191e"
+        },
+        {
+          "relative_path": "textures/concrete_wall_007/concrete_wall_007_Diffuse.jpg",
+          "size_bytes": 2926629,
+          "sha256": "6399f39d4937d07b41a10f592eef5b4c955810545b889c0ba808fae77e394de4"
+        },
+        {
+          "relative_path": "textures/concrete_wall_007/concrete_wall_007_nor_gl.jpg",
+          "size_bytes": 2572385,
+          "sha256": "5ac45b016bcb9bac58c82b5c81bd4b2d49e14cb704795e6cc6b0e82a2db42969"
+        },
+        {
+          "relative_path": "textures/concrete_wall_007/concrete_wall_007_Rough.jpg",
+          "size_bytes": 2361386,
+          "sha256": "be1f42159a6ee3bb061404580b568cf3ae1fb336ec045529eb181e14ae406379"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:dark_wood",
+      "slug": "dark_wood",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/dark_wood",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "H01",
+        "H02",
+        "S01",
+        "S04",
+        "S05"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/dark_wood/dark_wood_AO.jpg",
+          "size_bytes": 1946688,
+          "sha256": "61baf0565db6746b7eabe84167e76ef6d234fe962e20c66f42087fdc44707911"
+        },
+        {
+          "relative_path": "textures/dark_wood/dark_wood_Diffuse.jpg",
+          "size_bytes": 2894186,
+          "sha256": "ff811f97ab46f1148f2753451fd9d64abf0ab9101e85922ed9f45fc3595a3cf2"
+        },
+        {
+          "relative_path": "textures/dark_wood/dark_wood_nor_gl.jpg",
+          "size_bytes": 1603278,
+          "sha256": "624c7262c726cbc7da8ad02941dc6c95dec104fdc20e2804560ea112814b1d5d"
+        },
+        {
+          "relative_path": "textures/dark_wood/dark_wood_Rough.jpg",
+          "size_bytes": 2325418,
+          "sha256": "09eb42a24aeadcd5dd04d19f89d8df4116fd9cdbd405d0dab17e263b54ece133"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:dark_wooden_planks",
+      "slug": "dark_wooden_planks",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/dark_wooden_planks",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "H02",
+        "K03"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/dark_wooden_planks/dark_wooden_planks_AO.jpg",
+          "size_bytes": 1185013,
+          "sha256": "bbbe6f5aa7aa872450c42ec791cefe5950a9bf507f225a15508b809c296c28dc"
+        },
+        {
+          "relative_path": "textures/dark_wooden_planks/dark_wooden_planks_Diffuse.jpg",
+          "size_bytes": 2884395,
+          "sha256": "527fa684c78d0a3b4fbfa87b9e2b48691215fcac8af0bf79fc6e01cefb4c4647"
+        },
+        {
+          "relative_path": "textures/dark_wooden_planks/dark_wooden_planks_nor_gl.jpg",
+          "size_bytes": 2930852,
+          "sha256": "047941a8e483d941abf6562270abd2c91d30d65e0a339fca0b1d3df125e92154"
+        },
+        {
+          "relative_path": "textures/dark_wooden_planks/dark_wooden_planks_Rough.jpg",
+          "size_bytes": 2737535,
+          "sha256": "fb11f1eee7a982da0272d38695097a1f4c2047bd21eae71361fdcb6d7723c0ed"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:dirty_concrete",
+      "slug": "dirty_concrete",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/dirty_concrete",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "R02",
+        "R03",
+        "S05"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/dirty_concrete/dirty_concrete_AO.jpg",
+          "size_bytes": 963187,
+          "sha256": "eceb48aeec6a3f94db166227f65a01f93b796809a3ea884f447f7f4d6a9fc284"
+        },
+        {
+          "relative_path": "textures/dirty_concrete/dirty_concrete_Diffuse.jpg",
+          "size_bytes": 2952697,
+          "sha256": "774ed7fec21f4fe14d625b3d21d3fd882a766a7f63e16217f32f8513b93f78bc"
+        },
+        {
+          "relative_path": "textures/dirty_concrete/dirty_concrete_nor_gl.jpg",
+          "size_bytes": 1507149,
+          "sha256": "c41502c1d07f7644428ad6c2141cc131ff04319672bf74b7dc8d5c3fe5f60610"
+        },
+        {
+          "relative_path": "textures/dirty_concrete/dirty_concrete_Rough.jpg",
+          "size_bytes": 1273849,
+          "sha256": "daab680ba06253257879a9ec9775d2d232abe70da56db4997d97ca74e6076d53"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:floor_tiles_06",
+      "slug": "floor_tiles_06",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/floor_tiles_06",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [],
+      "files": [
+        {
+          "relative_path": "textures/floor_tiles_06/floor_tiles_06_Diffuse.jpg",
+          "size_bytes": 1394898,
+          "sha256": "fe326c219d096e8f5d31c9be6da5a617f34c58b3042d0733f7d4450a38906b37"
+        },
+        {
+          "relative_path": "textures/floor_tiles_06/floor_tiles_06_nor_gl.png",
+          "size_bytes": 5178912,
+          "sha256": "41635cd3ea9dd9b5b8a36d0221de933ae51aeb4e7ee570d388427c99d199774d"
+        },
+        {
+          "relative_path": "textures/floor_tiles_06/floor_tiles_06_Rough.png",
+          "size_bytes": 6891232,
+          "sha256": "4a4e63444651d266bdb4c92d20e4670a4bf6842832867169b12460e88b2c3402"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:granite_tile",
+      "slug": "granite_tile",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/granite_tile",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "L01",
+        "L02",
+        "L03"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/granite_tile/granite_tile_Diffuse.jpg",
+          "size_bytes": 2938829,
+          "sha256": "758f9b1cdce11bc6f6a805cdea18fb789639befe40608020ab6087c5c1cba1e5"
+        },
+        {
+          "relative_path": "textures/granite_tile/granite_tile_nor_gl.png",
+          "size_bytes": 20397425,
+          "sha256": "d0ce05b54ba7a12da375583408f7a008c38d1f3dec0f3deb622c13a28340e922"
+        },
+        {
+          "relative_path": "textures/granite_tile/granite_tile_Rough.png",
+          "size_bytes": 7504293,
+          "sha256": "f284448938a9d0868349a5230508f734dd4ce6c0c76505d7802f38309bd14323"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:granite_tile_02",
+      "slug": "granite_tile_02",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/granite_tile_02",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "S01"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/granite_tile_02/granite_tile_02_AO.jpg",
+          "size_bytes": 2182420,
+          "sha256": "a0ed8f1b01dcb8b9b34d9eb7dce8dcc9083ee3aa1b9f9e1766f7ac907e9223fb"
+        },
+        {
+          "relative_path": "textures/granite_tile_02/granite_tile_02_Diffuse.jpg",
+          "size_bytes": 3039364,
+          "sha256": "1b6df2e9995d93efa5f415079ebdde6adbcfaf6f381405b2fbe408ff3b114055"
+        },
+        {
+          "relative_path": "textures/granite_tile_02/granite_tile_02_nor_gl.jpg",
+          "size_bytes": 2733176,
+          "sha256": "aa74f4f4af2df55e80c26bf4fab6f9bd206340ee27b74a48bb977bc2a3e49fd2"
+        },
+        {
+          "relative_path": "textures/granite_tile_02/granite_tile_02_Rough.jpg",
+          "size_bytes": 1360088,
+          "sha256": "1ec4236c00ca6a244cd8fb30b6a148c7634654fcb79b9a335c5b63dae5786fb6"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:grass_ground",
+      "slug": "grass_ground",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/grass_ground",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "H02",
+        "K01",
+        "K02",
+        "K03",
+        "S02",
+        "S03"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/grass_ground/grass_ground_AO.jpg",
+          "size_bytes": 4064520,
+          "sha256": "ae4739457175ab2add4421a8ae803c7ef5005c946f942828d2adf7abe9843850"
+        },
+        {
+          "relative_path": "textures/grass_ground/grass_ground_Diffuse.jpg",
+          "size_bytes": 3787330,
+          "sha256": "4272bddc71a7fa659d1deeb13a9df8c42e68a5ac8cde7523187e4a081e028258"
+        },
+        {
+          "relative_path": "textures/grass_ground/grass_ground_nor_gl.jpg",
+          "size_bytes": 5968024,
+          "sha256": "effa95c06af273c974476d9a74a234668a1c9292f60fffb4fa40348d638ee7f3"
+        },
+        {
+          "relative_path": "textures/grass_ground/grass_ground_Rough.jpg",
+          "size_bytes": 1525000,
+          "sha256": "afaed95537e894b8054db38c81712a6d9504b05b560274526621d91d5a95fbe7"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:grey_plaster",
+      "slug": "grey_plaster",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/grey_plaster",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [],
+      "files": [
+        {
+          "relative_path": "textures/grey_plaster/grey_plaster_Diffuse.jpg",
+          "size_bytes": 3216521,
+          "sha256": "2cd3a4fb2723d93da0eccf9b23aced757acabc35f94b0a97fc8986fe7e4242b5"
+        },
+        {
+          "relative_path": "textures/grey_plaster/grey_plaster_nor_gl.png",
+          "size_bytes": 3896635,
+          "sha256": "bcfa36b60af77e32e2472806531ffb5529839006bcdd183aed392d6c008e95ec"
+        },
+        {
+          "relative_path": "textures/grey_plaster/grey_plaster_Rough.png",
+          "size_bytes": 3753627,
+          "sha256": "5903900dc2214c2e7e89ff64ba03739c94690a649d9a025099c517af989fb188"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:herringbone_parquet",
+      "slug": "herringbone_parquet",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/herringbone_parquet",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "H01",
+        "S03",
+        "S04"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/herringbone_parquet/herringbone_parquet_AO.jpg",
+          "size_bytes": 1658932,
+          "sha256": "ea68a86975120133ce33e561d43c5f18d8fb59344aafac63a1d5be0a80a2f43b"
+        },
+        {
+          "relative_path": "textures/herringbone_parquet/herringbone_parquet_Diffuse.jpg",
+          "size_bytes": 3482793,
+          "sha256": "8305c12adf1da61f4d267611948bfdc9293c9b9915da64e41cc1ab68c0167ff1"
+        },
+        {
+          "relative_path": "textures/herringbone_parquet/herringbone_parquet_nor_gl.jpg",
+          "size_bytes": 1854683,
+          "sha256": "8891325197ab8a77689506118fade7bc812944a03bcce47b802e4b8742e590cd"
+        },
+        {
+          "relative_path": "textures/herringbone_parquet/herringbone_parquet_Rough.jpg",
+          "size_bytes": 2285252,
+          "sha256": "9fd86e1c5bff348625bab72091d7ea2fa80d197f8e4a5452b378ce8ae0abd9e5"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:large_sandstone_blocks",
+      "slug": "large_sandstone_blocks",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/large_sandstone_blocks",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "H02",
+        "S01",
+        "S03"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/large_sandstone_blocks/large_sandstone_blocks_AO.jpg",
+          "size_bytes": 1252998,
+          "sha256": "43ec67c5d4cf16f32d30040e37ff18459b58a309319e78ec9ad842e220856479"
+        },
+        {
+          "relative_path": "textures/large_sandstone_blocks/large_sandstone_blocks_Diffuse.jpg",
+          "size_bytes": 2700600,
+          "sha256": "0555a72f01754bb90d6ee8f5dffb92557cdf2dc13c4271e813e86114ce95cd87"
+        },
+        {
+          "relative_path": "textures/large_sandstone_blocks/large_sandstone_blocks_nor_gl.jpg",
+          "size_bytes": 2517711,
+          "sha256": "4e07f92c151c202914c33f329a8c1c6123a6158c5c3a23db4df03c2ab309d340"
+        },
+        {
+          "relative_path": "textures/large_sandstone_blocks/large_sandstone_blocks_Rough.jpg",
+          "size_bytes": 2070646,
+          "sha256": "2f419a43d4600d83fdb4016477473107e1098f215e14ace9fc533500c6d36b67"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:leafy_grass",
+      "slug": "leafy_grass",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/leafy_grass",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "S02"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/leafy_grass/leafy_grass_AO.jpg",
+          "size_bytes": 4175463,
+          "sha256": "bcce4368f6a1affe11b4a643e14cfed7dfb46abf6bb9e6a28a3b87c2de2ddb11"
+        },
+        {
+          "relative_path": "textures/leafy_grass/leafy_grass_Diffuse.jpg",
+          "size_bytes": 4766204,
+          "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113"
+        },
+        {
+          "relative_path": "textures/leafy_grass/leafy_grass_nor_gl.jpg",
+          "size_bytes": 6047262,
+          "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45"
+        },
+        {
+          "relative_path": "textures/leafy_grass/leafy_grass_Rough.jpg",
+          "size_bytes": 2274652,
+          "sha256": "34e1733bf4064b6950a575ff57e78c8b7ff71b63749eb48a49221bd65de6fb4f"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:leather_red_02",
+      "slug": "leather_red_02",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/leather_red_02",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "L03"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/leather_red_02/leather_red_02_nor_gl.png",
+          "size_bytes": 8759882,
+          "sha256": "4f3981aa345a7d40cb6ac51d970e2d36afaa55c66fe1aba512fdc9a4d8b990f5"
+        },
+        {
+          "relative_path": "textures/leather_red_02/leather_red_02_Rough.png",
+          "size_bytes": 3125917,
+          "sha256": "97b3723792106023a92d4b8e8acb74afb28c99eac95e9e6d91f99d569b8d0a41"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:marble_01",
+      "slug": "marble_01",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/marble_01",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "H01",
+        "L01",
+        "L03",
+        "L04",
+        "S04",
+        "S05"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/marble_01/marble_01_Diffuse.jpg",
+          "size_bytes": 1269188,
+          "sha256": "d403786171716f86718bdd67eba923d4fb6125c0636bacef0e6a21dd5d623a48"
+        },
+        {
+          "relative_path": "textures/marble_01/marble_01_nor_gl.png",
+          "size_bytes": 1811923,
+          "sha256": "85cd2342c9afb9a49360dfdfd7c9193a35061111e5e1a3a0d83890684f2e54b3"
+        },
+        {
+          "relative_path": "textures/marble_01/marble_01_Rough.png",
+          "size_bytes": 5948037,
+          "sha256": "c7a83a393227ba62104e51c0ea2cd38413538e7d71e1e543360a53946a8047d4"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:marble_tiles",
+      "slug": "marble_tiles",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/marble_tiles",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "H01"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/marble_tiles/marble_tiles_Diffuse.jpg",
+          "size_bytes": 3246069,
+          "sha256": "9a73fe867cf0c4a14b903542106dee4e33a1de8abf942b1725ff679c00492668"
+        },
+        {
+          "relative_path": "textures/marble_tiles/marble_tiles_nor_gl.png",
+          "size_bytes": 20309174,
+          "sha256": "9acae626f9a727525744528d0c343d39a8979853c3b3995f557e74ddf481f266"
+        },
+        {
+          "relative_path": "textures/marble_tiles/marble_tiles_Rough.png",
+          "size_bytes": 7397240,
+          "sha256": "cfb2d9be97a8e38b340344e7b6a6ba06c55ab18faefeb691e30ec434e0dfb8e0"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:metal_plate",
+      "slug": "metal_plate",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/metal_plate",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "L01",
+        "L02",
+        "L03",
+        "L04",
+        "R02"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/metal_plate/metal_plate_Diffuse.jpg",
+          "size_bytes": 2670774,
+          "sha256": "864c9a653acd1f5034c9bbe7f955b18cc9687a81bbdfa805e7a2319939676910"
+        },
+        {
+          "relative_path": "textures/metal_plate/metal_plate_nor_gl.png",
+          "size_bytes": 20488988,
+          "sha256": "287cc8492d4d85828fae6ce3a3060eae5d49717ec00cc8cd5901ad88f8e2b869"
+        },
+        {
+          "relative_path": "textures/metal_plate/metal_plate_Rough.png",
+          "size_bytes": 7608188,
+          "sha256": "f0757a4f528d952ef83b3612f12268677599681e07f4829af222629860e6351d"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:metal_plate_02",
+      "slug": "metal_plate_02",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/metal_plate_02",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "H01",
+        "H02",
+        "R02",
+        "R03",
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/metal_plate_02/metal_plate_02_AO.jpg",
+          "size_bytes": 704783,
+          "sha256": "b7e47e7110c97c6d4bb31a4088321bed512686825c3fc7cc0d5753b50bc7deea"
+        },
+        {
+          "relative_path": "textures/metal_plate_02/metal_plate_02_Diffuse.jpg",
+          "size_bytes": 2604239,
+          "sha256": "2bf77bbcf18c862bf1e1501d1953ce9d511e80df6305b46e2f38b788bd37b581"
+        },
+        {
+          "relative_path": "textures/metal_plate_02/metal_plate_02_nor_gl.jpg",
+          "size_bytes": 565185,
+          "sha256": "1da6ddb0f455d53636754b3b629942e6aec2f77fafaf6a53cee102ec107854c1"
+        },
+        {
+          "relative_path": "textures/metal_plate_02/metal_plate_02_Rough.jpg",
+          "size_bytes": 3818263,
+          "sha256": "7abccc92dfebe4c6fd21b57b4de659a3b8be7747434af39306fcff2059927734"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:oak_wood_planks",
+      "slug": "oak_wood_planks",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/oak_wood_planks",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "K01",
+        "K02",
+        "K03",
+        "R02",
+        "S01",
+        "S03"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/oak_wood_planks/oak_wood_planks_AO.jpg",
+          "size_bytes": 2745574,
+          "sha256": "576633bf0b497cfa39f799d92318b5e57d33c5ad6083abb1a0f69bdc9c13ba89"
+        },
+        {
+          "relative_path": "textures/oak_wood_planks/oak_wood_planks_Diffuse.jpg",
+          "size_bytes": 2736142,
+          "sha256": "ec3d2deb1fe21150ede5f987b48c691b3c7dbffe4183850a9b8717e904917a46"
+        },
+        {
+          "relative_path": "textures/oak_wood_planks/oak_wood_planks_nor_gl.jpg",
+          "size_bytes": 2125233,
+          "sha256": "340a51d81e5ec2ead28a1c864637375becb00a1e11861e47a72dde4c03950968"
+        },
+        {
+          "relative_path": "textures/oak_wood_planks/oak_wood_planks_Rough.jpg",
+          "size_bytes": 3396426,
+          "sha256": "18b2a97f44b18e1a794652dbb2ec4bbdfc35869e2f028e4bbb85441258da1018"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:painted_plaster_wall",
+      "slug": "painted_plaster_wall",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/painted_plaster_wall",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "H01",
+        "K01",
+        "K02",
+        "L03",
+        "S03",
+        "S04"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/painted_plaster_wall/painted_plaster_wall_Diffuse.jpg",
+          "size_bytes": 3132937,
+          "sha256": "6fd812ed8dd5be1873c29aeef38ce9bf1fb30a22c6d4b3a12db725e98c26a1be"
+        },
+        {
+          "relative_path": "textures/painted_plaster_wall/painted_plaster_wall_nor_gl.png",
+          "size_bytes": 22789885,
+          "sha256": "322041257ab0dad1a1a1c18d98bc28689136103f6a64d4849f7aa3ae5b8b090f"
+        },
+        {
+          "relative_path": "textures/painted_plaster_wall/painted_plaster_wall_Rough.png",
+          "size_bytes": 6836443,
+          "sha256": "e355a47f007bcf8b50c9e2f9edfc9f45d85501eefc63a822fd82c2dbc7ab34ea"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:plastered_wall",
+      "slug": "plastered_wall",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/plastered_wall",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [],
+      "files": [
+        {
+          "relative_path": "textures/plastered_wall/plastered_wall_AO.jpg",
+          "size_bytes": 2560322,
+          "sha256": "aa1a648a21f1a3bd62221c57ca6d660dc82df4188ea0248f23dcf57fa4a90cc0"
+        },
+        {
+          "relative_path": "textures/plastered_wall/plastered_wall_Diffuse.jpg",
+          "size_bytes": 2434531,
+          "sha256": "c9f3235d6b28b249dd3c7e6346483f1f6ae11e62b4a81d0397936ff756dfcb1f"
+        },
+        {
+          "relative_path": "textures/plastered_wall/plastered_wall_nor_gl.jpg",
+          "size_bytes": 4505457,
+          "sha256": "de20f536b1ec428c6de32267b317bbf538ecfa5c42398743f1b702a0f8434071"
+        },
+        {
+          "relative_path": "textures/plastered_wall/plastered_wall_Rough.jpg",
+          "size_bytes": 1475662,
+          "sha256": "be5c23b7d473bf1dea6d3a39b3e0537d5cf9eb990b4148566d20a35dc0902e54"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:precast_stone_paving",
+      "slug": "precast_stone_paving",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/precast_stone_paving",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "H01",
+        "H02",
+        "K02",
+        "S01",
+        "S03"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/precast_stone_paving/precast_stone_paving_AO.jpg",
+          "size_bytes": 2544590,
+          "sha256": "97ac737d86e329222f677288f0f3b01551607189dd299df139726d72b55f8294"
+        },
+        {
+          "relative_path": "textures/precast_stone_paving/precast_stone_paving_Diffuse.jpg",
+          "size_bytes": 2730938,
+          "sha256": "85279cf14266da8d4e4bacd2caa33236d10c7f4a2a34eee155584e80289894ef"
+        },
+        {
+          "relative_path": "textures/precast_stone_paving/precast_stone_paving_nor_gl.jpg",
+          "size_bytes": 3001000,
+          "sha256": "b318a0769b23385f4609299683ce68210e428c02dac1c8c1f4c96da08fdae99f"
+        },
+        {
+          "relative_path": "textures/precast_stone_paving/precast_stone_paving_Rough.jpg",
+          "size_bytes": 1804691,
+          "sha256": "d6784447435791034b080cb0e64774d10ce93ad0a2698249967b6f22f49785e7"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:red_brick",
+      "slug": "red_brick",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/red_brick",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [],
+      "files": [
+        {
+          "relative_path": "textures/red_brick/red_brick_AO.jpg",
+          "size_bytes": 2989135,
+          "sha256": "5527fb221bf4506a2c5eb78d0b94e442ea4ec91cfa2ae17ae93bc78e88bd05ed"
+        },
+        {
+          "relative_path": "textures/red_brick/red_brick_Diffuse.jpg",
+          "size_bytes": 3169072,
+          "sha256": "a1ae5ba7e63026971ceaf68ebbcf8982d9c2dadde1c99996c49b8ac1160af995"
+        },
+        {
+          "relative_path": "textures/red_brick/red_brick_nor_gl.jpg",
+          "size_bytes": 4327452,
+          "sha256": "dd2ce5b5c42f04f02fce555d53eae42503733a0a42e76ae9a18bfb9d0680da5b"
+        },
+        {
+          "relative_path": "textures/red_brick/red_brick_Rough.jpg",
+          "size_bytes": 552848,
+          "sha256": "b8b6b882b467647162433914b3e4db16e91852a0bdf866e6bcea4a76683ea00d"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:red_brick_03",
+      "slug": "red_brick_03",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/red_brick_03",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "H01",
+        "S01",
+        "S03"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/red_brick_03/red_brick_03_AO.jpg",
+          "size_bytes": 1666638,
+          "sha256": "3891e9f879575b70fef2abc854ececd813c906f26bb6e333b9d91f3ff39615ab"
+        },
+        {
+          "relative_path": "textures/red_brick_03/red_brick_03_Diffuse.jpg",
+          "size_bytes": 2969950,
+          "sha256": "c37ef11bb94a533d1c758c5c7d7199264e90f19b23946766c7c59aa189c11ff6"
+        },
+        {
+          "relative_path": "textures/red_brick_03/red_brick_03_nor_gl.jpg",
+          "size_bytes": 3684630,
+          "sha256": "3bcb8714c450369915a9608a9e5318433a5e5df932184519bdbfd993dec16a9f"
+        },
+        {
+          "relative_path": "textures/red_brick_03/red_brick_03_Rough.jpg",
+          "size_bytes": 1329161,
+          "sha256": "54cbcc8acdbdfbc0a38407509ef72058ef5847b5713e689fa37ce9cc504c41c1"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:red_bricks_04",
+      "slug": "red_bricks_04",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/red_bricks_04",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "H01"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/red_bricks_04/red_bricks_04_AO.jpg",
+          "size_bytes": 992918,
+          "sha256": "6789f0c29a8b26727e34d509011bee5c6a4c0cd7d932637ef020de563add0f1f"
+        },
+        {
+          "relative_path": "textures/red_bricks_04/red_bricks_04_Diffuse.jpg",
+          "size_bytes": 1033535,
+          "sha256": "6f6961031e8a85dc1a09cb6e6891d63d3c9baed8a0598f917856aa863d813828"
+        },
+        {
+          "relative_path": "textures/red_bricks_04/red_bricks_04_nor_gl.jpg",
+          "size_bytes": 1175166,
+          "sha256": "408b1e35c676257d7186db82b457c669e4187a2dd7497c3d6d56b586410cc130"
+        },
+        {
+          "relative_path": "textures/red_bricks_04/red_bricks_04_Rough.jpg",
+          "size_bytes": 862533,
+          "sha256": "b7699c3a26ce0dd07d13b376ebea00398db8c3f8c0348bcfcd20b410bf8963d1"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:roof_slates_02",
+      "slug": "roof_slates_02",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/roof_slates_02",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [],
+      "files": [
+        {
+          "relative_path": "textures/roof_slates_02/roof_slates_02_AO.jpg",
+          "size_bytes": 1701208,
+          "sha256": "45f4853c971b3ac9c9a8a66d11461c382b2e78c2a5da8d270eeb947080024f27"
+        },
+        {
+          "relative_path": "textures/roof_slates_02/roof_slates_02_Diffuse.jpg",
+          "size_bytes": 1838933,
+          "sha256": "5be7e739997e9f5560b07ee42f335d7ad70213359d48cbffc9c04ad129e9a2c4"
+        },
+        {
+          "relative_path": "textures/roof_slates_02/roof_slates_02_nor_gl.jpg",
+          "size_bytes": 2919261,
+          "sha256": "4ff2618aa5f2eac52f728b8b4f7e715d87c410719effc66eb6f528378ef9f49e"
+        },
+        {
+          "relative_path": "textures/roof_slates_02/roof_slates_02_Rough.jpg",
+          "size_bytes": 1126001,
+          "sha256": "641b51370745e7e990c93542716bf46219e7415808a4cea999bb3f0683ec01bf"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:roof_slates_03",
+      "slug": "roof_slates_03",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/roof_slates_03",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "S01"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/roof_slates_03/roof_slates_03_AO.jpg",
+          "size_bytes": 2772007,
+          "sha256": "bb9fead7c988e5ae9df406a7daa3bb6a2e10156dd41fa1f954a52d50ea15a426"
+        },
+        {
+          "relative_path": "textures/roof_slates_03/roof_slates_03_Diffuse.jpg",
+          "size_bytes": 2083015,
+          "sha256": "955eb467fc609e4509c2354f0b88755ffa137dac352b651efed95026f4a6aa5c"
+        },
+        {
+          "relative_path": "textures/roof_slates_03/roof_slates_03_nor_gl.jpg",
+          "size_bytes": 2741713,
+          "sha256": "f797ad9756e6584736831cf07f79872440a6a4811c80f9bcedd3b20b05c7596d"
+        },
+        {
+          "relative_path": "textures/roof_slates_03/roof_slates_03_Rough.jpg",
+          "size_bytes": 49508,
+          "sha256": "bd583b73aa9c496f0d8012c2d6acaa704d6acce912d7de1d5af723bbeffa9942"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:rusty_metal",
+      "slug": "rusty_metal",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/rusty_metal",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [],
+      "files": [
+        {
+          "relative_path": "textures/rusty_metal/rusty_metal_AO.jpg",
+          "size_bytes": 1603246,
+          "sha256": "2e746d7cd46659cb7a372f9c0eff8f8653be96b77d39af22c62e5958aa5a2a04"
+        },
+        {
+          "relative_path": "textures/rusty_metal/rusty_metal_Diffuse.jpg",
+          "size_bytes": 2208802,
+          "sha256": "4971f98ec43391b57f86016e8e9f1afdb6d730ed8057b0a5002138d135bceeae"
+        },
+        {
+          "relative_path": "textures/rusty_metal/rusty_metal_nor_gl.jpg",
+          "size_bytes": 1738762,
+          "sha256": "b0919035ba6c2b124c5f3ca9aaeed7ef75888b42f8b6e114d870ea6686642f6a"
+        },
+        {
+          "relative_path": "textures/rusty_metal/rusty_metal_Rough.jpg",
+          "size_bytes": 917249,
+          "sha256": "a1f6d2a30414918b075fc880eda6f51d937e77c86abd15c0dcadfa61166c75f4"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:sandstone_blocks_05",
+      "slug": "sandstone_blocks_05",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/sandstone_blocks_05",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "H01",
+        "H02",
+        "K02",
+        "S01"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/sandstone_blocks_05/sandstone_blocks_05_AO.jpg",
+          "size_bytes": 1622587,
+          "sha256": "6d58e713080249d82c4bc82839c08bb221ecf7e89e900c9571ba9d1aac26bef5"
+        },
+        {
+          "relative_path": "textures/sandstone_blocks_05/sandstone_blocks_05_Diffuse.jpg",
+          "size_bytes": 2302231,
+          "sha256": "46c0be03ddf94e2eee4cc4ce3aa5526dedfcb85f41e78ea95017640164596602"
+        },
+        {
+          "relative_path": "textures/sandstone_blocks_05/sandstone_blocks_05_nor_gl.jpg",
+          "size_bytes": 4187323,
+          "sha256": "df63ca75c87476f8ba0c6a3fab3fb841d590da2e5877a753815f20e1f091da1e"
+        },
+        {
+          "relative_path": "textures/sandstone_blocks_05/sandstone_blocks_05_Rough.jpg",
+          "size_bytes": 803972,
+          "sha256": "b610b74693219169f970fba609376ab8a449c2e3b515d5ec3d2269fe080bcf33"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:slate_floor_02",
+      "slug": "slate_floor_02",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/slate_floor_02",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "K01",
+        "R01",
+        "S05"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/slate_floor_02/slate_floor_02_AO.jpg",
+          "size_bytes": 2423329,
+          "sha256": "0e495a3518691694221e23a37f95639f160908dda9c0f310b6cf6d78bb8e6069"
+        },
+        {
+          "relative_path": "textures/slate_floor_02/slate_floor_02_Diffuse.jpg",
+          "size_bytes": 2358310,
+          "sha256": "8442da3364bf1884a19830d6689e8b5fd1cde00aab33f03d999d762a3c4930f0"
+        },
+        {
+          "relative_path": "textures/slate_floor_02/slate_floor_02_nor_gl.jpg",
+          "size_bytes": 1224783,
+          "sha256": "3dc0ab6c01f0cfb5a174306140240fdd4b11fdce0e9a33e722fdf827e973ed22"
+        },
+        {
+          "relative_path": "textures/slate_floor_02/slate_floor_02_Rough.jpg",
+          "size_bytes": 1960490,
+          "sha256": "f9da62eeffb7841951444245d67674953778d1ea8efdab0a3904c2f094f56d06"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:smoked_walnut_veneer",
+      "slug": "smoked_walnut_veneer",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/smoked_walnut_veneer",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "H02",
+        "L02",
+        "L03"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/smoked_walnut_veneer/smoked_walnut_veneer_Diffuse.jpg",
+          "size_bytes": 2136850,
+          "sha256": "9b2fa1de2705058cc82d012d74ecb483597a2e90b0287a9f0254d8e2a931c036"
+        },
+        {
+          "relative_path": "textures/smoked_walnut_veneer/smoked_walnut_veneer_nor_gl.png",
+          "size_bytes": 19150442,
+          "sha256": "5fa1b15db50636d7555edec22251eb3214c9d8cc11f91b339c8a195468f1c1b0"
+        },
+        {
+          "relative_path": "textures/smoked_walnut_veneer/smoked_walnut_veneer_Rough.png",
+          "size_bytes": 6736021,
+          "sha256": "083cfea41215d7d625c572e32a7327b66c7b521768ed1da7e3c61096bc5aeaac"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:sparse_grass",
+      "slug": "sparse_grass",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/sparse_grass",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [],
+      "files": [
+        {
+          "relative_path": "textures/sparse_grass/sparse_grass_AO.jpg",
+          "size_bytes": 3904928,
+          "sha256": "92641df46170082a9cfeb42efee5b0ae7a5f30ab2125f8d593cd8fd3daaecd7b"
+        },
+        {
+          "relative_path": "textures/sparse_grass/sparse_grass_Diffuse.jpg",
+          "size_bytes": 3733797,
+          "sha256": "3b655de96161164bf2324e136b3409ad8417c9f94750bc008e9c93ee507c2fac"
+        },
+        {
+          "relative_path": "textures/sparse_grass/sparse_grass_nor_gl.jpg",
+          "size_bytes": 5892473,
+          "sha256": "5539a5913653a106a4e8a699a1d288f0b41907775b5fb36156ef5be2e937718b"
+        },
+        {
+          "relative_path": "textures/sparse_grass/sparse_grass_Rough.jpg",
+          "size_bytes": 1729786,
+          "sha256": "b023f187999956449b5f25df19f4eaae1c891f474e0a599b23d986118fe706d7"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:square_brick_paving",
+      "slug": "square_brick_paving",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/square_brick_paving",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [],
+      "files": [
+        {
+          "relative_path": "textures/square_brick_paving/square_brick_paving_AO.jpg",
+          "size_bytes": 2799039,
+          "sha256": "4368beb6d01adf81694a44383661510944b1716a5a29973fc205167a7dd0169a"
+        },
+        {
+          "relative_path": "textures/square_brick_paving/square_brick_paving_Diffuse.jpg",
+          "size_bytes": 3360033,
+          "sha256": "8bc87580fd2a16235d3bac06c57a215c5245d08ef14caeec9448e41a19b19c56"
+        },
+        {
+          "relative_path": "textures/square_brick_paving/square_brick_paving_nor_gl.jpg",
+          "size_bytes": 3633274,
+          "sha256": "c95153d2c6e905b463509c4dfbed2519211090eeb77e18a40b2370cd8bb2452c"
+        },
+        {
+          "relative_path": "textures/square_brick_paving/square_brick_paving_Rough.jpg",
+          "size_bytes": 1520016,
+          "sha256": "b58b0e4559e11e3f3b80fba769ba9f408f19fa9c0c70e17c00f9aef7ed7563b7"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:terrazzo_tiles",
+      "slug": "terrazzo_tiles",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/terrazzo_tiles",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "L02",
+        "L04",
+        "R01"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/terrazzo_tiles/terrazzo_tiles_Diffuse.jpg",
+          "size_bytes": 4554044,
+          "sha256": "26cc390c19e468de03fc9699198398590a7adc1ddd4972e6d6fb65d76403bb66"
+        },
+        {
+          "relative_path": "textures/terrazzo_tiles/terrazzo_tiles_nor_gl.png",
+          "size_bytes": 16550494,
+          "sha256": "04a415bbf52c0cd293608fc40eed6bacb2cf6e3003f8ed28a94518a900fb834e"
+        },
+        {
+          "relative_path": "textures/terrazzo_tiles/terrazzo_tiles_Rough.png",
+          "size_bytes": 6962525,
+          "sha256": "3928d7e6d0c0ce98ac53d80192830dedc04a80f4d9a30eb804d75d23e38ffda4"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:washed_grey_oak_veneer",
+      "slug": "washed_grey_oak_veneer",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/washed_grey_oak_veneer",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "L02"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/washed_grey_oak_veneer/washed_grey_oak_veneer_Diffuse.jpg",
+          "size_bytes": 2335405,
+          "sha256": "0ba4e906dc2bdfc55dd513a15ed949b7651cc8e3fd3d79446286bd2302ae0fd3"
+        },
+        {
+          "relative_path": "textures/washed_grey_oak_veneer/washed_grey_oak_veneer_nor_gl.png",
+          "size_bytes": 18317888,
+          "sha256": "22fd3a6f7b8aa2835e4924c2a41da771e8c9ffeafd8a09f869673bd7928f6e24"
+        },
+        {
+          "relative_path": "textures/washed_grey_oak_veneer/washed_grey_oak_veneer_Rough.png",
+          "size_bytes": 7570453,
+          "sha256": "d9a52e33ba000af1ed5342d726f3cee3ab99e6fe52d3bf1fad9f1b0a3b1e56ea"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:white_oak_veneer",
+      "slug": "white_oak_veneer",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/white_oak_veneer",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "H01",
+        "K01",
+        "K02",
+        "K03",
+        "L04",
+        "S02"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/white_oak_veneer/white_oak_veneer_Diffuse.jpg",
+          "size_bytes": 2537257,
+          "sha256": "00e09e2f901fb76c6d206e7a0197f257f8a9d5f662d3cd863c2258c9b287131e"
+        },
+        {
+          "relative_path": "textures/white_oak_veneer/white_oak_veneer_nor_gl.png",
+          "size_bytes": 21125813,
+          "sha256": "95b1e3df1db240ac44a8e33574a178539293e0a972f78ead17fcab8fd8a8c745"
+        },
+        {
+          "relative_path": "textures/white_oak_veneer/white_oak_veneer_Rough.png",
+          "size_bytes": 7267133,
+          "sha256": "0831ce6c0232d453d78934cc1052718c7662a732450adab2a9525542ff09a099"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:white_plaster_02",
+      "slug": "white_plaster_02",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/white_plaster_02",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "H01",
+        "K01",
+        "K03",
+        "L01",
+        "L02",
+        "L03",
+        "L04",
+        "R01",
+        "R03",
+        "S04"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/white_plaster_02/white_plaster_02_Diffuse.jpg",
+          "size_bytes": 2568315,
+          "sha256": "0ca5245ba70777d3e41ff4566c9f8d363855461891802c55cb7dc0f6f85f084e"
+        },
+        {
+          "relative_path": "textures/white_plaster_02/white_plaster_02_nor_gl.png",
+          "size_bytes": 24664332,
+          "sha256": "097bd8bc72bcb5c75fd26bc11f981dad5944ceec4a5d02481b24915c76c34839"
+        },
+        {
+          "relative_path": "textures/white_plaster_02/white_plaster_02_Rough.png",
+          "size_bytes": 9074539,
+          "sha256": "a7a4765eee08d3260c03f77e0ed596200298a9a2d1dcd8c70f4da62977e55129"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:wood_floor",
+      "slug": "wood_floor",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/wood_floor",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "K03"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/wood_floor/wood_floor_AO.jpg",
+          "size_bytes": 2826020,
+          "sha256": "9f9aa2da94211afcd08c56d6d74d9bb80b7792666b000297e3b3470739dd18e5"
+        },
+        {
+          "relative_path": "textures/wood_floor/wood_floor_Diffuse.jpg",
+          "size_bytes": 2983667,
+          "sha256": "7c3ff1164c8dd0758ef2c048e9a266d28174120de01052ec40e6ca486177345c"
+        },
+        {
+          "relative_path": "textures/wood_floor/wood_floor_nor_gl.jpg",
+          "size_bytes": 1863576,
+          "sha256": "eff2e4db46bab930dc05997faf5085157eec4fd652cdfc6cd01fa11edd56ef10"
+        },
+        {
+          "relative_path": "textures/wood_floor/wood_floor_Rough.jpg",
+          "size_bytes": 2267559,
+          "sha256": "297eda0d75f2020cc541dbf242e1f5fd058053249567f49a4506fc2c5b1a172b"
+        }
+      ]
+    },
+    {
+      "asset_id": "polyhaven:texture:wool_boucle",
+      "slug": "wool_boucle",
+      "category": "texture",
+      "origin": "third_party",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://polyhaven.com/a/wool_boucle",
+      "authors": [
+        "Poly Haven contributors"
+      ],
+      "used_by_environments": [
+        "H01",
+        "H02",
+        "K01",
+        "K02",
+        "K03",
+        "L04"
+      ],
+      "files": [
+        {
+          "relative_path": "textures/wool_boucle/wool_boucle_Diffuse.jpg",
+          "size_bytes": 4608820,
+          "sha256": "4776e044f74963c2e93d5ca85a53307cb3946c290c6dd397711b119536e4046a"
+        },
+        {
+          "relative_path": "textures/wool_boucle/wool_boucle_nor_gl.png",
+          "size_bytes": 27567257,
+          "sha256": "f849ed8e7c5fbeaa67ced57e5879fe9d47ddef436baadcf8627d48bf32a219aa"
+        },
+        {
+          "relative_path": "textures/wool_boucle/wool_boucle_Rough.png",
+          "size_bytes": 9968484,
+          "sha256": "fe396a59c5697ead4fa99c90e458d352b1a224914db1a003d515e2ad9248410f"
+        }
+      ]
+    },
+    {
+      "asset_id": "stimulus-studio:procedural:embedded_signage_and_art",
+      "slug": "embedded_signage_and_art",
+      "category": "procedural_graphic",
+      "origin": "original_procedural",
+      "provider": "Stimulus Studio (Python/NumPy 5x7 bitmap & procedural renderer)",
+      "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "source_url": "https://github.com/brodie-neuro/stimulus-studio",
+      "authors": [
+        "Stimulus Studio contributors"
+      ],
+      "used_by_environments": [
+        "R01",
+        "R02",
+        "R03",
+        "H01",
+        "H02",
+        "K01",
+        "K02",
+        "K03",
+        "S04"
+      ],
+      "notes": "HUD panels, calibration checkerboards, barcodes, chalk menu board, woven rug textures, botanical/child drawings, and observatory star atlas generated procedurally in Python/NumPy with zero third-party fonts or photos.",
+      "files": [
+        {
+          "relative_path": "procedural/embedded/R01/R01_Calibration_Checkerboard_Img.png",
+          "size_bytes": 7054,
+          "sha256": "f7fb8e8237d9b621095aa9d883024472dd9b4e3047ebb83441c9f44d7a762a50",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R01/R01_Dial_CDA.png",
+          "size_bytes": 3844,
+          "sha256": "c110bd6e7605839eef26f89830073cdba351a8972c710c881d1ccc28f887c5e6",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R01/R01_Dial_N2.png",
+          "size_bytes": 3813,
+          "sha256": "c3c607d213043059e7f170e0569e3948e849b489cfa10d563e4ae3a5f26412dc",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R01/R01_Dial_VAC.png",
+          "size_bytes": 3758,
+          "sha256": "952072074967a786adc2e4abe523b00b1cb9b9547a17b7d842f907badb18eecd",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R01/R01_HUD_Cleanroom_Main.png",
+          "size_bytes": 11568,
+          "sha256": "15ee7d4e7ae61dd40a89082faa496eb91b5794f84a4b74951c67261b5c3601d1",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R01/R01_HUD_Corridor_0.png",
+          "size_bytes": 5142,
+          "sha256": "9c34d81bbdf203a3873f8e446f1035b6455f4422591401862314be49134b3fe9",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R01/R01_HUD_Corridor_1.png",
+          "size_bytes": 3825,
+          "sha256": "a3a724d82a8a3f75876926944a04beebf50c0b3ae5299c3c6b8afd87cc0a5aff",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R01/R01_HUD_Corridor_2.png",
+          "size_bytes": 4077,
+          "sha256": "aca64cc21365903fe5632cc0874013a844c98f73ba4b9e6807b9671c8abde1b0",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R01/R01_HUD_Scope.png",
+          "size_bytes": 6706,
+          "sha256": "795ce127632b191cb116ac434a23fd698c045464bb499d832db7edea8c091e3d",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R01/R01_Stencil_Cal01.png",
+          "size_bytes": 1613,
+          "sha256": "e601eb74929d9a7f4fd3bf626065c70b964170ad768de53204ffb2533493d66b",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_Dock_HUD.png",
+          "size_bytes": 3193,
+          "sha256": "f9544dc77c6cddb250e4b009c36d7d07bacd26a99a912aacb8de4711411a6b4e",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ShipLabel_408A.png",
+          "size_bytes": 6166,
+          "sha256": "f7c6d167def1ec099231924dc7d0c84835c71af9d68a6e3804d2b9e2969e17ac",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ShipLabel_712C.png",
+          "size_bytes": 6319,
+          "sha256": "c7f72861f44419349683dbb8a5e4e257b2645d1c79758ed0a8cae7a880ce795e",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ShipLabel_935F.png",
+          "size_bytes": 6437,
+          "sha256": "2fda99c472b3082f237bb0259c701df9b874a51d18dc695f8546f8a27e829eda",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_Stencil_Lane04.png",
+          "size_bytes": 1397,
+          "sha256": "68ba5239f53aca96cdff9272e76ba6562b9ba5862d2e91c98fecaf6e9913d166",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-01.png",
+          "size_bytes": 3475,
+          "sha256": "5f6fbac6a3ca0c8a2cc49523130c180820d4969b9ef9e78edddfa0b74227cb55",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-02.png",
+          "size_bytes": 3063,
+          "sha256": "994516bb25a0b844915c1be1f06c952d64ad75ebf9b6e742c70f16e7138f130f",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-03.png",
+          "size_bytes": 3176,
+          "sha256": "a01ae60df1d462136708af60763c3e8417f30f626bd28cfbe3f9a6eeadf2fc2b",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-04.png",
+          "size_bytes": 3325,
+          "sha256": "a63fe4915a410c108ad3ae69d35eb26e52e1e88de6ae3d9a76029f9cf775c8da",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-05.png",
+          "size_bytes": 3109,
+          "sha256": "66b18550c2eb3f5e95e05b42ea09e7f4c46ac7845b4e56dc5f72dba2c85eeb5c",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-06.png",
+          "size_bytes": 3264,
+          "sha256": "d21a7b50af61a0bf513c28846512eb1b99933323f6d39b9be75c0f22a0959239",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-07.png",
+          "size_bytes": 3456,
+          "sha256": "f704c26bb55646d11ad4371b14e600b4265eb6bcdf574dfa253c842a113513eb",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-08.png",
+          "size_bytes": 3282,
+          "sha256": "9f51211e95a339d9031b22a34304fe4678e080e124769b77376de7bc62afe3e2",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-09.png",
+          "size_bytes": 3456,
+          "sha256": "17970eff412ce9b4e3e602f3d181480cf89db2c1131bb053324607cd155a4ce3",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-10.png",
+          "size_bytes": 3133,
+          "sha256": "54722805dc1a31ca4a15112d34e5f7579099347086cae7886ce9334567cbba3d",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-11.png",
+          "size_bytes": 3250,
+          "sha256": "8b78e8013732828a1c6202b55eb8861ca3ab5b9d30bd23945d0656ef5df0c45d",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-12.png",
+          "size_bytes": 3495,
+          "sha256": "ebb188b0cb73b46a118e7531b9f2d75183e6d70513856b10e8fea46b1a1ba174",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-21.png",
+          "size_bytes": 3463,
+          "sha256": "60ccb8aefa08158119e449c1c9b303dd67d560974574be403ac33d53c47aff13",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-23.png",
+          "size_bytes": 3297,
+          "sha256": "00fcbea5ff15c956cf91ca3d36b91c66d24ca4263bd2fcb393f41c801d66ff0f",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-25.png",
+          "size_bytes": 3572,
+          "sha256": "ed8283b8fe3344d17624da1866cb785529d1bc97feff32e46681f217962458a2",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-27.png",
+          "size_bytes": 3330,
+          "sha256": "2b63f8814fc603c7fe6eb40bd0624c1f6888bbfe4024aa96ef74da6cf268a8fe",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-29.png",
+          "size_bytes": 3465,
+          "sha256": "665ad2619c23e118b90535424109498988de8232101281bedc3aac1a0c5743e0",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-31.png",
+          "size_bytes": 3304,
+          "sha256": "3a3ec75063aa7ca0fda1cbab27f662ffb241fcdd677791009724840a222c6c16",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-41.png",
+          "size_bytes": 3453,
+          "sha256": "f9e6d39d4aec848a3ab19afb7459b50218385bb99cdbf2009ca72070b2b5f004",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-42.png",
+          "size_bytes": 3554,
+          "sha256": "513d8fe535f101df8c62f09b30ded02463e5a115fd346afbee7ca65c166899e6",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-43.png",
+          "size_bytes": 3278,
+          "sha256": "322b7080f7834b122eb50fbed1c66debad425de048b029953f6e5a2fb2512b3c",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-44.png",
+          "size_bytes": 3324,
+          "sha256": "5f992941503c4dc97343987ab95174790f6fca40d120ca7c2babc19beff5f0fe",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-45.png",
+          "size_bytes": 3313,
+          "sha256": "46f62acb190962d70c37ca4ad0cdbb47da70a2153b598092479d28518e079ab2",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-46.png",
+          "size_bytes": 3454,
+          "sha256": "c3ee2d7f7612afd64d90417d4897d579fc76609b6ee6b5947a3d5a2e17a880af",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-47.png",
+          "size_bytes": 3266,
+          "sha256": "2e7db7e59834314c70bab721496f9ff76a931d2b557294362467cc0361c64b4a",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-48.png",
+          "size_bytes": 3257,
+          "sha256": "1e41189251df8cfb77541723e927194408cdc2d9658e6aca6c76587037a3786a",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-49.png",
+          "size_bytes": 3309,
+          "sha256": "8e29f3661801c18e2b451ddb67e2a876661c321218577fb7a64ff0c648c1169a",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-50.png",
+          "size_bytes": 3264,
+          "sha256": "a917e54c679a674aabfbb5a77db13b21797371572fe4cc58eaf3adf7dba1f4f8",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-51.png",
+          "size_bytes": 3293,
+          "sha256": "9089d6a9e923da39e902754016c3df10c9cfa09c86791b377140a0d0e74c5024",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_A-52.png",
+          "size_bytes": 3487,
+          "sha256": "78e046d9e0a732ca20910d7a9c92cb43928aab14e77c733893df1169664c4d91",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-01.png",
+          "size_bytes": 3441,
+          "sha256": "697165d8803413a9601ceb7ebe1883de4cb23d317621384fe98c16b36bbf3bb9",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-02.png",
+          "size_bytes": 3026,
+          "sha256": "d72675f2dd11133285bad0e60e460daa21e450a8610957a17f5bef8cd2772fba",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-03.png",
+          "size_bytes": 3116,
+          "sha256": "09b13343c5e0c7a85eb609eedcce692b2b6e01ec944bbbc0b65ba75704da0937",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-04.png",
+          "size_bytes": 3328,
+          "sha256": "a2614f9fa2591ad9a9bc6f7325efc53f6e7974bd275539b6f57b4f54d7b63052",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-05.png",
+          "size_bytes": 3089,
+          "sha256": "eb8ef3090ed56252d7f1e9fb377774a76d8cd9d80e82c74f06894f2fc3c7b0b8",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-06.png",
+          "size_bytes": 3272,
+          "sha256": "e29f29a54af534e741b8beb4857a44863e260eab571dd944a6659c6fc761d626",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-07.png",
+          "size_bytes": 3430,
+          "sha256": "676843332b4f2df01d1b4fb822a61e6b013e5e4440020e5d2c139537d05ee1b2",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-08.png",
+          "size_bytes": 3270,
+          "sha256": "374e3f827790d4b214777a19184dffc119ca79a4e99eff8d2228069a3bc49e36",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-09.png",
+          "size_bytes": 3433,
+          "sha256": "87e54bca03da2ef569984572166f6839bae5402f1169b927bf2aa59c4347fd4d",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-10.png",
+          "size_bytes": 3159,
+          "sha256": "935fad08eeff79c7a366819ad514084bde970a8f6708084477e6f048a8d724c3",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-11.png",
+          "size_bytes": 3254,
+          "sha256": "2619b77e7efb09979b8e7227b829609331f79464787549a9d360828f554874ef",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-12.png",
+          "size_bytes": 3496,
+          "sha256": "f6a3c2e4dfac40e6aca2cb65efb69dfcff284071672bbca576b29d04de51faa3",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-21.png",
+          "size_bytes": 3451,
+          "sha256": "e7261763899fa8ccd39fb8da98ef2d382912eac37b758b538344c8360ca2b732",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-23.png",
+          "size_bytes": 3298,
+          "sha256": "4160811adcedd056e4a2fa34e24aea4f0e5fa07cf9cdd4477f0301fef110a1f7",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-25.png",
+          "size_bytes": 3554,
+          "sha256": "df4680d60ec9104c0f792563e43e73590497075130e329af93599eadfd3238fe",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-27.png",
+          "size_bytes": 3338,
+          "sha256": "cd8f5100b0cfa5efc4856f835e0a781e0d90b19bc71dba40a002af48e09ba06e",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-29.png",
+          "size_bytes": 3474,
+          "sha256": "8bdf559e88a01d38331f41129b849103a012848e272fb3b5635baa24bcb54f2b",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-31.png",
+          "size_bytes": 3265,
+          "sha256": "0f0e4cc447118663eccd2d0b6b460491c1366a81195bec7b23c67ff860de3d3e",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-41.png",
+          "size_bytes": 3454,
+          "sha256": "29014121fac4d48f0d2d04493e623fd3a29896cd944999e5f9902c4a07fd623c",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-42.png",
+          "size_bytes": 3542,
+          "sha256": "b84c7bd3661b12c318e16e29d819d288ea2697b624700e76d00125ac25279a60",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-43.png",
+          "size_bytes": 3249,
+          "sha256": "59992720237c7edcc8f1569cd63a50170ec5b04aaaf93872de5eda9f28e1ee23",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-44.png",
+          "size_bytes": 3312,
+          "sha256": "97ae064a06619b14d3b2aec19163b704690c6aa61c26e2f9cb6eee94ec447cbd",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-45.png",
+          "size_bytes": 3313,
+          "sha256": "17c3bac5d2f40f078081e9f02fd76141059ee542ef22d4c55b79be3062817d3a",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-46.png",
+          "size_bytes": 3485,
+          "sha256": "d4b9c3bcc84462dde1125f4edaf0d557983e85499c9ceb8c25316d99da481e81",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-47.png",
+          "size_bytes": 3230,
+          "sha256": "36ef557f2f29133f6fb661764543d1fc70efc69efb187bf5afd96e20a9cbb743",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-48.png",
+          "size_bytes": 3283,
+          "sha256": "84f72ab3470cb66f5342015353738d3f0c6b369f0cc477679ecd05f36fc72a6c",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-49.png",
+          "size_bytes": 3349,
+          "sha256": "5f42d5cc57f6a004d5bac53a766b5714e52f821c0068aa88decf3445b8021665",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-50.png",
+          "size_bytes": 3301,
+          "sha256": "4bc3731509a6b383cc3a08f997ed8daf513052a94ba6603d40cca3be0ee06fa2",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-51.png",
+          "size_bytes": 3278,
+          "sha256": "5810fd656f927a38c488a66ade11a76dcc3c2a75f2855c5b9e60a671301da45e",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_B-52.png",
+          "size_bytes": 3504,
+          "sha256": "775ef5e1a1db7b11f0f1cde7a72409ed73b3930184f45770054b7b75465b46bd",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R02/R02_ToteLabel_C-04.png",
+          "size_bytes": 3486,
+          "sha256": "5ca73cba1d6a7b081078bad9e2349b70d33c128fc97ba70a79adbf9bc26a4bc0",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R03/R03_HUD_Airlock.png",
+          "size_bytes": 5700,
+          "sha256": "cfa1dea8d52a28c54d2bb686cd6b0c5ec3cdf68cd173db4aaf4aade404f03163",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R03/R03_Sign_Backlit.png",
+          "size_bytes": 2705,
+          "sha256": "deb61eb1e88fdf4f8a17c2e6e9b3613a48abe7dbf9a0ecd6cde42420c07fca4e",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/R03/R03_Tablet_HUD.png",
+          "size_bytes": 5235,
+          "sha256": "8448921366ae9016fa61609fc598e8e8348498a9c904bb0ba9133656783ce4a9",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/H01/H01_Menu_Board_Tex.png",
+          "size_bytes": 559382,
+          "sha256": "377fb8e8014a769d5769e97d063e8c6d7007727e6796b512d5ecab48419b8d4e",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/H02/H02_Antique_Globe_Tex.png",
+          "size_bytes": 240703,
+          "sha256": "a0984af6ab4a79c535fd5db2496cbab166fcc0906ecfc9a20fe223a7cbc751db",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/H02/H02_Notebook_Page_Tex.png",
+          "size_bytes": 215896,
+          "sha256": "3185470dfef5cd0dec4ed7aa9c433752a58c60dacf98b3f146491c166c9d7f5e",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/H02/H02_Persian_Rug_Tex.png",
+          "size_bytes": 740495,
+          "sha256": "f9e7cc59085c323df52f09528d9ca4055ed89ef33401f513d21b5658e553a257",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/K01/Art_K01___book_cover_0.png",
+          "size_bytes": 3494,
+          "sha256": "c4a8eaa9e1a45f1813991c9fd1accaf6fe3ebf834928016c057351aeddc97403",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/K01/Art_K01___book_cover_1.png",
+          "size_bytes": 3542,
+          "sha256": "7bbfda7ccfddc5676ac85c485b806d1aaecf59d0835ab62b4b6cb40083747b01",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/K01/Art_K01___book_cover_2.png",
+          "size_bytes": 3652,
+          "sha256": "6d0e588c6668c41ca157bbd489467258c70be50b522331904b0748616a254abd",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/K01/Art_K01___book_cover_3.png",
+          "size_bytes": 3609,
+          "sha256": "89cc2731832e14f679761504648114c35bc920c39409539ed484d04f886d6d89",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/K01/Art_K01___book_cover_4.png",
+          "size_bytes": 3540,
+          "sha256": "7402563bdf212d7cbd3f471a940d55c662da5c964d8fb49ea8e914bc3cb7c9db",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/K01/Art_K01___book_cover_5.png",
+          "size_bytes": 3536,
+          "sha256": "c7e364362f4aaed3f6770fd8a63488c4de8e49781e36346bdda6d3f034378bde",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/K01/Art_K01___botanical_print_0.png",
+          "size_bytes": 315791,
+          "sha256": "383fb1b03f9ffef11a03de6950d007c36a9f394e1aa2078b7a4828a070f2d0ab",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/K01/Art_K01___botanical_print_1.png",
+          "size_bytes": 326641,
+          "sha256": "713454ca90b7ec8c4f54f4c7256642462c457d6784362b6e918314cebbb1478b",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/K01/Art_K01___botanical_print_2.png",
+          "size_bytes": 321164,
+          "sha256": "2842f92ac66c7b6a8e6f47b3c09526b63e0746d622b1c607944b9db33b460268",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/K01/Art_K01___table_drawing.png",
+          "size_bytes": 246574,
+          "sha256": "739a0a0c9217a8f1119c01f49dfe6b8d4c6f5d5d668de5971455655749bb1739",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/K01/Art_K01___woven_wool_play_rug.png",
+          "size_bytes": 1164046,
+          "sha256": "e62953385033ea26269194af7624f50d21e4f566ef7013942d156abdeaeff0e6",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/K02/Art_K02___sawcut_oak_endgrain.png",
+          "size_bytes": 310412,
+          "sha256": "27b1759c48f3dff22d6ae963c9c857b1270585ea6e0ae57c7e68aed68b397307",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/K03/Art_K03___child_drawing_0.png",
+          "size_bytes": 224058,
+          "sha256": "7653d1ac56db6a75d3738fb4fce125dd9c12c3f44968c6e4cfd4e723b9cde2e5",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/K03/Art_K03___child_drawing_1.png",
+          "size_bytes": 236249,
+          "sha256": "1d1b9f9f1e6b616c58357f457488b80a56f52740e41ff80a517842e1b92d06b3",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/K03/Art_K03___child_drawing_2.png",
+          "size_bytes": 246574,
+          "sha256": "de5455b0179696ec32982125c810967aacd6f51cdf8f637aec2ed8a41735b4d6",
+          "embedded_in_blend": true
+        },
+        {
+          "relative_path": "procedural/embedded/S04/Obs_StarChart_Atlas.png.png",
+          "size_bytes": 1528855,
+          "sha256": "9cd19a418d8a597931f7a0b9276a60157cccfffade34ba835953190618cbdbb5",
+          "embedded_in_blend": true
+        }
+      ]
+    },
+    {
+      "asset_id": "stimulus-studio:procedural:foliage_sprigs",
+      "slug": "foliage_sprigs",
+      "category": "procedural_graphic",
+      "origin": "original_procedural",
+      "provider": "Stimulus Studio (Python/NumPy/Pillow)",
+      "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "source_url": "https://github.com/brodie-neuro/stimulus-studio",
+      "authors": [
+        "Stimulus Studio contributors"
+      ],
+      "used_by_environments": [
+        "S02",
+        "S03"
+      ],
+      "notes": "Procedural botanical leaf/needle sprig cards generated in Python/NumPy.",
+      "files": [
+        {
+          "relative_path": "procedural/foliage_sprigs/baseball_sprig_birch_v2.png",
+          "size_bytes": 756399,
+          "sha256": "f9b2f5e4bc8c0229aaa789b7456b2755b6e13d288b2139a2b5730576026cfb18"
+        },
+        {
+          "relative_path": "procedural/foliage_sprigs/baseball_sprig_oak_v2.png",
+          "size_bytes": 871259,
+          "sha256": "5718394053a613b1247b1b5c76c354a316787077064ba586ec23548e2b3255bc"
+        },
+        {
+          "relative_path": "procedural/foliage_sprigs/baseball_sprig_pine_v2.png",
+          "size_bytes": 1181273,
+          "sha256": "b6b11323bd081029ba1f98b11765ae72e789d524ea2c1ecf437d8aba48006813"
+        }
+      ]
+    },
+    {
+      "asset_id": "stimulus-studio:procedural:lift_graphics",
+      "slug": "lift_graphics",
+      "category": "procedural_graphic",
+      "origin": "original_procedural",
+      "provider": "Stimulus Studio (Python/NumPy/Pillow)",
+      "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "source_url": "https://github.com/brodie-neuro/stimulus-studio",
+      "authors": [
+        "Stimulus Studio contributors"
+      ],
+      "used_by_environments": [
+        "L01",
+        "L02",
+        "L03",
+        "L04"
+      ],
+      "notes": "Generated procedurally by Lift_HyperReal/generate_lift_graphics.py using pure NumPy/Pillow; replaces any prior non-procedural placeholder artwork.",
+      "files": [
+        {
+          "relative_path": "procedural/lift_graphics/art_canary_arch.png",
+          "size_bytes": 76274,
+          "sha256": "87082781852fb8786a8d1bd73a1854e10e14eb470fbb365fb220ac22f6c78736"
+        },
+        {
+          "relative_path": "procedural/lift_graphics/art_kensington_landscape.png",
+          "size_bytes": 1174738,
+          "sha256": "b28bcf1b68f8b0d2eb6b373df961af4c7c764f5ae78afb89ccdb0fb2bcd0f7e1"
+        },
+        {
+          "relative_path": "procedural/lift_graphics/art_mayfair_abstract.png",
+          "size_bytes": 843558,
+          "sha256": "2881d346a503169c675b07db69c8f11e60ac57913c7c33c25fbd1364a562459e"
+        },
+        {
+          "relative_path": "procedural/lift_graphics/art_nordic_relief.png",
+          "size_bytes": 945021,
+          "sha256": "f7146b03f8b2a4f8a8ab316044b3e327495880fd09ea915f2d8557d425720e9f"
+        },
+        {
+          "relative_path": "procedural/lift_graphics/cop_brass_bc.png",
+          "size_bytes": 627610,
+          "sha256": "9792ccb42ae7b084351afe77932b5b68c031786c32581e5e6723fb0664e03453"
+        },
+        {
+          "relative_path": "procedural/lift_graphics/cop_brass_em.png",
+          "size_bytes": 23671,
+          "sha256": "f51c8e283e2439f100139682fa846098f3ab16e8f6e402286f8ec007a1524eb9"
+        },
+        {
+          "relative_path": "procedural/lift_graphics/cop_bronze_bc.png",
+          "size_bytes": 624469,
+          "sha256": "98646430f84d27ac153eea1f372d35db701d429e6ecfbefa88deacc91b4ca2cd"
+        },
+        {
+          "relative_path": "procedural/lift_graphics/cop_bronze_em.png",
+          "size_bytes": 22825,
+          "sha256": "b6b813503ee7e36690f8cd34797253e88a5a6e1dbdea0f643b2f80fed111690d"
+        },
+        {
+          "relative_path": "procedural/lift_graphics/cop_nickel_bc.png",
+          "size_bytes": 627037,
+          "sha256": "a44ead3fe7d33d8d4d05e8d35668d09374294579313bdf8ac24ed54f7d1a399a"
+        },
+        {
+          "relative_path": "procedural/lift_graphics/cop_nickel_em.png",
+          "size_bytes": 25285,
+          "sha256": "6ffab9c3b01012967f8c6f6fc6a60b63153bdc14c1025272f972c2f8ca2cede6"
+        },
+        {
+          "relative_path": "procedural/lift_graphics/cop_steel_bc.png",
+          "size_bytes": 627490,
+          "sha256": "d1c69d24753ccc72aa2b40771cc450327bede34a05511e8175d36032e135620e"
+        },
+        {
+          "relative_path": "procedural/lift_graphics/cop_steel_em.png",
+          "size_bytes": 24091,
+          "sha256": "f3157d41c1337d21c4677cbb1c04e44f4cbaa0c4f3cf6118e0a5418f566ca38d"
+        },
+        {
+          "relative_path": "procedural/lift_graphics/pi_canary_cool_bc.png",
+          "size_bytes": 60919,
+          "sha256": "a243583aa0a48199721bace5689e35bf7d820bc1cf7bb196221368ea07e2274a"
+        },
+        {
+          "relative_path": "procedural/lift_graphics/pi_canary_cool_em.png",
+          "size_bytes": 31277,
+          "sha256": "5e4a0918a6904d1ea68c455843255347ab296c2fdf665f02fb075b0f403fa147"
+        },
+        {
+          "relative_path": "procedural/lift_graphics/pi_heritage_dial_bc.png",
+          "size_bytes": 25273,
+          "sha256": "39e9b1b911779d60d96a98cb17090d0e95260264b96ea9f3e14a0c5a4cc73966"
+        },
+        {
+          "relative_path": "procedural/lift_graphics/pi_heritage_dial_em.png",
+          "size_bytes": 85316,
+          "sha256": "b771aaa4c25b72d448d99f75031837ec6990d7446a3fa8d66c4459f1cb153f66"
+        },
+        {
+          "relative_path": "procedural/lift_graphics/pi_mayfair_amber_bc.png",
+          "size_bytes": 61646,
+          "sha256": "d9b0f881d1c3c37cae63ee39d65b9466343ac0e44aa5c2c421cb75bed5074bb5"
+        },
+        {
+          "relative_path": "procedural/lift_graphics/pi_mayfair_amber_em.png",
+          "size_bytes": 33642,
+          "sha256": "3a7f41b6dfe71d4ef2e9409d8c9304f4d9208e5ce553dc541c5f3f9521fb27d3"
+        },
+        {
+          "relative_path": "procedural/lift_graphics/pi_nordic_warm_bc.png",
+          "size_bytes": 63898,
+          "sha256": "415c0f34904bf3bee97a884c9f114d7a0e3a3df5b6bcae074bc8233c60f20230"
+        },
+        {
+          "relative_path": "procedural/lift_graphics/pi_nordic_warm_em.png",
+          "size_bytes": 35060,
+          "sha256": "7e709172a72a848df0e47e4974f345ad2ecc12b3f51aff45cae8149025cdf43d"
+        }
+      ]
+    }
+  ]
+}
