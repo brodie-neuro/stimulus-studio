@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "stimulus-studio"
-version = "0.1.0.dev0"
-description = "Open-source research software for portable glTF 2.0 actor exports and non-visual factorial stimulus experiment planning."
+version = "0.2.0"
+description = "Open-source research software for portable glTF 2.0 actor exports, validated Blender environments, and factorial stimulus experiments."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.11"

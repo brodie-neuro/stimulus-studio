@@ -1,4 +1,6 @@
-"""Command-line interface for Stimulus Studio (inspect, export, dry-run)."""
+# Copyright 2026 Stimulus Studio contributors.
+# Licensed under the Apache License, Version 2.0.
+"""Command-line interface for Stimulus Studio (inspect, export, dry-run, environments, map-rig, motion-qc)."""
 from __future__ import annotations
 
 import argparse
@@ -6,7 +8,7 @@ import json
 from pathlib import Path
 import sys
 
-from . import __version__, experiment, portable
+from . import __version__, environments, experiment, portable
 
 
 def _cmd_inspect(args: argparse.Namespace) -> int:
@@ -36,6 +38,7 @@ def _cmd_dry_run(args: argparse.Namespace) -> int:
             repeats=args.repeats,
             duration_s=args.duration,
             fps=args.fps,
+            fps_policy=args.fps_policy,
         )
     result = experiment.run_dry_run(spec, asset_root=args.asset_root, inspect_glb=args.inspect_glb)
     written = experiment.write_dry_run(result, args.output, overwrite=args.overwrite)
@@ -45,6 +48,8 @@ def _cmd_dry_run(args: argparse.Namespace) -> int:
         'trials': result['recipe']['trial_count'],
         'matched_pairs': result['recipe']['matched_pair_count'],
         'timing_basis': result['recipe']['timing_basis'],
+        'fps': result['recipe']['fixed']['fps'],
+        'fps_departures': result['recipe']['fps_validation']['departures'],
         'missing_assets': result['recipe']['asset_report']['missing_count'],
         'ready_to_render': result['recipe']['asset_report']['ready_to_render'],
         'recipe_sha256': result['recipe']['recipe_sha256'],
@@ -54,10 +59,111 @@ def _cmd_dry_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_env_list(args: argparse.Namespace) -> int:
+    reg = environments.default_registry()
+    if args.registry is not None:
+        reg.load_custom_file(args.registry, allow_override=True)
+    items = reg.list_environments(suite=args.suite, category=args.category)
+    print(json.dumps({'count': len(items), 'environments': items}, indent=2))
+    return 0
+
+
+def _cmd_env_inspect(args: argparse.Namespace) -> int:
+    cfg = environments.load_environment_config(args.config)
+    try:
+        pkg_dir = environments.resolve_environment_package_dir(args.target, env_root=args.env_root, config=cfg)
+        meta = json.loads((pkg_dir / 'environment.json').read_text(encoding='utf-8'))
+        payload = {'source': 'package', 'package_dir': str(pkg_dir), 'environment': meta}
+    except FileNotFoundError:
+        reg = environments.default_registry()
+        if args.registry is not None:
+            reg.load_custom_file(args.registry, allow_override=True)
+        payload = {'source': 'registry', 'environment': reg.get(args.target)}
+    print(json.dumps(payload, indent=2))
+    return 0
+
+
+def _cmd_env_validate(args: argparse.Namespace) -> int:
+    cfg = environments.load_environment_config(args.config)
+    pkg_dir = environments.resolve_environment_package_dir(args.target, env_root=args.env_root, config=cfg)
+    shared = environments.resolve_asset_root(args.shared_assets, config=cfg, must_exist=False)
+    report = environments.validate_environment_package(
+        pkg_dir,
+        shared_assets_root=shared,
+        recipe_fps=args.recipe_fps,
+        fps_policy=args.fps_policy,
+        verify_hashes=not args.no_hash_check,
+    )
+    print(json.dumps(report, indent=2))
+    return 0 if report['ok'] else 1
+
+
+def _cmd_env_validate_all(args: argparse.Namespace) -> int:
+    cfg = environments.load_environment_config(args.config)
+    env_root = environments.resolve_environment_root(args.env_root, config=cfg)
+    if env_root is None:
+        raise ValueError('Supply --env-root <dir> or set STIMULUS_STUDIO_ENVIRONMENTS.')
+    shared = environments.resolve_asset_root(args.shared_assets, config=cfg, must_exist=False)
+    report = environments.validate_all_packages(
+        env_root,
+        shared_assets_root=shared,
+        recipe_fps=args.recipe_fps,
+        fps_policy=args.fps_policy,
+        verify_hashes=not args.no_hash_check,
+    )
+    print(json.dumps(report, indent=2))
+    return 0 if report['ok'] else 1
+
+
+def _cmd_env_package(args: argparse.Namespace) -> int:
+    cfg = environments.load_environment_config(args.config)
+    asset_root = environments.resolve_asset_root(args.asset_root, config=cfg, must_exist=False)
+    deps: list[str] = []
+    if args.dependencies_json is not None:
+        raw_deps = json.loads(args.dependencies_json.read_text(encoding='utf-8'))
+        if isinstance(raw_deps, list):
+            deps = [str(x) for x in raw_deps]
+        else:
+            raise ValueError('--dependencies-json must contain a JSON list of relative asset paths')
+    meta_extra = json.loads(args.metadata_json.read_text(encoding='utf-8')) if args.metadata_json else None
+    previews: dict[str, Path] = {}
+    for p in args.preview or []:
+        previews[p.name] = p
+
+    result = environments.package_environment(
+        args.env_id,
+        source_blend=args.source_blend,
+        output_dir=args.output,
+        asset_root=asset_root,
+        dependencies=deps,
+        previews=previews,
+        metadata_extra=meta_extra,
+        shared_library_mode=args.shared_library,
+        create_zip=args.archive,
+        overwrite=args.overwrite,
+    )
+    print(json.dumps(result, indent=2))
+    return 0
+
+
+def _cmd_env_install(args: argparse.Namespace) -> int:
+    cfg = environments.load_environment_config(args.config)
+    shared = environments.resolve_asset_root(args.shared_assets, config=cfg, must_exist=False)
+    result = environments.install_environment(
+        args.source,
+        args.dest,
+        shared_assets_root=shared,
+        verify=not args.no_verify,
+        overwrite=args.overwrite,
+    )
+    print(json.dumps(result, indent=2))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog='stimulus-studio',
-        description='Stimulus Studio: portable glTF 2.0 inspection/export and non-visual factorial experiment dry runs.',
+        description='Stimulus Studio: portable glTF 2.0 exports, validated Blender environments, motion QC, and factorial experiment planning.',
     )
     parser.add_argument('--version', action='version', version=f'%(prog)s {__version__}')
     sub = parser.add_subparsers(dest='command', required=True)
@@ -72,7 +178,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_exp.add_argument('--settings', type=Path, required=True, help='JSON file with clip, transforms, hidden, materials, and optional maps.')
     p_exp.set_defaults(func=_cmd_export)
 
-    p_dry = sub.add_parser('dry-run', help='Generate a non-visual 2x2x2 factorial recipe, trial CSV, and planned-event TSV.')
+    p_dry = sub.add_parser('dry-run', help='Generate a non-visual factorial recipe, trial CSV, and planned-event TSV.')
     p_dry.add_argument('--recipe', type=Path, default=None, help='Optional input recipe JSON file.')
     p_dry.add_argument('--actors', type=str, default=','.join(experiment.DEFAULT_ACTORS), help='Comma-separated actor IDs (default: C1,C2).')
     p_dry.add_argument('--environments', type=str, default=','.join(experiment.DEFAULT_ENVIRONMENTS), help='Comma-separated environment IDs (default: E1,E2).')
@@ -81,23 +187,83 @@ def build_parser() -> argparse.ArgumentParser:
     p_dry.add_argument('--repeats', type=int, default=1, help='Number of randomized blocks across all conditions (default: 1).')
     p_dry.add_argument('--duration', type=float, default=experiment.DEFAULT_DURATION_S, help='Fixed clip duration in seconds (default: 4.0).')
     p_dry.add_argument('--fps', type=int, default=experiment.DEFAULT_FPS, help='Fixed frame rate (default: 30).')
+    p_dry.add_argument('--fps-policy', choices=('strict', 'explicit_override'), default='strict', help='How to handle mismatches between recipe FPS and environment native FPS.')
     p_dry.add_argument('--asset-root', type=Path, default=None, help='Optional root directory to verify asset presence.')
     p_dry.add_argument('--inspect-glb', action='store_true', help='Inspect present actor GLBs for landmarks and planned clip.')
     p_dry.add_argument('--output', type=Path, required=True, help='Output directory for recipe.json, trials.csv, and planned_events.tsv.')
     p_dry.add_argument('--overwrite', action='store_true', help='Allow overwriting existing files in --output.')
     p_dry.set_defaults(func=_cmd_dry_run)
 
+    # --- Environments subcommand group ---
+    p_env = sub.add_parser('environments', help='List, inspect, validate, package, and install portable Stimulus Studio environments.')
+    env_sub = p_env.add_subparsers(dest='env_command', required=True)
+
+    pe_list = env_sub.add_parser('list', help='List registered standalone environments.')
+    pe_list.add_argument('--suite', choices=('expanded_8', 'original_5', 'lifts_4', 'custom'), default=None)
+    pe_list.add_argument('--category', choices=('robot', 'human', 'child', 'general', 'custom'), default=None)
+    pe_list.add_argument('--registry', type=Path, default=None, help='Optional custom BYOE registry JSON file.')
+    pe_list.set_defaults(func=_cmd_env_list)
+
+    pe_ins = env_sub.add_parser('inspect', help='Inspect an installed environment package or canonical registry entry.')
+    pe_ins.add_argument('target', type=str, help='Environment ID (e.g. H01) or path to a package directory.')
+    pe_ins.add_argument('--env-root', type=Path, default=None, help='Installed environments root directory.')
+    pe_ins.add_argument('--registry', type=Path, default=None, help='Optional custom BYOE registry JSON file.')
+    pe_ins.add_argument('--config', type=Path, default=None, help='Optional environment JSON configuration file.')
+    pe_ins.set_defaults(func=_cmd_env_inspect)
+
+    pe_val = env_sub.add_parser('validate', help='Validate dependencies, checksums, IDs, and FPS for one environment package.')
+    pe_val.add_argument('target', type=str, help='Environment ID or path to an environment package directory.')
+    pe_val.add_argument('--env-root', type=Path, default=None, help='Installed environments root directory.')
+    pe_val.add_argument('--shared-assets', type=Path, default=None, help='Optional shared CC0 asset library root.')
+    pe_val.add_argument('--recipe-fps', type=int, default=None, help='Optional target recipe FPS to check against environment native FPS.')
+    pe_val.add_argument('--fps-policy', choices=('strict', 'explicit_override'), default='strict')
+    pe_val.add_argument('--no-hash-check', action='store_true', help='Skip SHA-256 checksum verification.')
+    pe_val.add_argument('--config', type=Path, default=None, help='Optional environment JSON configuration file.')
+    pe_val.set_defaults(func=_cmd_env_validate)
+
+    pe_vall = env_sub.add_parser('validate-all', help='Validate every installed environment package under --env-root.')
+    pe_vall.add_argument('--env-root', type=Path, default=None, help='Installed environments root directory.')
+    pe_vall.add_argument('--shared-assets', type=Path, default=None, help='Optional shared CC0 asset library root.')
+    pe_vall.add_argument('--recipe-fps', type=int, default=None, help='Optional target recipe FPS.')
+    pe_vall.add_argument('--fps-policy', choices=('strict', 'explicit_override'), default='strict')
+    pe_vall.add_argument('--no-hash-check', action='store_true', help='Skip SHA-256 checksum verification.')
+    pe_vall.add_argument('--config', type=Path, default=None, help='Optional environment JSON configuration file.')
+    pe_vall.set_defaults(func=_cmd_env_validate_all)
+
+    pe_pkg = env_sub.add_parser('package', help='Assemble a portable standalone or shared-library environment package.')
+    pe_pkg.add_argument('env_id', type=str, help='Environment identifier (e.g. H01).')
+    pe_pkg.add_argument('--source-blend', type=Path, required=True, help='Source .blend file.')
+    pe_pkg.add_argument('--output', type=Path, required=True, help='Output parent directory for packaged environment.')
+    pe_pkg.add_argument('--asset-root', type=Path, default=None, help='Source CC0 asset library root.')
+    pe_pkg.add_argument('--dependencies-json', type=Path, default=None, help='JSON list of relative dependency paths under asset-root.')
+    pe_pkg.add_argument('--metadata-json', type=Path, default=None, help='Optional JSON object with extra environment metadata.')
+    pe_pkg.add_argument('--preview', type=Path, action='append', default=None, help='Preview PNG path (repeatable).')
+    pe_pkg.add_argument('--shared-library', action='store_true', help='Package in shared-asset-library mode (do not copy textures into package).')
+    pe_pkg.add_argument('--archive', action='store_true', help='Also create a distributable <env_id>.zip and <env_id>.zip.sha256.')
+    pe_pkg.add_argument('--overwrite', action='store_true', help='Replace existing package directory/archive in --output.')
+    pe_pkg.add_argument('--config', type=Path, default=None, help='Optional environment JSON configuration file.')
+    pe_pkg.set_defaults(func=_cmd_env_package)
+
+    pe_inst = env_sub.add_parser('install', help='Install an environment package directory or .zip archive into --dest.')
+    pe_inst.add_argument('source', type=Path, help='Path to environment package directory or .zip archive.')
+    pe_inst.add_argument('--dest', type=Path, required=True, help='Destination environments directory.')
+    pe_inst.add_argument('--shared-assets', type=Path, default=None, help='Optional shared CC0 asset library directory.')
+    pe_inst.add_argument('--no-verify', action='store_true', help='Skip SHA-256 integrity verification.')
+    pe_inst.add_argument('--overwrite', action='store_true', help='Replace existing installed environment.')
+    pe_inst.add_argument('--config', type=Path, default=None, help='Optional environment JSON configuration file.')
+    pe_inst.set_defaults(func=_cmd_env_install)
+
     from . import rig_map, motion
-    rig = sub.add_parser("map-rig", help="Report canonical joints, hierarchy and clip coverage.")
-    rig.add_argument("asset")
-    rig.add_argument("--mapping", help="Canonical to source names or node indices, JSON")
-    rig.add_argument("--skin", type=int, default=0)
-    rig.add_argument("--strict", action="store_true")
+    rig = sub.add_parser('map-rig', help='Report canonical joints, hierarchy and clip coverage.')
+    rig.add_argument('asset')
+    rig.add_argument('--mapping', help='Canonical to source names or node indices, JSON')
+    rig.add_argument('--skin', type=int, default=0)
+    rig.add_argument('--strict', action='store_true')
     rig.set_defaults(func=rig_map.command)
-    qc = sub.add_parser("motion-qc", help="Measure linear walk tracks over three cycles.")
-    qc.add_argument("asset")
-    qc.add_argument("--clip", default="Walk_Cycle")
-    qc.add_argument("--speed", type=float, required=True, help="Forward speed in m/s along +Z")
+    qc = sub.add_parser('motion-qc', help='Measure linear walk tracks over three cycles.')
+    qc.add_argument('asset')
+    qc.add_argument('--clip', default='Walk_Cycle')
+    qc.add_argument('--speed', type=float, required=True, help='Forward speed in m/s along +Z')
     qc.set_defaults(func=motion.command)
     return parser
 

@@ -137,6 +137,78 @@ def _validate_planned_events(events: Any, fps: int, total_frames: int) -> list[d
     return normalized
 
 
+def _default_planned_events_for_timing(fps: int, total_frames: int) -> list[dict[str, Any]]:
+    """Scale canonical default planned events cleanly when a researcher picks a non-30 FPS."""
+    if fps == DEFAULT_FPS and total_frames == 120:
+        return [dict(ev) for ev in DEFAULT_PLANNED_EVENTS]
+    fractions = (
+        ('onset', 0.0),
+        ('reach_start', 0.25),
+        ('first_contact', 0.50),
+        ('lift', 0.60),
+        ('release', 0.80),
+        ('end', 1.0),
+    )
+    out: list[dict[str, Any]] = []
+    for etype, frac in fractions:
+        frame = (total_frames - 1) if etype == 'end' else min(total_frames - 1, int(round(frac * total_frames)))
+        out.append({'event_type': etype, 'planned_frame_zero_based': frame})
+    return out
+
+
+def _resolve_environment_fps_audit(
+    env_ids: list[str],
+    recipe_fps: int,
+    environment_fps: dict[str, int] | None,
+    fps_policy: str,
+) -> tuple[dict[str, int], list[dict[str, Any]]]:
+    """Validate recipe FPS against registered or explicitly declared environment frame rates."""
+    if fps_policy not in ('strict', 'explicit_override'):
+        raise ValueError(f'Invalid fps_policy {fps_policy!r}; expected "strict" or "explicit_override"')
+
+    resolved_env_fps: dict[str, int] = {}
+    try:
+        from .environments.registry import default_registry as _default_registry
+        reg = _default_registry()
+    except ImportError:
+        reg = None
+
+    if environment_fps is not None:
+        if not isinstance(environment_fps, dict):
+            raise ValueError('environment_fps must be a mapping of environment_id -> integer FPS')
+        for k, v in environment_fps.items():
+            if not _is_strict_int(v) or not (1 <= v <= 240):
+                raise ValueError(f'Invalid environment_fps for {k!r}: {v!r}')
+            resolved_env_fps[str(k)] = int(v)
+
+    for eid in env_ids:
+        if eid not in resolved_env_fps and reg is not None and reg.has(eid):
+            resolved_env_fps[eid] = int(reg.get(eid)['native_fps'])
+
+    departures: list[dict[str, Any]] = []
+    for eid in env_ids:
+        if eid not in resolved_env_fps:
+            continue
+        native_fps = resolved_env_fps[eid]
+        if native_fps != recipe_fps:
+            if fps_policy == 'strict':
+                raise ValueError(
+                    f'Frame-rate mismatch for environment {eid!r}: environment native FPS is {native_fps}, '
+                    f'but recipe requested {recipe_fps} FPS. Set --fps {native_fps} or pass '
+                    'fps_policy="explicit_override" to record the departure explicitly without silent timing changes.'
+                )
+            departures.append(
+                {
+                    'environment': eid,
+                    'environment_native_fps': native_fps,
+                    'requested_recipe_fps': recipe_fps,
+                    'policy': fps_policy,
+                    'note': 'Explicit FPS override recorded; planned frame indices target requested_recipe_fps.',
+                }
+            )
+    return resolved_env_fps, departures
+
+
 def default_recipe_spec(
     *,
     actors: tuple[str, ...] | list[str] = DEFAULT_ACTORS,
@@ -151,6 +223,8 @@ def default_recipe_spec(
     motion: dict[str, Any] | None = None,
     planned_events: list[dict[str, Any]] | tuple[dict[str, Any], ...] | None = None,
     assets: dict[str, dict[str, str]] | None = None,
+    environment_fps: dict[str, int] | None = None,
+    fps_policy: str = 'strict',
 ) -> dict[str, Any]:
     """Build and validate a canonical non-visual experiment recipe specification."""
     if not _is_strict_int(seed):
@@ -184,10 +258,21 @@ def default_recipe_spec(
     if not isinstance(motion_cfg.get('clip'), str) or not _ID_RE.fullmatch(motion_cfg['clip']):
         raise ValueError('motion.clip must be a valid identifier')
 
+    raw_events = (
+        _default_planned_events_for_timing(fps, total_frames)
+        if planned_events is None
+        else planned_events
+    )
     events_norm = _validate_planned_events(
-        DEFAULT_PLANNED_EVENTS if planned_events is None else planned_events,
+        raw_events,
         fps=fps,
         total_frames=total_frames,
+    )
+    resolved_env_fps, fps_departures = _resolve_environment_fps_audit(
+        env_ids,
+        fps,
+        environment_fps,
+        fps_policy,
     )
 
     spec = {
@@ -211,6 +296,11 @@ def default_recipe_spec(
             'motion': motion_cfg,
             'planned_events': events_norm,
         },
+        'fps_validation': {
+            'policy': fps_policy,
+            'environment_fps': resolved_env_fps,
+            'departures': fps_departures,
+        },
         'assets': copy.deepcopy(assets) if assets is not None else {},
         'notes': [
             'Dry-run planning output only. No renderer or motion engine was invoked.',
@@ -232,6 +322,7 @@ def load_recipe_spec(path: str | Path) -> dict[str, Any]:
     fixed = raw.get('fixed', {})
     if not isinstance(factors, dict) or not isinstance(fixed, dict):
         raise ValueError('Recipe JSON must contain object keys factors and fixed')
+    fps_val_raw = raw.get('fps_validation') if isinstance(raw.get('fps_validation'), dict) else {}
     return default_recipe_spec(
         actors=factors.get('actors', DEFAULT_ACTORS),
         environments=factors.get('environments', DEFAULT_ENVIRONMENTS),
@@ -245,6 +336,8 @@ def load_recipe_spec(path: str | Path) -> dict[str, Any]:
         motion=fixed.get('motion'),
         planned_events=fixed.get('planned_events'),
         assets=raw.get('assets'),
+        environment_fps=fps_val_raw.get('environment_fps'),
+        fps_policy=fps_val_raw.get('policy', 'strict'),
     )
 
 
@@ -589,6 +682,7 @@ def run_dry_run(
     inspect_glb: bool = False,
 ) -> dict[str, Any]:
     """Run a complete non-visual experiment dry run in memory (zero rendering, zero private assets required)."""
+    fps_val_in = spec.get('fps_validation') if isinstance(spec, dict) and isinstance(spec.get('fps_validation'), dict) else {}
     validated = default_recipe_spec() if spec is None else default_recipe_spec(
         actors=spec['factors']['actors'],
         environments=spec['factors']['environments'],
@@ -602,6 +696,8 @@ def run_dry_run(
         motion=spec['fixed']['motion'],
         planned_events=spec['fixed']['planned_events'],
         assets=spec.get('assets'),
+        environment_fps=fps_val_in.get('environment_fps'),
+        fps_policy=fps_val_in.get('policy', 'strict'),
     )
     conditions = expand_conditions(validated)
     differences = compute_controlled_differences(conditions)

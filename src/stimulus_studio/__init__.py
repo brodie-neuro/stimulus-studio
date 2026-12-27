@@ -18,12 +18,14 @@ from .experiment import (
     run_dry_run,
     write_dry_run,
 )
+from . import environments
 from .portable import digest, export, inspect, load_glb, rewrite_transforms, save_glb, vec
 
-__version__ = '0.1.0.dev0'
+__version__ = '0.2.0'
 
 __all__ = [
     '__version__',
+    'environments',
     'DEFAULT_ACTORS',
     'DEFAULT_DURATION_S',
     'DEFAULT_ENVIRONMENTS',
