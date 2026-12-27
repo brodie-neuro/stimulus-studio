@@ -16,9 +16,11 @@
 | **Humanoid Rig Mapping & Gait/Contact QC** (`rig_map`, `motion`, `contact`) | **Implemented** | `map-rig`, `motion-qc`, [`docs/motion.md`](docs/motion.md) |
 | **Interchangeable Props, Camera Calibration & Isolated Condition Control** | **Implemented** | `environments props`, `environments resolve-condition`, `scripts/apply_condition.py` |
 | **Reproducible Factorial Experiment Planning & Explicit FPS Validation** | **Implemented** | `dry-run` (`recipe.json`, `trials.csv`, `planned_events.tsv`), [`experiments/`](experiments/README.md) |
-| **Portable Localhost Researcher Studio UI** | **Partially Implemented** | `stimulus-studio studio` ([`studio/`](studio/README.md)) — catalog, condition resolver & dry-run UI implemented; WebGL 3D viewport planned |
+| **Selective One-Command Asset Fetcher** (`E01`–`E17`, `C1`, `ML1`, `ML2`) | **Implemented** | `stimulus-studio fetch E01 ML1 --dest ./study_assets` (SHA-256 verified) |
+| **Multi-Trial Batch Planner, Remote GPU Scripts & Measured Timing Logs** | **Implemented** | `stimulus-studio batch {plan,stage,status,record-measured}` (`local_render_enabled: false`) |
+| **Portable Localhost Researcher Studio UI** | **Implemented (Core)** | `stimulus-studio studio --assets-root ./study_assets` ([`studio/`](studio/README.md)) — asset status, preview PNGs, visual condition diff & batch queue; WebGL 3D viewport planned |
 | **Facial Expression / Gaze Authoring & Object-Grasp Composition** | **Partially Implemented** | Morph preservation & `contact.py` transfer frames implemented; high-level researcher scripting API & full grasp solver planned |
-| **Multi-Trial Batch Render Orchestration & Measured-Timing Extraction** | **Planned** | Single-scene Blender CLI helpers implemented (`scripts/`); automated batch queue planned ([`PUBLICATION_READINESS.md`](PUBLICATION_READINESS.md)) |
+| **Multi-Trial Batch Render Orchestration & Measured-Timing Extraction** | **Implemented (Plan/Stage/Export/Measured Log)** | `stimulus-studio batch` stages `.blend` trials headlessly, exports remote GPU `render_batch.sh`/`.ps1` scripts (zero local render), and validates `measured_events.tsv`; live video-PTS extraction plugin planned |
 
 ## Quickstart (Zero Large Asset Downloads Required)
 
@@ -61,8 +63,17 @@ stimulus-studio map-rig path/to/actor.glb --strict
 stimulus-studio motion-qc path/to/actor.glb --clip Walk_Cycle --speed 1.07
 stimulus-studio anonymize-glb raw.glb C9.glb --neutral-id C9 --redact "PersonalName"
 
+# One-command selective asset download & SHA-256 verification (environments + cleared characters)
+stimulus-studio fetch E01 ML1 --dest ./study_assets
+
+# Plan a multi-trial factorial batch + remote GPU render scripts (zero local rendering)
+stimulus-studio batch plan --actors C1,ML1 --environments E01,E04 --props apple,orange --fps 24 --profile production --output ./study_batch
+
+# Validate post-render observed timings separately from planned_events.tsv
+stimulus-studio batch record-measured --manifest ./study_batch/batch_manifest.json --measurements observed.json --output ./study_batch/measured_events.tsv
+
 # Launch the portable pure-Python localhost Studio interface (never auto-opens external executables)
-stimulus-studio studio --host 127.0.0.1 --port 8765
+stimulus-studio studio --host 127.0.0.1 --port 8765 --assets-root ./study_assets
 ```
 
 ## Repository Organisation

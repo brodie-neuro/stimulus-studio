@@ -38,26 +38,22 @@ stimulus-studio characters list --public-only
 stimulus-studio environments props --env-id E04
 ```
 
-## 3. Selective Download for a Single Study
+## 3. One-Command Selective Download for a Single Study
 
-You never need to download the entire asset catalogue (`5.78 GB`). For example, to run a study comparing one robot (`ML1`, `5.06 MB`) and one human character (`C1`, `13.69 MB`) in the Robotics Cleanroom Laboratory (`E01` / `R01`, `90.51 MB`):
-
-1. Download from [GitHub Releases](https://github.com/brodie-neuro/stimulus-studio/releases):
-   - Environment (`v0.4.0`): `stimulus-studio-env-R01-v0.4.0.zip` and `.sha256`
-   - Characters (`v0.5.0`): `stimulus-studio-char-C1-v0.5.0.zip`, `stimulus-studio-char-ML1-v0.5.0.zip`, and their `.sha256` files
-2. Install and checksum-verify the environment into any local directory (spaces in paths are supported):
+You never need to download the entire asset catalogue (`5.78 GB`). Download, SHA-256-verify, and install only what you need in a single command (e.g., `E01` Robotics Cleanroom Laboratory `90.51 MB` + `C1` `13.69 MB` + `ML1` `5.07 MB`):
 
 ```bash
-stimulus-studio environments install stimulus-studio-env-R01-v0.4.0.zip --dest "./study_assets/environments"
-stimulus-studio environments validate E01 --env-root "./study_assets/environments" --recipe-fps 24
+# Preview exact download URLs, sizes, and SHA-256 checksums first (no network traffic)
+stimulus-studio fetch E01 C1 ML1 --dest ./study_assets --dry-run
+
+# Download, verify SHA-256s, unpack, and validate automatically
+stimulus-studio fetch E01 C1 ML1 --dest ./study_assets
 ```
 
-3. Extract `C1` and `ML1` into `./study_assets/characters/` and run strict rig mapping & gait QC:
+If your lab uses pre-downloaded offline mirrors, pass `--source-dir ./offline_zips`. To inspect everything in the portable Studio UI (including preview images, condition diffs, and remote GPU batch scripts):
 
 ```bash
-stimulus-studio map-rig ./study_assets/characters/C1/C1.glb --strict
-stimulus-studio motion-qc ./study_assets/characters/C1/C1.glb --clip Walk_Cycle --speed 1.07
-stimulus-studio map-rig ./study_assets/characters/ML1/ML1.glb --strict
+stimulus-studio studio --host 127.0.0.1 --port 8765 --assets-root ./study_assets
 ```
 
 ## 4. Plan a Reproducible Factorial Condition & Dry Run

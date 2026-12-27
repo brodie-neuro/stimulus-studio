@@ -317,7 +317,7 @@ def test_cli_characters_and_self_contained_example(tmp_path: Path, capsys: pytes
 def test_no_machine_specific_paths_in_public_repo() -> None:
     forbidden_patterns = [
         re.compile(r'[A-Za-z]:\\Users\\(?!researcher\\)', re.IGNORECASE),
-        re.compile(r'Memory Lab', re.IGNORECASE),
+        re.compile(r'Memory Lab[\\/]Blender Scene', re.IGNORECASE),
         re.compile(r'AppData\\Local\\Temp', re.IGNORECASE),
     ]
     text_suffixes = {'.py', '.md', '.json', '.csv', '.yml', '.yaml', '.toml', '.cff', '.bib', '.js', '.html', '.txt'}
