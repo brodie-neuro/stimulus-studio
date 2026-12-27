@@ -2,6 +2,14 @@
 
 All notable changes to Stimulus Studio will be documented in this file.
 
+## [0.7.0] - 2026-12-27
+
+### Added
+- **Two mundane everyday episodic-memory vehicle environments (`episodic_vehicles` suite, bringing canonical catalogue from 17 → 19):**
+  - **`E18` (`H03` — Suburban Driveway and Parked Hatchback, Morning Departure):** British residential brick-and-render semi-detached house with hinged front door (`H03_Front_Door`), sculpted 5-door hatchback (`H03_Car_*` with hinged driver door, boot hatch, bonnet hood, and `5.5 m` unobstructed reverse corridor onto quiet street), flat `Z = 0.000` driveway, 360° horizon enclosure, 156 verified CC0 maps, 5 Blender-verified interactive controls (`stimulus-studio-env-H03-v0.7.0.zip`, `751.0 MB`).
+  - **`E19` (`H04` — Quiet Surface Car Park and Target Bay):** Weathered tarmac car park with smooth stenciled bay numerals, open flanking bays around target hatchback (`H04_Car_*` with hinged door/boot/bonnet + `4.5 m` reverse lane), movable shopping trolley (`H04_Trolley_Root`), pedestrian apron, trolley return shelter, neutral retail facade, 117 verified CC0 maps, 5 Blender-verified interactive controls (`stimulus-studio-env-H04-v0.7.0.zip`, `512.13 MB`).
+- Added `hinge_x` constraint math in `stimulus_studio.environments.props` and `scripts/apply_condition.py` for upward-opening vehicle boot hatches and bonnets, plus pinned `v0.7.0` SHA-256 fetch metadata for `E18`/`H03` and `E19`/`H04` in `stimulus_studio.fetch`.
+
 ## [0.6.0] - 2026-12-27
 
 ### Added

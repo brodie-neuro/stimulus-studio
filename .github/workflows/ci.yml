@@ -67,7 +67,7 @@ jobs:
                       text=True,
                   ).stdout
               )
-              assert env_list["count"] == 17, env_list
+              assert env_list["count"] == 19, env_list
 
               char_list = json.loads(
                   subprocess.run(

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "release_tag": "v0.4.0",
-  "count": 17,
+  "release_tag": "v0.7.0",
+  "count": 19,
   "environments": [
     {
       "canonical_id": "E01",
@@ -424,6 +424,56 @@
       "download_url": "https://github.com/brodie-neuro/stimulus-studio/releases/download/v0.4.0/stimulus-studio-env-L04-v0.4.0.zip",
       "standing_clearance_verified": true,
       "tested_interactive_props": 2,
+      "armature_count": 0,
+      "redistribution_eligible": true,
+      "third_party_license": "CC0-1.0"
+    },
+    {
+      "canonical_id": "E18",
+      "suite_id": "H03",
+      "slug": "H03_Suburban_Driveway",
+      "title": "Suburban Driveway and Parked Hatchback",
+      "suite": "episodic_vehicles",
+      "category": "human",
+      "native_fps": 24,
+      "primary_spawn_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "floor_elevation_m": 0.0,
+      "release_tag": "v0.7.0",
+      "archive_name": "stimulus-studio-env-H03-v0.7.0.zip",
+      "archive_size_mb": 751.0,
+      "archive_sha256": "209ebdbb47309a00796ff46676ad25d2b7c2a7d84966605842181d30a148681f",
+      "download_url": "https://github.com/brodie-neuro/stimulus-studio/releases/download/v0.7.0/stimulus-studio-env-H03-v0.7.0.zip",
+      "standing_clearance_verified": true,
+      "tested_interactive_props": 5,
+      "armature_count": 0,
+      "redistribution_eligible": true,
+      "third_party_license": "CC0-1.0"
+    },
+    {
+      "canonical_id": "E19",
+      "suite_id": "H04",
+      "slug": "H04_Surface_Car_Park",
+      "title": "Quiet Surface Car Park and Target Bay",
+      "suite": "episodic_vehicles",
+      "category": "human",
+      "native_fps": 24,
+      "primary_spawn_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "floor_elevation_m": 0.0,
+      "release_tag": "v0.7.0",
+      "archive_name": "stimulus-studio-env-H04-v0.7.0.zip",
+      "archive_size_mb": 512.13,
+      "archive_sha256": "05ae5cbeffd5d190016905a704d7e3eec733bef78ee4bcf41caa9992a8e6c316",
+      "download_url": "https://github.com/brodie-neuro/stimulus-studio/releases/download/v0.7.0/stimulus-studio-env-H04-v0.7.0.zip",
+      "standing_clearance_verified": true,
+      "tested_interactive_props": 5,
       "armature_count": 0,
       "redistribution_eligible": true,
       "third_party_license": "CC0-1.0"

@@ -58,8 +58,10 @@ def _build_synthetic_char_zip(out_dir: Path, char_id: str, zip_name: str) -> Pat
 
 def test_fetch_catalog_and_dry_run(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     items = fetch.list_fetchable_assets()
-    assert len(items) == 20  # 17 environments + 3 cleared characters
+    assert len(items) == 22  # 19 environments + 3 cleared characters
     assert fetch.resolve_release_asset('E01')['asset_id'] == 'R01'
+    assert fetch.resolve_release_asset('E18')['asset_id'] == 'H03'
+    assert fetch.resolve_release_asset('E19')['release_tag'] == 'v0.7.0'
     assert fetch.resolve_release_asset('ML1')['release_tag'] == 'v0.5.0'
 
     dry = fetch.fetch_assets(['E01', 'C1', 'ML1'], tmp_path / 'assets', dry_run=True)
