@@ -6,6 +6,12 @@
 > This repository consolidates the Stimulus Studio software, schemas, manifests, tests, portable localhost Studio UI, and documentation into one public home, while distributing large `.blend` environments (`v0.4.0`: `E01`–`E17`; `v0.7.0`: `E18`–`E19`) and cleared neutral character archives (`v0.5.0`: `C1`, `ML1`, `ML2`) separately via SHA-256-verified [GitHub Releases](https://github.com/brodie-neuro/stimulus-studio/releases).
 > Automated verification checks software, geometric, kinematic, and checksum contracts only and does **not** establish perceived realism or empirical behavioural validity (see [`VALIDATION.md`](VALIDATION.md)).
 
+## Planning a counter encounter
+
+Run `python -m stimulus_studio counter-plan blue` to print a planned 24-second encounter. Choose `coral` for an unexpected object, or compare `staffed` with `empty` for two silent visits. Use `counter-check` on an exported browser log to check elapsed time, clock drift and gaps. See [the protocol and timing checks](docs/COUNTER_TRIALS.md).
+
+**Hardware scope** — The planner and log checker run with Python 3.11+ and its standard library. The separate 3D preview has been exercised on one Windows laptop with 16 GB RAM, Intel Iris Xe graphics and Edge with WebGL 2 enabled. Its two-actor café used about **0.138 GB of files**. Playback varied considerably under load. See [measured memory and timing limits](docs/COUNTER_TRIALS.md#hardware-and-delivery) before using live 3D for an experiment. This repository distributes the protocol and software. The private models, room and voices are excluded.
+
 ## Capability Status Overview
 
 | Capability | Status | Entry Point / Documentation |

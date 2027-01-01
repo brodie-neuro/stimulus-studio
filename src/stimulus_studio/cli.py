@@ -490,7 +490,16 @@ def build_parser() -> argparse.ArgumentParser:
     pe_cond.add_argument('--allow-camera-conflicts', action='store_true', help='Record mathematical camera constraint conflicts as departures instead of failing.')
     pe_cond.set_defaults(func=_cmd_env_resolve_condition)
 
-    from . import rig_map, motion
+    from . import counter, rig_map, motion
+    cp = sub.add_parser('counter-plan', help='Print one planned 24-second counter condition.')
+    cp.add_argument('condition', choices=counter.CONDITIONS)
+    cp.set_defaults(func=counter.command)
+    cq = sub.add_parser('counter-check', help='Check a browser submission log against its trial plan.')
+    cq.add_argument('log', type=Path)
+    cq.add_argument('--max-gap-ms', type=float, help='Flag browser submission intervals above this limit.')
+    cq.add_argument('--max-offset-ms', type=float, help='Flag divergence of the two clocks above this limit.')
+    cq.set_defaults(func=counter.command)
+
     rig = sub.add_parser('map-rig', help='Report canonical joints, hierarchy and clip coverage.')
     rig.add_argument('asset')
     rig.add_argument('--mapping', help='Canonical to source names or node indices, JSON')

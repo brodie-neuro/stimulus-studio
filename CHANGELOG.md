@@ -2,6 +2,11 @@
 
 All notable changes to Stimulus Studio will be documented in this file.
 
+## Unreleased
+
+- Added a reproducible counter encounter with two paired comparisons, a Python planner and matching browser module.
+- Added browser submission log checks for incomplete runs, missing cues, stalls and clock differences. Documented one laptop pilot and its timing limitations.
+
 ## [0.7.0] - 2026-12-27
 
 ### Added
