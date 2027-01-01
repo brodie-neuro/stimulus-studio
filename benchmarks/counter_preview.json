@@ -1,0 +1,93 @@
+{
+  "units": "decimal bytes, seconds and milliseconds",
+  "scope": "standalone interactive cafe rehearsal",
+  "on_disk_bytes": {
+    "runtime": 6189519,
+    "models": 120962404,
+    "environment": 7159404,
+    "speech": 3314837
+  },
+  "on_disk_total_bytes": 137626164,
+  "runs": [
+    {
+      "configuration": "before",
+      "browser": "Edge 159.0.4402.78",
+      "distinct_response_bytes": 137503884,
+      "response_bytes_including_repeats": 215216031,
+      "peak_browser_private_working_set_bytes": 4389822464,
+      "peak_browser_private_commit_bytes": 4519616512,
+      "peak_browser_shared_gpu_bytes": 2428510208,
+      "peak_server_private_working_set_bytes": 14942208,
+      "minimum_free_ram_bytes": 926814208,
+      "playback": [
+        {
+          "viewport": "1920x1080",
+          "updates_per_second": 29.68,
+          "update_interval_p95_ms": 50.1,
+          "wall_seconds": 13.883,
+          "timeline_seconds": 13.45,
+          "callbacks": 413,
+          "distinct_draws_sampled": 413,
+          "drawing_buffers": [
+            "1248x702",
+            "1338x753",
+            "1603x901",
+            "1920x1080"
+          ]
+        },
+        {
+          "viewport": "1280x720",
+          "updates_per_second": 41.28,
+          "update_interval_p95_ms": 50,
+          "wall_seconds": 13.567,
+          "timeline_seconds": 13.45,
+          "callbacks": 561,
+          "distinct_draws_sampled": 561,
+          "drawing_buffers": [
+            "832x468"
+          ]
+        }
+      ]
+    },
+    {
+      "configuration": "shared_actor",
+      "browser": "Edge 159.0.4402.78",
+      "distinct_response_bytes": 137533410,
+      "response_bytes_including_repeats": 137534173,
+      "peak_browser_private_working_set_bytes": 3126706176,
+      "peak_browser_private_commit_bytes": 4178747392,
+      "peak_browser_shared_gpu_bytes": 2386915328,
+      "peak_server_private_working_set_bytes": 7053312,
+      "minimum_free_ram_bytes": 183619584,
+      "playback": [
+        {
+          "viewport": "1920x1080",
+          "updates_per_second": 14.51,
+          "update_interval_p95_ms": 84.1,
+          "wall_seconds": 16.333,
+          "timeline_seconds": 13.45,
+          "callbacks": 238,
+          "distinct_draws_sampled": 238,
+          "drawing_buffers": [
+            "1248x702",
+            "1338x753",
+            "1603x901",
+            "1920x1080"
+          ]
+        },
+        {
+          "viewport": "1280x720",
+          "updates_per_second": 23.26,
+          "update_interval_p95_ms": 66.7,
+          "wall_seconds": 13.716,
+          "timeline_seconds": 13.45,
+          "callbacks": 320,
+          "distinct_draws_sampled": 320,
+          "drawing_buffers": [
+            "832x468"
+          ]
+        }
+      ]
+    }
+  ]
+}
